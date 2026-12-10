@@ -46,6 +46,7 @@ import CapitalQuizAnswers from "./CapitalQuizAnswers.jsx";
 import { readProgress, addProgress, quizPool, progressKey } from "./progress.js";
 import { learningData } from "./learning-data.js";
 import {populationSourceUrl} from './population.js';
+import {parseAppRoute,routePathFor,languageRoutePath} from './app-routes.js';
 import {generatedLocationOptions, capitalName, capitalRole, createQuizQuestion, quizQuestionText, quizMapFrame, wrongCapitalHint} from "./quiz-data.js";
 import {antarcticSymbols} from './polar-data.js';
 import {priorityCountryCodes} from './priority-countries.js';
@@ -441,6 +442,7 @@ function MapView({ language, selectedCode, selectedCountry, selectedTerritory, o
 
 function App() {
   const [settings]=useState(()=>launchExplorerSettings(browserStorage(),countryByCode));
+  const [initialRoute]=useState(()=>typeof window!=="undefined"?parseAppRoute(window.location.pathname,import.meta.env.BASE_URL):{mode:null,language:null,matched:false});
   const [progress, setProgress] = useState(() => readProgress(browserStorage()));
   const [focusRequest, setFocusRequest] = useState({code:settings.selectedCode,requestId:1});
   const [collectionFilter,setCollectionFilter] = useState("priority");
@@ -454,16 +456,16 @@ function App() {
   const [saveError, setSaveError] = useState("");
   const pool = useMemo(() => quizPool(roster, priorityCountryCodes, poolSize), [poolSize]);
   useEffect(() => { try { window.localStorage.setItem(progressKey, JSON.stringify(progress)); setSaveError(""); } catch { setSaveError("기록을 저장하지 못했어요. 저장 공간을 확인해 주세요."); } }, [progress]);
-  const [language, setLanguage] = useState(settings.language);
+  const [language, setLanguage] = useState(initialRoute.language || settings.language);
   const [storyIndex,setStoryIndex]=useState(0);
   const [selectedCode, setSelectedCode] = useState(settings.selectedCode);
   const [selectedTerritory, setSelectedTerritory] = useState(null);
-  const [mode, setMode] = useState(settings.mode);
+  const [mode, setMode] = useState(initialRoute.mode || settings.mode);
   const studioOpen = mode === "colour" || mode === "custom";
   const songOpen = mode === "song";
-  const quizCountryRef = useRef(null);
+  const quizCountryRef = useRef(initialRoute.mode === "quiz" ? settings.selectedCode : null);
   const [quizStatus, setQuizStatus] = useState("idle");
-  const [quizChoices, setQuizChoices] = useState(null);
+  const [quizChoices, setQuizChoices] = useState(() => initialRoute.mode === "quiz" ? createQuizQuestion(settings.selectedCode, settings.difficulty) : null);
   const [textChoice, setTextChoice] = useState("");
   const [mapUnavailable,setMapUnavailable]=useState(false),[sessionCorrect,setSessionCorrect]=useState(0),[retriedQuestion,setRetriedQuestion]=useState(false),[newQuizStamp,setNewQuizStamp]=useState(false),[quizSoundEnabled,setQuizSoundEnabled]=useState(false);
   const quizSound=useRef();if(!quizSound.current)quizSound.current=createQuizSound();
@@ -550,11 +552,30 @@ function App() {
     if (fly) setFocusRequest(previous => ({ code: territory.linkedCode, territoryKey: territory.key, requestId: (previous?.requestId || 0) + 1 }));
   }, [language]);
 
-  const startQuiz = (code = selectedCode, questionType = difficulty) => {
+  const syncUrl = useCallback((path, replace = false) => {
+    if (typeof window === "undefined" || !window.history?.pushState) return;
+    if (window.location.pathname === path) return;
+    try {
+      window.history[replace ? "replaceState" : "pushState"](null, "", path);
+    } catch {}
+  }, []);
+
+  const changeLanguage = useCallback((nextLang) => {
+    setLanguage(nextLang);
+    if (typeof window !== "undefined") {
+      const current = parseAppRoute(window.location.pathname, import.meta.env.BASE_URL);
+      if (current.language) {
+        syncUrl(languageRoutePath(nextLang, import.meta.env.BASE_URL));
+      }
+    }
+  }, [syncUrl]);
+
+  const startQuiz = (code = selectedCode, questionType = difficulty, updateUrl = true) => {
     autoAdvance.current.cancel();answerLock.current=false;focusQuestion.current=true;
     setSelectedTerritory(null);
     quizCountryRef.current = code;
     setMode("quiz");
+    if (updateUrl) syncUrl(routePathFor("quiz", import.meta.env.BASE_URL));
     setQuizStatus("idle");
     setTextChoice("");
     setRetriedQuestion(false);setNewQuizStamp(false);
@@ -563,14 +584,31 @@ function App() {
     setAnnouncement(quizQuestionText(question,countryByCode.get(code),language));
   };
 
-  const openMode = next => {
+  const openMode = (next, updateUrl = true) => {
     autoAdvance.current.cancel();
     setSearchOpen(false);
     if (next === "quiz") {
-      if (quizCountryRef.current === selectedCode && quizChoices) setMode("quiz");
-      else startQuiz();
-    } else setMode(next);
+      if (quizCountryRef.current === selectedCode && quizChoices) {
+        setMode("quiz");
+        if (updateUrl) syncUrl(routePathFor("quiz", import.meta.env.BASE_URL));
+      } else startQuiz(selectedCode, difficulty, updateUrl);
+    } else {
+      setMode(next);
+      if (updateUrl) syncUrl(routePathFor(next, import.meta.env.BASE_URL));
+    }
   };
+
+  const routeSyncRef = useRef();
+  routeSyncRef.current = () => {
+    const parsed = parseAppRoute(window.location.pathname, import.meta.env.BASE_URL);
+    if (parsed.language) setLanguage(parsed.language);
+    openMode(parsed.mode || "explore", false);
+  };
+  useEffect(() => {
+    const onPopState = () => routeSyncRef.current?.();
+    window.addEventListener("popstate", onPopState);
+    return () => window.removeEventListener("popstate", onPopState);
+  }, []);
 
   const answerQuiz = (id) => {
     if (!canAnswerQuiz(quizStatus)||answerLock.current) return;
@@ -627,10 +665,10 @@ function App() {
         <div className="topbar-actions">
           <button className="stamps-pill" onClick={()=>{autoAdvance.current.cancel();setCollectionOpen(true);}} aria-haspopup="dialog" aria-label={`${t.progress} ${solvedCount}/${roster.length} · ${language==='ko'?'나라 카드 열기':'Open country cards'}`}><span className="stamp-icon"><Star size={17} weight="fill" /></span><span className="stamp-label">{t.progress}</span><b>{solvedCount}<i>/{roster.length}</i></b><span className="stamps-track"><span style={{ width: `${solvedCount / roster.length * 100}%` }} /></span></button>
           <div className="language-toggle" role="group" aria-label={t.language}>
-            <button className={language === "ko" ? "active" : ""} aria-pressed={language === "ko"} onClick={() => setLanguage("ko")}>한글</button>
-            <button className={language === "en" ? "active" : ""} aria-pressed={language === "en"} onClick={() => setLanguage("en")}>EN</button>
+            <button className={language === "ko" ? "active" : ""} aria-pressed={language === "ko"} onClick={() => changeLanguage("ko")}>한글</button>
+            <button className={language === "en" ? "active" : ""} aria-pressed={language === "en"} onClick={() => changeLanguage("en")}>EN</button>
           </div>
-          <button className="mobile-language-toggle" aria-label={language==='ko'?'Switch to English':'한국어로 바꾸기'} title={language==='ko'?'English':'한글'} onClick={()=>setLanguage(value=>value==='ko'?'en':'ko')}>{language==='ko'?'한':'EN'}</button>
+          <button className="mobile-language-toggle" aria-label={language==='ko'?'Switch to English':'한국어로 바꾸기'} title={language==='ko'?'English':'한글'} onClick={()=>changeLanguage(language==='ko'?'en':'ko')}>{language==='ko'?'한':'EN'}</button>
         </div>
       </div></header>
 
@@ -720,7 +758,7 @@ function App() {
                 <div className="quiz-question-wrap"><span className="question-label"><Sparkle size={14} weight="fill" />{quizChoices?.type==='knowledge'?(language==='ko'?'극지 탐험 퀴즈':'Polar explorer quiz'):quizChoices?.type==='flag'?(language==='ko'?'국기 보고 나라 찾기':'Match the flag'):t.discover}</span>{quizChoices?.type==='flag'&&<div className="quiz-mystery-flag-wrap"><img className="quiz-mystery-flag" src={assetUrl(`/flags/${selectedCode.toLowerCase()}.svg`)} draggable={false} alt={language==='ko'?'어느 나라의 국기일까요?':'Mystery flag to identify'}/></div>}<h2 ref={questionHeading} tabIndex={-1}>{quizQuestionText(quizChoices,country,language)}</h2><p>{quizChoices?.type === "map" ? t.lookFor : t.choose}</p></div>
 
                 <CapitalQuizAnswers options={quizChoices?.options} status={quizStatus} selectedId={textChoice} language={language} onAnswer={answerQuiz} correctText={quizRewardText({count:sessionCorrect,retried:retriedQuestion,newStamp:newQuizStamp,language})} wrongText={language==='ko'?'괜찮아요! 다른 보기를 골라보세요.':'Keep exploring! Try another answer.'}/>
-                {quizStatus === "correct" ? <button className="primary-action next-action" onClick={nextCountry}><span className="action-star"><Star size={17} weight="fill" /></span><span>{t.next}</span><ArrowRight size={20} weight="bold" /></button> : <button className="primary-action" onClick={() => setMode("explore")}><span className="action-star"><Sparkle size={17} weight="fill" /></span><span>{t.exit}</span><ArrowRight size={20} weight="bold" /></button>}
+                {quizStatus === "correct" ? <button className="primary-action next-action" onClick={nextCountry}><span className="action-star"><Star size={17} weight="fill" /></span><span>{t.next}</span><ArrowRight size={20} weight="bold" /></button> : <button className="primary-action" onClick={() => openMode("explore")}><span className="action-star"><Sparkle size={17} weight="fill" /></span><span>{t.exit}</span><ArrowRight size={20} weight="bold" /></button>}
                 <div className="card-footnote"><span className="tiny-plane">✈</span>{quizStatus === "correct" ? t.visited : t.hold}</div>
               </>
             )}
