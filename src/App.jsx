@@ -16,6 +16,7 @@ import {
   Flag,
   PaintBrush,
   Palette,
+  MusicNotes,
   CaretLeft,
   X,
 } from "@phosphor-icons/react";
@@ -27,6 +28,7 @@ import {countryHighlightLayers,updateCountryHighlight,territoryHighlightLayers,u
 import {territoryByKey} from './map-territories.js';
 import {createQuizAdvance} from './quiz-advance.js';
 import FlagStudio from "./FlagStudio.jsx";
+import SongStage from "./SongStage.jsx";
 import {browserStorage,readStudioDraft,saveStudioDraft} from "./studio-drafts.js";
 import {readArtGallery,artworkDraft,galleryChangeEvent,deleteCustomCountry} from "./art-gallery.js";
 import CountryCollection from "./CountryCollection.jsx";
@@ -458,6 +460,7 @@ function App() {
   const [selectedTerritory, setSelectedTerritory] = useState(null);
   const [mode, setMode] = useState(settings.mode);
   const studioOpen = mode === "colour" || mode === "custom";
+  const songOpen = mode === "song";
   const quizCountryRef = useRef(null);
   const [quizStatus, setQuizStatus] = useState("idle");
   const [quizChoices, setQuizChoices] = useState(null);
@@ -610,14 +613,14 @@ function App() {
   const renderFlag = (code, size = "medium") => <img className={`flag-svg flag-${size}`} src={assetUrl(`/flags/${code.toLowerCase()}.svg`)} draggable={false} alt={`${countryByCode.get(code)?.name || code} ${code==='AQ'?'unofficial symbol':'flag'}`}/>;
 
   return (
-    <div className={`app-shell ${studioOpen?"studio-screen":"map-screen"}`} onDragStart={e=>e.preventDefault()}>
+    <div className={`app-shell ${studioOpen?"studio-screen":songOpen?"song-screen":"map-screen"}`} onDragStart={e=>e.preventDefault()}>
       <header className="topbar"><div className="toolbar-line">
         <div className="brand-block">
           <div className="brand-mark"><img src={assetUrl("/assets/globe-mascot.png")} alt="" /></div>
           <div className="brand-words"><strong>{t.appName}</strong></div>
         </div>
         <nav className="activity-tabs" aria-label={language==='ko'?'학습 모드':'Learning mode'}>
-          {[['explore',GlobeHemisphereWest,language==='ko'?'지도 탐험':'Explore'],['quiz',MapPin,language==='ko'?'탐험 퀴즈':'Explorer quiz'],['colour',PaintBrush,language==='ko'?'국기 색칠':'Colour flags'],['custom',Palette,language==='ko'?'내 국기 만들기':'Create flag']].map(([id,Icon,label])=><button key={id} className={mode===id?'active':''} aria-pressed={mode===id} onClick={()=>openMode(id)} aria-label={label} title={label}><Icon size={20} weight="duotone"/><span className="activity-label">{label}</span></button>)}
+          {[['explore',GlobeHemisphereWest,language==='ko'?'지도 탐험':'Explore'],['quiz',MapPin,language==='ko'?'탐험 퀴즈':'Explorer quiz'],['colour',PaintBrush,language==='ko'?'국기 색칠':'Colour flags'],['custom',Palette,language==='ko'?'내 국기 만들기':'Create flag'],['song',MusicNotes,'SONG🎵']].map(([id,Icon,label])=><button key={id} className={mode===id?'active':''} aria-pressed={mode===id} onClick={()=>openMode(id)} aria-label={label} title={label}><Icon size={20} weight="duotone"/><span className="activity-label">{label}</span></button>)}
 
         </nav>
         <CountrySearch language={language} value={search} open={searchOpen} openRequest={searchRequest} onOpen={openSearch} onChange={handleSearchInput} onSelect={chooseSearchResult} selectedCode={selectedCode} selectedTerritoryKey={selectedTerritory?.key || null} results={matchingCountries} inputRef={searchRef}/>
@@ -640,11 +643,12 @@ function App() {
           <button className="quiz-sound-toggle" aria-pressed={quizSoundEnabled} aria-label={language==='ko'?`퀴즈 소리 ${quizSoundEnabled?'끄기':'켜기'}`:`Turn quiz sound ${quizSoundEnabled?'off':'on'}`} title={language==='ko'?`퀴즈 소리 ${quizSoundEnabled?'끄기':'켜기'}`:`Quiz sound ${quizSoundEnabled?'off':'on'}`} onClick={()=>setQuizSoundEnabled(value=>!value)}>{quizSoundEnabled?<SpeakerHigh size={20}/>:<SpeakerSlash size={20}/>}</button>
         </section>}
         {studioOpen && <FlagStudio key={`${selectedCode}:${mode}:${studioRevision}`} initialCode={selectedCode} initialCustom={mode==='custom'} language={language} onPreview={setWaveItem} onCountryChange={code=>selectCountry(code,true)} onModeChange={custom=>openMode(custom?'custom':'colour')} onOpenArtwork={(code,custom)=>{selectCountry(code,true);setMode(custom?'custom':'colour');}}/>}
+        {songOpen && <SongStage language={language} />}
         {saveError && <p className="save-alert" role="alert">{language==='ko'?saveError:'Could not save your progress. Check available storage.'}</p>}
         {collectionOpen&&<CountryCollection language={language} filter={collectionFilter} onFilter={setCollectionFilter} countries={collectionCountries} gallery={gallery} progress={progress} exploredCount={progress.discovered.filter(code=>countryByCode.has(code)).length} solvedCount={solvedCount} onClose={()=>setCollectionOpen(false)} onCountry={code=>{selectCountry(code,true);setMode("explore");}} onPreview={setWaveItem} onEdit={item=>{const defaults=readStudioDraft(browserStorage(),item.code,true);saveStudioDraft(browserStorage(),item.code,true,artworkDraft(item,defaults));setSelectedCode(item.code);setMode("custom");setStudioRevision(v=>v+1);setCollectionOpen(false);}} onDelete={item=>{try{const next=deleteCustomCountry(browserStorage(),item.id);setGallery(next);window.dispatchEvent(new Event(galleryChangeEvent));return true;}catch{return false;}}}/>}
 
         {waveItem&&<FlagWavePreview item={waveItem} language={language} onClose={()=>setWaveItem(null)}/>}
-        {!studioOpen && <>
+        {!studioOpen && !songOpen && <>
         <div className="intro-row">
           <div className="intro-copy"><div className="eyebrow"><Sparkle size={14} weight="fill" />{t.journey}</div><h1>{t.worldTrip}</h1></div>
           <div className="intro-note"><span className="note-icon">✈</span><span>{t.hold}</span><span className="note-sparkle">✦</span></div>
