@@ -85,6 +85,7 @@ export default function SongStage({ language = "ko" }) {
   const [apiFailed, setApiFailed] = useState(false);
   const [statusNotice, setStatusNotice] = useState("");
   const [replayNonce, setReplayNonce] = useState(0);
+  const [hasStarted, setHasStarted] = useState(false);
 
   const stageRef = useRef(null);
   const playerShellRef = useRef(null);
@@ -133,6 +134,7 @@ export default function SongStage({ language = "ko" }) {
     (id, scrollToTop = false) => {
       window.clearTimeout(skipTimerRef.current);
       setStatusNotice("");
+      setHasStarted(true);
       setCurrentId(id);
       markWatched(id);
       if (ytPlayerRef.current && ytReadyRef.current) {
@@ -179,7 +181,7 @@ export default function SongStage({ language = "ko" }) {
           rel: 0,
           modestbranding: 1,
           playsinline: 1,
-          autoplay: 1,
+          autoplay: 0,
           enablejsapi: 1,
           fs: 1,
         };
@@ -199,6 +201,7 @@ export default function SongStage({ language = "ko" }) {
               if (disposed) return;
               // 1 = PLAYING
               if (event.data === 1) {
+                setHasStarted(true);
                 setStatusNotice("");
                 markWatched(currentIdRef.current);
               }
@@ -272,6 +275,7 @@ export default function SongStage({ language = "ko" }) {
 
   const replayCurrent = () => {
     setStatusNotice("");
+    setHasStarted(true);
     if (ytPlayerRef.current && ytReadyRef.current) {
       try {
         ytPlayerRef.current.seekTo(0, true);
@@ -295,7 +299,7 @@ export default function SongStage({ language = "ko" }) {
     const params = new URLSearchParams({
       rel: "0",
       modestbranding: "1",
-      autoplay: "1",
+      autoplay: hasStarted ? "1" : "0",
       playsinline: "1",
       playlist: ordered.map((s) => s.id).join(","),
       loop: "1",
@@ -304,7 +308,7 @@ export default function SongStage({ language = "ko" }) {
       params.set("origin", window.location.origin);
     }
     return `https://www.youtube.com/embed/${activeSong.id}?${params.toString()}&_r=${replayNonce}`;
-  }, [activeSong.id, filteredSongs, replayNonce]);
+  }, [activeSong.id, filteredSongs, hasStarted, replayNonce]);
 
   const catMeta = SONG_CATEGORY_META[activeSong.category];
 
@@ -320,7 +324,9 @@ export default function SongStage({ language = "ko" }) {
           <div className="song-player-title-wrap">
             <span className="song-now-badge">
               <MusicNotes size={14} weight="fill" aria-hidden="true" />
-              {tr(`#${activeSong.num} 재생 중`, `#${activeSong.num} Playing`)}
+              {hasStarted
+                ? tr(`#${activeSong.num} 재생 중`, `#${activeSong.num} Playing`)
+                : tr(`#${activeSong.num} 재생 대기`, `#${activeSong.num} Ready`)}
             </span>
             <h2>{ko ? activeSong.title : activeSong.originalTitle}</h2>
           </div>
