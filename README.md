@@ -3,6 +3,7 @@
 지도 탐험, 수도 퀴즈, 국기 색칠, 나만의 국기 만들기를 한 페이지에서 즐기는 한국어·영어 어린이 학습 앱입니다.
 
 - [GitHub Pages에서 앱 열기](https://poeticecho.github.io/flags/)
+- [Vercel에서 앱 열기 (`makingflag.vercel.app`)](https://makingflag.vercel.app/)
 - [GitHub 저장소 (`PoeticEcho/flags`)](https://github.com/PoeticEcho/flags)
 - [Sites 앱 열기](https://flags.zap15.chatgpt.site)
 - [2026-10-22 수정판 열기](https://flags.zap15.chatgpt.site/?update=20261022)
@@ -19,6 +20,7 @@
 - **국기 보고 나라 맞추기 퀴즈 모드**: 퀴즈 문제 방식에 기존 `수도 이름`, `지도에서 찾기` 외에 **`국기 맞추기(Match the flag)`** 모드를 추가하여 국기 그림을 보고 같은 대륙의 4개 보기 중 알맞은 나라를 맞출 수 있습니다(`src/quiz-data.js`).
 - **내 국기 만들기 — 직선 구획 분할 및 폐곡선(닫힌 도형·곡선) 페인트통 채우기**: 직선(`선`) 도형으로 국기 바탕을 나누거나 직선끼리 만나 닫힌 다각형을 만들면 각 구획을 독립된 영역으로 인식해 페인트통과 그리기 도구로 서로 다른 색을 칠할 수 있으며, 크래용·색연필·사인펜으로 그린 닫힌 곡선(폐곡선) 안쪽도 페인트통으로 바로 채울 수 있습니다(`src/planar-regions.js`, `src/flag-art.js`, `src/custom-shapes.js`, `src/FlagStudio.jsx`).
 - **지도 위 미클릭 영토·속령·특별지역 55곳 전수 연결 및 검색 포커싱**: 홍콩·마카오(중국 연결), 소말릴란드/소말린란드(소말리아 연결), 푸에르토리코(미국령), 누벨칼레도니/뉴칼레도니아(바누아투 남서쪽 프랑스령) 등 `countries-10m.json`에 그려져 있던 55개 비독립 영토·속령·분쟁·특별지역을 전수 매핑하여 지도 클릭과 상단 통합 검색 모두에서 탐색할 수 있습니다(`src/map-territories.js`, `src/country-search.js`, `src/CountrySearchOptions.jsx`, `src/map-geometry.js`, `src/App.jsx`). 검색 결과에서 영토를 선택하면 연결 국가 안내와 함께 지도 화면이 해당 영토의 실제 지리 위치로 바로 포커싱되며, 기존 199곳 학습 목록과 퀴즈 동작은 그대로 유지합니다.
+- **Vercel 배포 경로(`outputDirectory: dist/client`) 및 SPA 라우팅 설정 추가**: `vite.config.mjs`가 클라이언트 정적 파일을 `dist/client`에 출력하기 때문에 Vercel 기본 출력 폴더(`dist`)와 어긋나 루트 접속 시 `404: NOT_FOUND`가 발생하던 문제를 해결하기 위해 `vercel.json`을 추가해 `outputDirectory: "dist/client"`, `buildCommand: "npm run build"`, SPA 리라이트 및 캐시 헤더를 명시했습니다.
 - 전체 자동 검사 140개와 프로덕션 빌드를 통과했습니다. 이번 환경에서는 화면 미리보기 서버가 없어 직접 포인터·터치 조작 검수는 하지 못했습니다.
 
 ## GitHub 및 GitHub Pages (`flags`) 배포
