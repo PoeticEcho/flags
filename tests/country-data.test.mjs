@@ -75,7 +75,7 @@ test('reviewed capital changes and countries without a single ordinary capital r
 
 test('sharing metadata is static, absolute and points to an included 1200×630 PNG',()=>{
  const html=readFileSync(new URL('../index.html',import.meta.url),'utf8');
- assert.match(html,/property="og:image" content="https:\/\/flags\.zap15\.chatgpt\.site\/og\.png"/);
+ assert.match(html,/property="og:image" content="https:\/\/makingflag\.vercel\.app\/og\.png"/);
  assert.match(html,/name="twitter:card" content="summary_large_image"/);
  const png=readFileSync(new URL('../public/og.png',import.meta.url));
  assert.equal(png.readUInt32BE(16),1200);assert.equal(png.readUInt32BE(20),630);

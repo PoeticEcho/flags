@@ -79,3 +79,61 @@ export function languageRoutePath(language, baseUrl = "/") {
   const base = normalizeBase(baseUrl);
   return language === "en" || language === "ko" ? `${base}${language}` : base;
 }
+
+const ROUTE_SEO = {
+  explore: {
+    ko: {
+      title: "세계지도 나라찾기·국기찾기·어린이국가 — 꼬마 세계 탐험대",
+      description: "199곳 세계지도에서 나라찾기·국기찾기와 55개 영토·속령 탐험, 각 나라의 어린이 국가 듣기와 여행 엽서를 무료로 즐겨요.",
+    },
+    en: {
+      title: "Explore World Map & Flags — Little World Explorers",
+      description: "Explore 199 destinations and 55 territories on an interactive world map with flags, capitals, stories, and national anthems.",
+    },
+  },
+  quiz: {
+    ko: {
+      title: "나라퀴즈·국기퀴즈·수도퀴즈 — 꼬마 세계 탐험대",
+      description: "어린이 국기퀴즈, 수도 이름 맞추기, 세계지도 나라찾기 퀴즈로 재미있게 탐험 도장을 모아 보세요.",
+    },
+    en: {
+      title: "World Flag & Capital Quiz — Little World Explorers",
+      description: "Play bilingual world flag quizzes, capital city challenges, and map pin games for kids.",
+    },
+  },
+  colour: {
+    ko: {
+      title: "어린이국기 색칠·국기그리기 — 꼬마 세계 탐험대",
+      description: "199곳 세계 국기를 크레용·색연필·사인펜·페인트통으로 직접 색칠하고 3D로 펄럭여 보는 무료 어린이 국기그리기 공방입니다.",
+    },
+    en: {
+      title: "Colour World Flags — Little World Explorers",
+      description: "Colour official world flags with paint bucket, crayon, pencil, marker and watch your finished flag wave in 3D.",
+    },
+  },
+  custom: {
+    ko: {
+      title: "나만의 국기 만들기·국기그리기 — 꼬마 세계 탐험대",
+      description: "직선 구획 분할, 폐곡선 색칠, 20종 도형·태극 문양으로 나만의 어린이국기를 만들고 3D로 펄럭여 보세요.",
+    },
+    en: {
+      title: "Create Your Own Flag — Little World Explorers",
+      description: "Design your own custom flag with shapes, motifs, line-divided sections, and 3D waving preview.",
+    },
+  },
+  song: {
+    ko: {
+      title: "국기송듣기·세계 나라 노래 25곡 — 꼬마 세계 탐험대",
+      description: "어린이 국기송, 세계 수도송, 7대륙·5대양 동요 등 엄선 25곡을 키즈 안전 플레이어로 연속 감상해 보세요.",
+    },
+    en: {
+      title: "25 World Flag & Geography Songs — Little World Explorers",
+      description: "Listen to 25 curated kids songs about world flags, countries, capitals, continents, and oceans with auto-play.",
+    },
+  },
+};
+
+export function routeSeoMeta(mode = "explore", language = "ko") {
+  const entry = ROUTE_SEO[mode] || ROUTE_SEO.explore;
+  return entry[language === "en" ? "en" : "ko"];
+}

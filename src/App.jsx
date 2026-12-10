@@ -46,7 +46,7 @@ import CapitalQuizAnswers from "./CapitalQuizAnswers.jsx";
 import { readProgress, addProgress, quizPool, progressKey } from "./progress.js";
 import { learningData } from "./learning-data.js";
 import {populationSourceUrl} from './population.js';
-import {parseAppRoute,routePathFor,languageRoutePath} from './app-routes.js';
+import {parseAppRoute,routePathFor,languageRoutePath,routeSeoMeta} from './app-routes.js';
 import {generatedLocationOptions, capitalName, capitalRole, createQuizQuestion, quizQuestionText, quizMapFrame, wrongCapitalHint} from "./quiz-data.js";
 import {antarcticSymbols} from './polar-data.js';
 import {priorityCountryCodes} from './priority-countries.js';
@@ -499,7 +499,16 @@ function App() {
 
   useEffect(() => {
     document.documentElement.lang = language;
-  }, [language]);
+    const seo = routeSeoMeta(mode, language);
+    if (seo?.title) document.title = seo.title;
+    const desc = document.querySelector('meta[name="description"]');
+    if (desc && seo?.description) desc.setAttribute("content", seo.description);
+    const canonical = document.querySelector('link[rel="canonical"]');
+    if (canonical && typeof window !== "undefined" && /^https?:/.test(window.location.protocol)) {
+      const path = routePathFor(mode, import.meta.env.BASE_URL);
+      canonical.setAttribute("href", `${window.location.origin}${path}`);
+    }
+  }, [language, mode]);
 
   useEffect(() => {
     const keyboard = (event) => {

@@ -5,7 +5,7 @@
   "outputDirectory": "dist/client",
   "rewrites": [
     {
-      "source": "/((?!assets/|flags/|data/|api/).*)",
+      "source": "/((?!assets/|flags/|data/|api/|robots\\.txt$|sitemap\\.xml$|favicon\\.ico$|favicon\\.svg$|favicon-32\\.png$|apple-touch-icon\\.png$|og\\.png$|site\\.webmanifest$).*)",
       "destination": "/index.html"
     }
   ],
