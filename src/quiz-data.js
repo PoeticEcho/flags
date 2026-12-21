@@ -1,5 +1,6 @@
 import {capitalQuizRoster as roster,capitalPoints} from './data.js';
 import {antarcticQuestions} from './polar-data.js';
+import {TRICK_VARIANT_HINTS} from './flag-trick-variants.js';
 export const capitalName=(country,language)=>country?.quizKind==='knowledge'?(language==='ko'?'없음':'None'):country?(language==='ko'?country.capitalKo:country.capital):'';
 export const capitalRole=(country,language)=>country?.capitalRole?.[language]||(language==='ko'?'수도':'Capital');
 export function capitalQuestion(country, language, onMap = false) {
@@ -63,6 +64,45 @@ export function flagQuizOptions(code,random=Math.random){
   hint:{ko:`${c.nameKo}의 ${capitalRole(c,'ko')} · ${c.capitalKo}`,en:`${capitalRole(c,'en')} of ${c.name} · ${c.capital}`}
  }));
 }
+export function trueFlagRealOptions(code,random=Math.random){
+ const country=roster.find(c=>c.code===code);if(!country)return [];
+ const sameContinent=shuffle(roster.filter(c=>c.code!==code&&quizContinent(c)===quizContinent(country)),random);
+ const otherContinent=shuffle(roster.filter(c=>c.code!==code&&quizContinent(c)!==quizContinent(country)),random);
+ const distractors=[...sameContinent.slice(0,3),...otherContinent.slice(0,2)];
+ if(distractors.length<5){
+  for(const c of sameContinent.slice(3)){if(distractors.length>=5)break;distractors.push(c);}
+ }
+ return shuffle([country,...distractors.slice(0,5)],random).map(c=>({
+  id:c.code,
+  code:c.code,
+  variantType:'real',
+  answer:c.name,
+  nameKo:c.nameKo,
+  name:c.name,
+  coordinates:capitalPoints[c.code]?.coordinates,
+  correct:c.code===code,
+  badge:{ko:'#유형1 다른 나라 국기',en:'Other country flag'},
+  hint:{ko:`이 국기는 ${c.nameKo}의 국기예요! (${capitalRole(c,'ko')} · ${c.capitalKo})`,en:`This is the flag of ${c.name}! (${capitalRole(c,'en')} · ${c.capital})`}
+ }));
+}
+export function trueFlagTrickOptions(code,random=Math.random){
+ const country=roster.find(c=>c.code===code);if(!country)return [];
+ const slots=[
+  {id:`${code}-true`,code,variantType:'true',answer:country.name,nameKo:country.nameKo,name:country.name,correct:true},
+  ...['type2','type3','type4','type5','type6'].map(t=>({
+   id:`${code}-${t}`,
+   code,
+   variantType:t,
+   answer:`${country.name} (${t})`,
+   nameKo:TRICK_VARIANT_HINTS[t].badge.ko,
+   name:TRICK_VARIANT_HINTS[t].badge.en,
+   correct:false,
+   badge:TRICK_VARIANT_HINTS[t].badge,
+   hint:TRICK_VARIANT_HINTS[t].hint
+  }))
+ ];
+ return shuffle(slots,random);
+}
 export function createQuizQuestion(code,questionType='mixed',random=Math.random){
  if(code==='AQ'){
   const question=antarcticQuestions[Math.min(antarcticQuestions.length-1,Math.floor(random()*antarcticQuestions.length))];
@@ -73,6 +113,20 @@ export function createQuizQuestion(code,questionType='mixed',random=Math.random)
    type:'flag',
    prompt:{ko:'이 국기는 어느 나라의 국기일까요?',en:'Which country does this flag belong to?'},
    options:flagQuizOptions(code,random)
+  };
+ }
+ if(questionType==='true-flag'||questionType==='true-flag-real'||questionType==='true-flag-trick'){
+  const country=roster.find(c=>c.code===code);
+  const variantMode=questionType==='true-flag-real'?'real':questionType==='true-flag-trick'?'trick':(random()<0.5?'real':'trick');
+  return {
+   type:'true-flag',
+   variantMode,
+   code,
+   prompt:{ko:`${country?.nameKo||code}의 올바른 국기를 고르세요.`,en:`Choose the correct flag of ${country?.name||code}.`},
+   subPrompt:variantMode==='real'
+    ?{ko:'기본 (#유형1) · 6개의 세계 국기 중 알맞은 국기를 골라보세요.',en:'Basic (#Type 1) · Pick the matching flag among 6 world flags.'}
+    :{ko:'심화 (#유형2~6) · 패턴·방향·문양·굵기·색 배치를 자세히 살펴보세요!',en:'Challenge (#Types 2–6) · Watch closely for pattern, flip, symbol, thickness & colour tricks!'},
+   options:variantMode==='real'?trueFlagRealOptions(code,random):trueFlagTrickOptions(code,random)
   };
  }
  return {type:questionType==='word'?'word':'map',options:capitalQuizOptions(code,random)};
