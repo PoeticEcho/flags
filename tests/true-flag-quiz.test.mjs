@@ -7,6 +7,7 @@ import { build } from "esbuild";
 import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { capitalQuizRoster, countryByCode } from "../src/data.js";
+import { priorityCountryCodes } from "../src/priority-countries.js";
 import {
   createQuizQuestion,
   quizQuestionText,
@@ -15,6 +16,7 @@ import {
 import {
   extractFlagPalette,
   generateFlagTrickVariants,
+  isCuratedTrickFlag,
   selectFiveTrickVariants,
   svgToDataUrl,
 } from "../src/flag-trick-variants.js";
@@ -98,11 +100,24 @@ test("#유형2~#유형6 (true-flag-trick) generates 5 distinct, valid SVG trick 
       assert.ok(v.badge?.ko && v.badge?.en, `${country.code} badge`);
       assert.ok(v.hint?.ko && v.hint?.en, `${country.code} hint`);
 
-      // Verify no duplicate element IDs inside the generated SVG
+      // Verify no duplicate element IDs, balanced XML tags, and no dangling #id references
       const ids = [...v.svg.matchAll(/\bid=["']([^"']+)["']/g)].map((m) => m[1]);
       const duplicates = ids.filter((id, idx) => ids.indexOf(id) !== idx);
       assert.deepEqual(duplicates, [], `Duplicate XML id in ${country.code} ${v.variantType}`);
+      const definedSet = new Set(ids);
+      for (const ref of v.svg.matchAll(/(?:xlink:href|href)=["']#([^"']+)["']/g)) {
+        assert.equal(definedSet.has(ref[1]), true, `Dangling href="#${ref[1]}" in ${country.code}`);
+      }
+      for (const ref of v.svg.matchAll(/url\(#([^)]+)\)/g)) {
+        assert.equal(definedSet.has(ref[1]), true, `Dangling url(#${ref[1]}) in ${country.code}`);
+      }
     }
+  }
+
+  // All 48 priority learning countries use dedicated textbook-grade curated vector archetypes
+  assert.equal(priorityCountryCodes.length, 48);
+  for (const code of priorityCountryCodes) {
+    assert.equal(isCuratedTrickFlag(code), true, `Priority country ${code} must be curated`);
   }
 
   // Verify invisible <clipPath> dummy fills (Benin gray, Zimbabwe #00f) never leak into palette
