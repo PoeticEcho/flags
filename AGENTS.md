@@ -273,3 +273,6 @@ Build app UI in `src/`. Keep `.openai/hosting.json`, `worker/index.js`, `scripts
 - Clamp line movement by endpoint coordinates, not the padded selection box; endpoints must reach all four flag-paper edges. Keep positive padded bounds for editing and stroke transformations.
 - A blank custom-country name is optional: assign one of 20 colour × 20 animal Korean names at save time, avoiding names of other saved custom cards in the current browser. After all 400 names are used, append an unused number. Preserve manual names, optional English names, stable card IDs, drafts and SVG titles.
 - Prepare a GitHub source ZIP with README, assets, tests and notices, excluding node_modules, build output, Git history and internal runtime state.
+
+## Approved browser icon
+- Keep the raster globe with a red pennant as the favicon. Preserve the existing social preview and the country flag artwork.
