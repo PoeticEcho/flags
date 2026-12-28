@@ -35,11 +35,22 @@ test('wrong word, map and science choices stay open without colouring the correc
  }
 });
 
+test("home offers all five activities without starting a map or a player", () => {
+  const html = renderToStaticMarkup(createElement(App));
+  assert.equal((html.match(/class="welcome-card /g) || []).length, 5);
+  for (const activity of ["explore", "quiz", "colour", "custom", "song"]) {
+    assert.match(html, new RegExp("welcome-" + activity + '"'));
+    assert.ok(existsSync(new URL("../public/assets/welcome/" + activity + ".webp", import.meta.url)));
+  }
+  assert.match(html, /install-tip/);
+  assert.doesNotMatch(html, /map-screen|song-stage|<iframe|<canvas/);
+});
+
 test('all 199 bilingual exploration screens put the whole flag card and quiz action in one stack',()=>{
  const previous=globalThis.window,previousRandom=Math.random;
  try{
   for(const language of ['ko','en'])for(const country of explorationRoster){
-   globalThis.window={matchMedia:()=>({matches:true}),localStorage:{getItem:key=>key==='world-explorer-settings-v1'?JSON.stringify({language,mode:'explore'}):null}};
+   globalThis.window={location:{pathname:"/explore"},matchMedia:()=>({matches:true}),localStorage:{getItem:key=>key==='world-explorer-settings-v1'?JSON.stringify({language,mode:'explore'}):null}};
    Math.random=()=> (explorationRoster.indexOf(country)+.5)/explorationRoster.length;
    const html=renderToStaticMarkup(createElement(App));
    const stack=html.match(/class="country-detail-stack">([\s\S]*?)<section class="story-reader"/);

@@ -21,6 +21,7 @@ import {
   SONG_CATEGORY_META,
   filterCuratedSongs,
   nextSongInSequence,
+  playerMetadata,
   readWatchedSongs,
   saveWatchedSongs,
 } from "./song-data.js";
@@ -94,14 +95,20 @@ export default function SongStage({ language = "ko" }) {
   const ytReadyRef = useRef(false);
   const skipTimerRef = useRef(null);
 
+  const pendingIdRef = useRef(null);
+  const [metadata, setMetadata] = useState({});
+  const songs = useMemo(
+    () => CURATED_SONGS.map((song) => metadata[song.id] ? { ...song, ...metadata[song.id] } : song),
+    [metadata]
+  );
   const filteredSongs = useMemo(
-    () => filterCuratedSongs(CURATED_SONGS, { category, query }),
-    [category, query]
+    () => filterCuratedSongs(songs, { category, query }),
+    [category, query, songs]
   );
 
   const activeSong = useMemo(
-    () => CURATED_SONGS.find((s) => s.id === currentId) || CURATED_SONGS[0],
-    [currentId]
+    () => songs.find((s) => s.id === currentId) || songs[0],
+    [currentId, songs]
   );
 
   const watchedSet = useMemo(() => new Set(watched), [watched]);
@@ -135,12 +142,15 @@ export default function SongStage({ language = "ko" }) {
       window.clearTimeout(skipTimerRef.current);
       setStatusNotice("");
       setHasStarted(true);
+      currentIdRef.current = id;
       setCurrentId(id);
       markWatched(id);
       if (ytPlayerRef.current && ytReadyRef.current) {
         try {
           ytPlayerRef.current.loadVideoById(id);
         } catch {}
+      } else {
+        pendingIdRef.current = id;
       }
       if (scrollToTop && playerShellRef.current) {
         playerShellRef.current.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -164,6 +174,23 @@ export default function SongStage({ language = "ko" }) {
   // Mark initial song watched when user enters and plays
   useEffect(() => {
     let disposed = false;
+    let metadataTimer;
+    function syncMetadata(player, id, retries = 3) {
+      if (disposed || currentIdRef.current !== id) return;
+      window.clearTimeout(metadataTimer);
+      const song = CURATED_SONGS.find((s) => s.id === id);
+      const fields = playerMetadata(song, player.getVideoData?.(), player.getDuration?.());
+      if (fields) {
+        setMetadata((prev) => {
+          const existing = prev[id] || song;
+          if (Object.keys(fields).every((key) => existing[key] === fields[key])) return prev;
+          return { ...prev, [id]: { ...prev[id], ...fields } };
+        });
+      }
+      if (retries && (!fields?.duration || (song.usePlayerTitle && !fields.title))) {
+        metadataTimer = window.setTimeout(() => syncMetadata(player, id, retries - 1), 700);
+      }
+    }
     setApiFailed(false);
 
     const mount = playerMountRef.current;
@@ -187,18 +214,28 @@ export default function SongStage({ language = "ko" }) {
         };
         if (hasHttpOrigin) playerVars.origin = window.location.origin;
 
-        ytPlayerRef.current = new YT.Player(playerMountRef.current, {
+        // YouTube replaces the target with an iframe. Keep React's mount intact.
+        const target = document.createElement("div");
+        mount.replaceChildren(target);
+        ytPlayerRef.current = new YT.Player(target, {
           videoId: currentIdRef.current,
           width: "100%",
           height: "100%",
           playerVars,
           events: {
-            onReady: () => {
+            onReady: ({ target }) => {
               if (disposed) return;
               ytReadyRef.current = true;
+              if (pendingIdRef.current) {
+                target.loadVideoById(pendingIdRef.current);
+                pendingIdRef.current = null;
+              } else syncMetadata(target, currentIdRef.current);
             },
             onStateChange: (event) => {
               if (disposed) return;
+              if (event.data === 1 || event.data === 5) {
+                syncMetadata(event.target, currentIdRef.current);
+              }
               // 1 = PLAYING
               if (event.data === 1) {
                 setHasStarted(true);
@@ -236,6 +273,7 @@ export default function SongStage({ language = "ko" }) {
 
     return () => {
       disposed = true;
+      window.clearTimeout(metadataTimer);
       window.clearTimeout(skipTimerRef.current);
       ytReadyRef.current = false;
       try {
@@ -406,7 +444,7 @@ export default function SongStage({ language = "ko" }) {
                 value={activeSong.id}
                 onChange={(e) => selectSong(e.target.value, false)}
               >
-                {CURATED_SONGS.map((song) => (
+                {songs.map((song) => (
                   <option key={song.id} value={song.id}>
                     {song.num}. [{song.channel}] {ko ? song.title : song.originalTitle} ({song.duration})
                   </option>

@@ -6,6 +6,7 @@ import {
   ArrowRight,
   Compass,
   GlobeHemisphereWest,
+  House,
   MapPin,
   Minus,
   Plus,
@@ -35,7 +36,9 @@ import CountryCollection from "./CountryCollection.jsx";
 import FlagWavePreview from "./FlagWavePreview.jsx";
 import {searchCountryMatches} from "./country-search.js";
 import PostcardPreview,{PostcardViewer} from './PostcardPreview.jsx';
-import {saveExplorerSettings} from './explorer-settings.js';
+import { Welcome } from "./Welcome.jsx";
+import { useInstall } from "./install.js";
+import {readExplorerSettings,saveExplorerSettings} from './explorer-settings.js';
 import {launchExplorerSettings} from './explorer-launch.js';
 import {mapFailureKind} from './map-failure.js';
 import {createQuizSound,quizRewardText} from './quiz-reward.js';
@@ -455,7 +458,9 @@ function MapView({ language, selectedCode, selectedCountry, selectedTerritory, o
 
 function App() {
   const [settings]=useState(()=>launchExplorerSettings(browserStorage(),countryByCode));
-  const [initialRoute]=useState(()=>typeof window!=="undefined"&&window.location?.pathname?parseAppRoute(window.location.pathname,import.meta.env.BASE_URL):{mode:null,language:null,matched:false});
+  const [initialRoute] = useState(() =>
+    parseAppRoute(globalThis.window?.location?.pathname || "/", import.meta.env?.BASE_URL)
+  );
   const [progress, setProgress] = useState(() => readProgress(browserStorage()));
   const [focusRequest, setFocusRequest] = useState({code:settings.selectedCode,requestId:1});
   const [collectionFilter,setCollectionFilter] = useState("priority");
@@ -473,7 +478,8 @@ function App() {
   const [storyIndex,setStoryIndex]=useState(0);
   const [selectedCode, setSelectedCode] = useState(settings.selectedCode);
   const [selectedTerritory, setSelectedTerritory] = useState(null);
-  const [mode, setMode] = useState(initialRoute.mode || settings.mode);
+  const [mode, setMode] = useState(initialRoute.mode || "home");
+  const install = useInstall();
   const studioOpen = mode === "colour" || mode === "custom";
   const songOpen = mode === "song";
   const quizCountryRef = useRef(initialRoute.mode === "quiz" ? settings.selectedCode : null);
@@ -504,7 +510,15 @@ function App() {
   const t = copy[language];
   const searchRef = useRef(null);
   const country = countryByCode.get(selectedCode);
-  useEffect(()=>{saveExplorerSettings(browserStorage(),{language,selectedCode,mode,poolSize,difficulty});},[language,selectedCode,mode,poolSize,difficulty]);
+  useEffect(() => {
+    const storage = browserStorage();
+    if (mode === "home") {
+      const saved = readExplorerSettings(storage, countryByCode);
+      if (saved.language !== language) saveExplorerSettings(storage, { ...saved, language });
+      return;
+    }
+    saveExplorerSettings(storage, {language,selectedCode,mode,poolSize,difficulty});
+  }, [language,selectedCode,mode,poolSize,difficulty]);
   const place = capitalPoints[selectedCode];
   const learning = learningData[selectedCode];
   const collectionCountries = collectionFilter === "priority" ? priorityCountryCodes.map(code=>countryByCode.get(code)) : collectionFilter === "visited" ? roster.filter(entry=>progress.discovered.includes(entry.code)) : roster;
@@ -609,6 +623,11 @@ function App() {
   const openMode = (next, updateUrl = true) => {
     autoAdvance.current.cancel();
     setSearchOpen(false);
+    if (next === "home") {
+      setCollectionOpen(false);
+      setPostcardItem(null);
+      setWaveItem(null);
+    }
     if (next === "quiz") {
       if (quizCountryRef.current === selectedCode && quizChoices) {
         setMode("quiz");
@@ -624,7 +643,7 @@ function App() {
   routeSyncRef.current = () => {
     const parsed = parseAppRoute(window.location?.pathname || "/", import.meta.env.BASE_URL);
     if (parsed.language) setLanguage(parsed.language);
-    openMode(parsed.mode || "explore", false);
+    openMode(parsed.mode || "home", false);
   };
   useEffect(() => {
     const onPopState = () => routeSyncRef.current?.();
@@ -672,13 +691,18 @@ function App() {
 
   const renderFlag = (code, size = "medium") => <img className={`flag-svg flag-${size}`} src={assetUrl(`/flags/${code.toLowerCase()}.svg`)} draggable={false} alt={`${countryByCode.get(code)?.name || code} ${code==='AQ'?'unofficial symbol':'flag'}`}/>;
 
+  if (mode === "home") {
+    return <Welcome language={language} title={t.appName} onLanguage={changeLanguage} onChoose={openMode} install={install} />;
+  }
+  const homeLabel = language === "ko" ? "첫 화면으로" : "Home";
   return (
     <div className={`app-shell ${studioOpen?"studio-screen":songOpen?"song-screen":"map-screen"}`} onDragStart={e=>e.preventDefault()}>
       <header className="topbar"><div className="toolbar-line">
-        <div className="brand-block">
-          <div className="brand-mark"><img src={assetUrl("/assets/globe-mascot.png")} alt="" /></div>
-          <div className="brand-words"><strong>{t.appName}</strong></div>
-        </div>
+        <button type="button" className="brand-block" onClick={() => openMode("home")} aria-label={homeLabel} title={homeLabel}>
+          <span className="brand-mark"><img src={assetUrl("/assets/welcome/guide.webp")} alt="" /></span>
+          <House className="brand-home" size={22} weight="fill" aria-hidden="true"/>
+          <span className="brand-words"><strong>{t.appName}</strong></span>
+        </button>
         <nav className="activity-tabs" aria-label={language==='ko'?'학습 모드':'Learning mode'}>
           {[['explore',GlobeHemisphereWest,language==='ko'?'지도 탐험':'Explore'],['quiz',MapPin,language==='ko'?'탐험 퀴즈':'Explorer quiz'],['colour',PaintBrush,language==='ko'?'국기 색칠':'Colour flags'],['custom',Palette,language==='ko'?'내 국기 만들기':'Create flag'],['song',MusicNotes,'SONG🎵']].map(([id,Icon,label])=><button key={id} className={mode===id?'active':''} aria-pressed={mode===id} onClick={()=>openMode(id)} aria-label={label} title={label}><Icon size={20} weight="duotone"/><span className="activity-label">{label}</span></button>)}
 

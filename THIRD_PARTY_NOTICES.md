@@ -10,3 +10,5 @@
 The prototype includes the complete `world-countries` database package as an installed dependency. Review ODbL attribution/share-alike requirements before distributing a modified or extracted copy of that database independently.
 - **Vatican geometry precision repair:** full-resolution Natural Earth 1:10m admin-0 polygon, extracted from https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_admin_0_countries.geojson on 2026-09-30. This replaces only the Vatican ring that was collapsed by the previous topology quantization; Natural Earth data is public domain.
 - **UI and tab icons:** Phosphor Icons React 2.1.10, MIT licensed, Copyright (c) 2020 Phosphor Icons. The existing GlobeHemisphereWest duotone icon is exported as the SVG/PNG favicon and touch icon. The unmodified license is preserved in `PHOSPHOR_ICONS_LICENSE.txt`; export provenance is in `artwork/favicon-icons.json`. These icons do not add country postcard artwork.
+
+- **Jua** (welcome screen), Copyright 2018 The Jua Project Authors. Distributed under the [SIL Open Font License 1.1](public/assets/welcome/OFL-Jua.txt).
