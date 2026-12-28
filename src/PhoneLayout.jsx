@@ -3,20 +3,19 @@ import { X, House, DotsThree, MagnifyingGlass, Star, CaretRight } from "@phospho
 
 import { assetUrl } from "./asset-url.js";
 
-const query = "(max-width: 600px) and (orientation: portrait)";
-function subscribe(listener) {
-  const media = window.matchMedia(query);
-  media.addEventListener("change", listener);
-  return () => media.removeEventListener("change", listener);
+function layoutQuery(query) {
+  function subscribe(listener) {
+    const media = window.matchMedia(query);
+    media.addEventListener("change", listener);
+    return () => media.removeEventListener("change", listener);
+  }
+  return function useLayoutQuery() {
+    return useSyncExternalStore(subscribe, () => window.matchMedia(query).matches, () => false);
+  };
 }
 
-export function usePhoneLayout() {
-  return useSyncExternalStore(
-    subscribe,
-    () => window.matchMedia(query).matches,
-    () => false,
-  );
-}
+export const usePhoneLayout = layoutQuery("(max-width: 600px) and (orientation: portrait)");
+export const useTabletToolbar = layoutQuery("(min-width: 601px) and (max-width: 1366px)");
 
 // The same content stays inline on a tablet. Only secondary content opens over
 // the active map, canvas or player, leaving those mounted and keeping their state.
@@ -61,10 +60,10 @@ const shortcuts = [
   ["song", "노래", "Songs"],
 ];
 
-export function PhoneNav({ language, mode, choose, onMore }) {
+export function ActivityNav({ language, mode, choose, onMore }) {
   const ko = language === "ko";
   return (
-    <nav className="phone-nav" aria-label={ko ? "놀이 선택" : "Choose an activity"}>
+    <nav className={onMore ? "phone-nav" : "tablet-nav"} aria-label={ko ? "놀이 선택" : "Choose an activity"}>
       <button className="brand-block" onClick={() => choose("home")}>
         <House weight="fill" size={22} />
         {ko ? "처음" : "Home"}
@@ -82,10 +81,10 @@ export function PhoneNav({ language, mode, choose, onMore }) {
           {ko ? kr : en}
         </button>
       ))}
-      <button aria-haspopup="dialog" className="phone-more" onClick={onMore}>
+      {onMore && <button aria-haspopup="dialog" className="phone-more" onClick={onMore}>
         <DotsThree weight="bold" size={26} />
         {ko ? "더보기" : "More"}
-      </button>
+      </button>}
     </nav>
   );
 }

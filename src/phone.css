@@ -1,3 +1,52 @@
+/* Shared illustrated shortcuts. Tablets keep search, stamps and both languages inline. */
+:is(.phone-nav,.tablet-nav) {display:grid;grid-template-columns:repeat(7,minmax(0,1fr));width:100%;height:100%;padding:4px 0}
+:is(.phone-nav,.tablet-nav) button {display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-width:0;padding:0;border:0;border-radius:13px;background:transparent;color:#365568;font:400 clamp(13px,3.8vw,17px)/1.1 Jua,sans-serif;cursor:pointer}
+.toolbar-line :is(.phone-nav,.tablet-nav) .brand-block {height:auto;gap:1px}
+:is(.phone-nav,.tablet-nav):lang(en) button {font-size:clamp(12px,3.4vw,16px)}
+:is(.phone-nav,.tablet-nav) button img,:is(.phone-nav,.tablet-nav) button svg {height:clamp(25px,4.25dvh,35px);width:84%;object-fit:contain;pointer-events:none}
+:is(.phone-nav,.tablet-nav) button svg {width:22px;color:var(--sea,#096f70)}
+:is(.phone-nav,.tablet-nav) button[aria-current] {color:#084962;background:#c9ebff;box-shadow:inset 0 -3px #5eafd5}
+:is(.phone-nav,.tablet-nav) [data-activity=quiz][aria-current] {background:#ffecb6;box-shadow:inset 0 -3px #efb139;color:#733f0a}
+:is(.phone-nav,.tablet-nav) [data-activity=colour][aria-current] {background:#ffe0d9;box-shadow:inset 0 -3px #e48062;color:#7c3632}
+:is(.phone-nav,.tablet-nav) [data-activity=custom][aria-current] {background:#ccf3dc;box-shadow:inset 0 -3px #4aac92;color:#07534c}
+:is(.phone-nav,.tablet-nav) [data-activity=song][aria-current] {background:#e6dfff;box-shadow:inset 0 -3px #9f8bdc;color:#533f91}
+:is(.phone-nav,.tablet-nav) button:active,.explorer-menu button:active {background:#dceee9}
+:is(.phone-nav,.tablet-nav) button:active :is(img,svg) {transform:scale(.9)}
+:is(.phone-nav,.tablet-nav) button:focus-visible {outline-offset:-2px}
+
+.tablet-toolbar {
+  display: grid;
+  grid-template-columns: minmax(276px, 1fr) clamp(104px, 18vw, 244px) auto;
+  min-width: 0;
+  gap: clamp(4px, .85vw, 10px);
+}
+.tablet-nav {grid-template-columns:repeat(6,minmax(0,1fr));gap:2px}
+.tablet-nav button {font-size:15px}
+.tablet-nav:lang(en) button {font-size:14px}
+.tablet-nav button :is(img,svg) {height:32px}
+.tablet-toolbar .global-search {width:100%;min-width:0;gap:5px;padding:0 8px}
+.tablet-toolbar .global-search input {font-size:16px}
+.tablet-toolbar .global-search input::placeholder {color:#56736f}
+.tablet-toolbar .topbar-actions {gap:6px}
+.tablet-toolbar .language-toggle {padding:2px}
+.tablet-toolbar .language-toggle button {min-width:44px;height:44px;padding:0 5px;color:#365568}
+.tablet-toolbar .language-toggle button.active {color:white}
+.tablet-toolbar .stamps-pill .stamp-label {display:inline}
+.tablet-toolbar .stamps-pill {min-width:0;width:auto;gap:4px;padding:0 8px;color:#775121}
+.tablet-toolbar .stamps-pill b {color:#8a5219}
+.tablet-toolbar .stamps-pill b i {color:#845f2c}
+@media (max-width:730px) {
+  .topbar:has(.tablet-toolbar) {padding-inline:6px}
+  .tablet-toolbar .stamps-pill .stamp-label {display:none}
+  .tablet-toolbar .stamps-pill {padding:0 5px}
+  .tablet-nav button,.tablet-nav:lang(en) button {font-size:13px}
+}
+@media (min-width:1024px) {
+  .tablet-nav button,.toolbar-line .tablet-nav .brand-block {flex-direction:row;gap:4px}
+  .tablet-nav button img {width:34px}
+  .tablet-nav button,.tablet-nav:lang(en) button {font-size:16px}
+}
+
 /* Match usePhoneLayout. The activity fills the visible browser viewport.
    Long secondary collections use their own dialog, outside the canvas. */
 @media (max-width:600px) and (orientation:portrait) {
@@ -232,20 +281,6 @@
 /* Keep all five activities in familiar positions, including the current one. */
 .app-shell {--bar:clamp(56px,8.8dvh,72px);--sea:#096f70;--deep:#104962;background:linear-gradient(#def3fc 0%,#f7f6eb 58%,#fff3db)}
 .app-shell .topbar {overflow:visible;flex:0 0 var(--bar);height:var(--bar);background:#fffef8;border:0;box-shadow:0 2px 4px #2b464619;}
-.phone-nav {display:grid;grid-template-columns:repeat(7,minmax(0,1fr));width:100%;height:100%;padding:4px 0}
-.phone-nav button {display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-width:0;padding:0;border:0;border-radius:13px;background:transparent;color:#365568;font:400 clamp(13px,3.8vw,17px)/1.1 Jua,sans-serif;cursor:pointer}
-.toolbar-line .phone-nav .brand-block {height:auto;gap:1px}
-.phone-nav:lang(en) button {font-size:clamp(12px,3.4vw,16px)}
-.phone-nav button img,.phone-nav button svg {height:clamp(25px,4.25dvh,35px);width:84%;object-fit:contain;pointer-events:none}
-.phone-nav button svg {width:22px;color:var(--sea)}
-.phone-nav button[aria-current] {color:#084962;background:#c9ebff;box-shadow:inset 0 -3px #5eafd5}
-.phone-nav [data-activity=quiz][aria-current] {background:#ffecb6;box-shadow:inset 0 -3px #efb139;color:#733f0a}
-.phone-nav [data-activity=colour][aria-current] {background:#ffe0d9;box-shadow:inset 0 -3px #e48062;color:#7c3632}
-.phone-nav [data-activity=custom][aria-current] {background:#ccf3dc;box-shadow:inset 0 -3px #4aac92;color:#07534c}
-.phone-nav [data-activity=song][aria-current] {background:#e6dfff;box-shadow:inset 0 -3px #9f8bdc;color:#533f91}
-.phone-nav button:active,.explorer-menu button:active {background:#dceee9}
-.phone-nav button:active :is(img,svg) {transform:scale(.9)}
-.phone-nav button:focus-visible {outline-offset:-2px}
 .topbar .toolbar-line>.global-search {position:absolute;bottom:0;right:15px;z-index:9;visibility:hidden;min-height:0;height:0}
 .topbar[data-mode=explore] .toolbar-line>.global-search {visibility:visible;height:44px;bottom:auto;top:calc(var(--bar) + 15px)}
 .topbar .compact-search-trigger {display:grid;place-items:center;width:44px;height:44px;background:#fffefa;color:var(--deep);border-radius:14px;box-shadow:0 2px 8px #263a4633;border:1px solid #cde1db}

@@ -111,6 +111,34 @@ def run(browser, url):
     page.set_viewport_size({"width": 768, "height": 1024})
     page.locator(".song-grid").wait_for(state="visible")
     assert not page.locator(".phone-library").count()
+    # Tablets keep the five activities and utility controls on one line.
+    for language in ("ko", "en"):
+        page.locator(".language-toggle button").nth(int(language == "en")).tap()
+        page.locator(f"html[lang={language}]").wait_for()
+        for width, height in [(601, 900), (768, 1024), (820, 1180), (1024, 768),
+                              (1180, 820), (1366, 1024)]:
+            page.set_viewport_size({"width": width, "height": height})
+            page.locator(".tablet-nav").wait_for()
+            page.evaluate("document.fonts.ready")
+            assert page.locator(".tablet-nav [data-activity]").count() == 5
+            assert page.locator(".topbar").evaluate("""bar => {
+              const controls = bar.querySelectorAll(
+                '.tablet-nav button, .global-search, .stamps-pill, .language-toggle button');
+              return controls.length === 10 && bar.scrollWidth <= bar.clientWidth &&
+                bar.scrollHeight <= bar.clientHeight && Array.from(controls).every(el => {
+                  const r = el.getBoundingClientRect();
+                  return r.width >= 44 && r.height >= 44 && r.left >= 0 && r.right <= innerWidth &&
+                    el.contains(document.elementFromPoint(r.x+r.width/2, r.y+r.height/2));
+                });
+            }"""), ("tablet toolbar", language, width)
+    page.set_viewport_size({"width": 768, "height": 1024})
+    page.locator(".stamps-pill").tap()
+    page.locator(".country-collection .close-collection").tap()
+    enter("explore")
+    page.locator("#country-search").fill("Seoul")
+    page.locator("#country-search-results [role=option]").first.wait_for()
+    page.keyboard.press("Escape")
+    print("tablet toolbar OK", flush=True)
 
 
 if __name__ == "__main__":

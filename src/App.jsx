@@ -1,5 +1,5 @@
 import NarrationButton from "./NarrationButton.jsx";
-import { PhoneNav, ExplorerMenu, PhoneSheet, usePhoneLayout } from "./PhoneLayout.jsx";
+import { ActivityNav, ExplorerMenu, PhoneSheet, usePhoneLayout, useTabletToolbar } from "./PhoneLayout.jsx";
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { Map as MapLibreMap, Marker as MapLibreMarker, setWorkerUrl } from "maplibre-gl";
 import mapWorkerUrl from "maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url";
@@ -463,6 +463,7 @@ function MapView({ phone, language, selectedCode, selectedCountry, selectedTerri
 
 function App() {
   const phone = usePhoneLayout();
+  const tablet = useTabletToolbar();
   const [menuOpen, setMenuOpen] = useState(false);
   useEffect(() => { if (!phone) setMenuOpen(false); }, [phone]);
   const [detailsOpen, setDetailsOpen] = useState(false);
@@ -717,8 +718,11 @@ function App() {
   const homeLabel = language === "ko" ? "첫 화면으로" : "Home";
   return (
     <div className={`app-shell ${studioOpen?"studio-screen":songOpen?"song-screen":"map-screen"}`} onDragStart={e=>e.preventDefault()}>
-      <header className="topbar" data-mode={mode}><div className="toolbar-line">
-        {phone ? <PhoneNav mode={mode} language={language} choose={openMode} onMore={()=>setMenuOpen(true)}/> : <>
+      <header className="topbar" data-mode={mode}><div className={tablet ? "toolbar-line tablet-toolbar" : "toolbar-line"}>
+        {phone || tablet ? (
+          <ActivityNav mode={mode} language={language} choose={openMode}
+            onMore={phone ? () => setMenuOpen(true) : undefined} />
+        ) : <>
         <button type="button" className="brand-block" onClick={() => openMode("home")} aria-label={homeLabel} title={homeLabel}>
           <span className="brand-mark"><img src={assetUrl("/assets/welcome/guide.webp")} alt="" /></span>
           <House className="brand-home" size={22} weight="fill" aria-hidden="true"/>
@@ -729,13 +733,13 @@ function App() {
 
         </nav>
         </>}
-        <CountrySearch language={language} value={search} open={searchOpen} openRequest={searchRequest} onOpen={openSearch} onChange={handleSearchInput} onSelect={chooseSearchResult} selectedCode={selectedCode} selectedTerritoryKey={selectedTerritory?.key || null} results={matchingCountries} inputRef={searchRef}/>
+        <CountrySearch tablet={tablet} language={language} value={search} open={searchOpen} openRequest={searchRequest} onOpen={openSearch} onChange={handleSearchInput} onSelect={chooseSearchResult} selectedCode={selectedCode} selectedTerritoryKey={selectedTerritory?.key || null} results={matchingCountries} inputRef={searchRef}/>
         {phone ? <ExplorerMenu language={language} open={menuOpen}
           onClose={()=>setMenuOpen(false)} onSearch={()=>setSearchRequest(n=>n+1)}
           onCollection={()=>setCollectionOpen(true)} onLanguage={changeLanguage}
           solved={solvedCount} total={roster.length}/> :
         <div className="topbar-actions">
-          <button className="stamps-pill" onClick={()=>{autoAdvance.current.cancel();setCollectionOpen(true);}} aria-haspopup="dialog" aria-label={`${t.progress} ${solvedCount}/${roster.length} · ${language==='ko'?'나라 카드 열기':'Open country cards'}`}><span className="stamp-icon"><Star size={17} weight="fill" /></span><span className="stamp-label">{t.progress}</span><b>{solvedCount}<i>/{roster.length}</i></b><span className="stamps-track"><span style={{ width: `${solvedCount / roster.length * 100}%` }} /></span></button>
+          <button className="stamps-pill" onClick={()=>{autoAdvance.current.cancel();setCollectionOpen(true);}} aria-haspopup="dialog" aria-label={`${t.progress} ${solvedCount}/${roster.length} · ${language==='ko'?'나라 카드 열기':'Open country cards'}`}><span className="stamp-icon"><Star size={17} weight="fill" /></span><span className="stamp-label">{tablet ? (ko ? "도장" : "Stamps") : t.progress}</span><b>{solvedCount}<i>/{roster.length}</i></b><span className="stamps-track"><span style={{ width: `${solvedCount / roster.length * 100}%` }} /></span></button>
           <div className="language-toggle" role="group" aria-label={t.language}>
             <button className={language === "ko" ? "active" : ""} aria-pressed={language === "ko"} onClick={() => changeLanguage("ko")}>한글</button>
             <button className={language === "en" ? "active" : ""} aria-pressed={language === "en"} onClick={() => changeLanguage("en")}>EN</button>
