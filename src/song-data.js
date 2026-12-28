@@ -69,13 +69,12 @@ export const CURATED_SONGS = [
     num: 5,
     id: "jhipskc0q-Q",
     category: "world",
-    title: "세계 국기송 · 다섯 번째 영상",
-    originalTitle: "World flag songs · Video 5",
-    channel: "YouTube",
-    duration: "–:––",
-    usePlayerTitle: true,
-    note: "어떤 나라를 찾았나요? 노래를 들으며 아는 국기를 찾아보세요.",
-    keywords: "세계 국기 폴란드볼 컨트리볼 Polandball countryballs flags",
+    title: "국가 규모 비교",
+    originalTitle: "Country Size Comparison",
+    channel: "StateBalls",
+    duration: "10:37",
+    note: "나라의 크기를 비교해 보세요. 지도에서 본 나라 중 어디가 가장 넓을까요?",
+    keywords: "세계 국기 폴란드볼 컨트리볼 Polandball countryballs flags 면적 크기",
   },
   {
     num: 6,
@@ -345,10 +344,6 @@ export function playerMetadata(song, video, seconds) {
     const hours = Math.floor(total / 3600);
     const minutes = String(Math.floor(total / 60) % 60).padStart(hours ? 2 : 1, "0");
     fields.duration = `${hours ? hours + ":" : ""}${minutes}:${String(total % 60).padStart(2, "0")}`;
-  }
-  if (song.usePlayerTitle) {
-    if (video.title?.trim()) fields.title = fields.originalTitle = video.title.trim();
-    if (video.author?.trim()) fields.channel = video.author.trim();
   }
   return Object.keys(fields).length ? fields : null;
 }

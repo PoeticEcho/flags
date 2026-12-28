@@ -66,15 +66,19 @@ test("watched song progress persists safely and ignores invalid or broken storag
   assert.equal(saveWatchedSongs({ setItem() { throw new Error("quota"); } }, [CURATED_SONGS[0].id]), false);
 });
 
-test("player times and replacement metadata stay tied to the selected video", () => {
+test("song 5 is complete before playback and player times stay tied to the selected video", () => {
   const [fifth, sixth] = CURATED_SONGS.slice(4, 6);
   assert.equal(fifth.id, "jhipskc0q-Q");
   assert.equal(sixth.id, "yvAjxmhn3OM");
   assert.equal(sixth.duration, "2:51");
-  const video = {video_id: fifth.id, title: "New video", author: "Channel"};
-  assert.deepEqual(playerMetadata(fifth, video, 125), {
-    title: video.title, originalTitle: video.title, channel: video.author, duration: "2:05",
-  });
+  assert.equal(fifth.channel, "StateBalls");
+  assert.equal(fifth.title, "국가 규모 비교");
+  assert.equal(fifth.duration, "10:37");
+  const video = {video_id: fifth.id};
+  assert.equal(playerMetadata(fifth, video, 0), null);
+  assert.deepEqual(playerMetadata(fifth, video, 637), {duration: "10:37"});
+  assert.deepEqual(playerMetadata(fifth, video, 638), {duration: "10:38"});
+  assert.equal(fifth.duration, "10:37");
   assert.equal(playerMetadata(sixth, video, 125), null);
   assert.equal(playerMetadata(sixth, {video_id: sixth.id}, 0), null);
   assert.equal(playerMetadata(sixth, undefined, 171), null);

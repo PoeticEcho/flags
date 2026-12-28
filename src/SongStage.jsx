@@ -187,7 +187,7 @@ export default function SongStage({ language = "ko" }) {
           return { ...prev, [id]: { ...prev[id], ...fields } };
         });
       }
-      if (retries && (!fields?.duration || (song.usePlayerTitle && !fields.title))) {
+      if (retries && !fields?.duration) {
         metadataTimer = window.setTimeout(() => syncMetadata(player, id, retries - 1), 700);
       }
     }
