@@ -1,0 +1,405 @@
+@font-face {
+  font-family: Jua;
+  src: url("/assets/welcome/jua.woff2") format("woff2");
+  font-display: swap;
+}
+
+.welcome {
+  --blue: #104c63;
+  --teal: #087b79;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  isolation: isolate;
+  padding: max(64px, 6svh) 4vw max(72px, 14svh);
+  background: #e8f6ff url("/assets/welcome/world.webp") center center / 100% 100% no-repeat;
+  color: var(--blue);
+  font:
+    400 1rem/1.2 Jua,
+    ui-rounded,
+    sans-serif;
+}
+.welcome button {
+  cursor: pointer;
+  border: 0;
+  background: transparent;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+.welcome button:focus-visible {
+  outline: 4px solid #084d91;
+  outline-offset: 4px;
+}
+.welcome-tools {
+  position: absolute;
+  top: max(18px, env(safe-area-inset-top));
+  right: 3.2vw;
+}
+.welcome-language,
+.install-tip,
+.install-link {
+  display: flex;
+  background: #fffffff2;
+  border-radius: 40px;
+  padding: 4px;
+  box-shadow:
+    0 3px 0 #16516421,
+    0 6px 18px #14507419;
+}
+.welcome-language button {
+  font-size: 17px;
+  padding: 3px 17px 0;
+  min-height: 38px;
+  border-radius: inherit;
+}
+.welcome-language button[aria-pressed="true"] {
+  background: var(--teal);
+  color: white;
+}
+.welcome-heading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.3vw;
+  text-align: center;
+  margin-bottom: clamp(24px, 5svh, 64px);
+}
+.welcome-guide,
+.welcome-plane {
+  width: min(14vw, 22svh, 225px);
+}
+.welcome-guide {
+  transform: rotate(-7deg);
+}
+.welcome-plane {
+  transform: rotate(-8deg) translateY(-10%);
+}
+.welcome-heading h1 {
+  margin: 0;
+  color: #064969;
+  letter-spacing: -0.035em;
+  font: inherit;
+  font-size: min(7.2vw, 11svh, 116px);
+  line-height: 1.18;
+  -webkit-text-stroke: 0.13em #fffefa;
+  paint-order: stroke fill;
+  text-shadow:
+    0 0.095em 0 #ffffff,
+    0 0.14em 0.08em #13628738;
+}
+.welcome:lang(en) h1 {
+  font-size: min(5.7vw, 9svh, 94px);
+}
+.welcome-heading p {
+  font-size: min(2.35vw, 3.8svh, 38px);
+  margin: 0.45em 0 0;
+  color: #155d64;
+  display: inline-block;
+  padding: 0 0.46em;
+  background: linear-gradient(transparent 52%, #ffe18d 52% 87%, transparent 87%);
+  border-radius: 38%;
+}
+.welcome-choices {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: min(1.55vw, 28px);
+  width: min(92vw, 158svh, 1440px);
+}
+.welcome-explore {
+  --tint: #cbf0ff;
+  --edge: #469dcb;
+  --ink: #13547c;
+}
+.welcome-quiz {
+  --tint: #ffe8a2;
+  --edge: #eea636;
+  --ink: #7b440c;
+}
+.welcome-colour {
+  --tint: #ffdad3;
+  --edge: #e38271;
+  --ink: #883631;
+}
+.welcome-custom {
+  --tint: #c8f2db;
+  --edge: #42ad8d;
+  --ink: #0f6559;
+}
+.welcome-song {
+  --tint: #e5ddff;
+  --edge: #9785d6;
+  --ink: #543f94;
+}
+.welcome .welcome-card {
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 7% 0 9%;
+  gap: clamp(6px, 1.5svh, 18px);
+  border: clamp(4px, 0.42vw, 7px) solid white;
+  border-radius: clamp(20px, 2.6vw, 42px);
+  background: linear-gradient(178deg, #fffdf6 6%, var(--tint));
+  box-shadow:
+    0 7px var(--edge),
+    0 12px 0 #6c503117,
+    0 16px 26px #64401f26;
+  color: var(--ink);
+  font-size: min(2.32vw, 3.94svh, 36px);
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+  white-space: nowrap;
+  transition:
+    transform 0.2s,
+    box-shadow 0.2s;
+}
+.welcome-card img {
+  width: 74%;
+  aspect-ratio: 1;
+  object-fit: contain;
+  transition: transform 0.24s;
+}
+@media (hover: hover) {
+  .welcome-card:hover {
+    transform: translateY(-8px);
+  }
+  .welcome-card:hover img {
+    transform: rotate(-5deg) scale(1.08);
+  }
+  .welcome-language button:hover,
+  .welcome-install button:hover {
+    text-decoration: underline;
+  }
+}
+.welcome .welcome-card:active {
+  transform: translateY(5px);
+  box-shadow:
+    0 2px var(--edge),
+    0 7px 16px #64513129;
+}
+.welcome-install {
+  margin-top: clamp(30px, 5.4svh, 68px);
+  min-height: 48px;
+  font-size: 18px;
+}
+.welcome-install button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  gap: 9px;
+  padding: 0 14px;
+  border-radius: 30px;
+}
+.install-tip button + button {
+  width: 40px;
+  padding: 0;
+  background: #edf5f5;
+}
+.install-dialog {
+  border-radius: 28px;
+  width: min(420px, 92vw);
+  border: 0;
+  color: var(--blue);
+  padding: 24px;
+  text-align: center;
+  background: #fffdf5;
+}
+.install-dialog::backdrop {
+  background: #12314370;
+  backdrop-filter: blur(5px);
+}
+.install-dialog .install-close {
+  position: absolute;
+  right: 10px;
+  top: 10px;
+}
+.install-dialog h2 {
+  font: inherit;
+  font-size: 26px;
+  margin: 8px 0 16px;
+}
+.install-dialog .install-action {
+  background: var(--teal);
+  color: white;
+  width: 100%;
+  min-height: 48px;
+}
+.install-dialog ol,
+.install-dialog p {
+  font:
+    600 16px/1.55 system-ui,
+    sans-serif;
+  text-align: left;
+  word-break: keep-all;
+}
+.install-dialog ol {
+  padding-left: 24px;
+}
+.install-dialog li {
+  margin: 10px 0;
+}
+.install-dialog p {
+  font-size: 14px;
+  color: #4f6672;
+  margin: 0;
+}
+
+@media (max-aspect-ratio: 6/5) {
+  .welcome {
+    background-size: 142% 100%;
+  }
+  .welcome-choices {
+    width: min(90vw, 72svh);
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: min(3vw, 2.6svh);
+  }
+  .welcome-card {
+    grid-column: span 2;
+  }
+  .welcome-custom {
+    grid-column: 2 / span 2;
+  }
+  .welcome .welcome-card {
+    font-size: min(3.6vw, 3svh);
+  }
+  .welcome-heading h1 {
+    font-size: 8vw;
+  }
+  .welcome:lang(en) h1 {
+    font-size: 6.2vw;
+  }
+  .welcome-heading p {
+    font-size: 3.4vw;
+  }
+  .welcome-heading {
+    margin-bottom: 3svh;
+  }
+  .welcome {
+    padding-bottom: 9svh;
+  }
+}
+@media (max-width: 600px) and (orientation: portrait), (max-aspect-ratio: 2/3) {
+  .welcome {
+    background-size: auto 100%;
+    background-position: 26% center;
+    padding: 60px 4vw max(20px, 6svh);
+  }
+  .welcome-tools {
+    top: max(12px, env(safe-area-inset-top));
+    right: 4vw;
+  }
+  .welcome-language button {
+    font-size: 15px;
+    padding-inline: 13px;
+    min-height: 34px;
+  }
+  .welcome-heading {
+    margin-bottom: 2.6svh;
+    gap: 2vw;
+  }
+  .welcome-plane {
+    position: absolute;
+    top: 9px;
+    left: 5vw;
+    width: min(25vw, 11svh);
+    transform: rotate(-6deg);
+  }
+  .welcome-guide {
+    width: min(19vw, 11svh);
+  }
+  .welcome-heading h1 {
+    font-size: min(9.2vw, 5svh);
+  }
+  .welcome:lang(en) h1 {
+    font-size: min(6.85vw, 4svh);
+  }
+  .welcome-heading p {
+    font-size: min(4.8vw, 2.7svh);
+  }
+  .welcome-choices {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: min(2.45svh, 24px) 4vw;
+    width: min(90vw, 52svh);
+  }
+  .welcome .welcome-card {
+    grid-column: auto;
+    gap: 0.5svh;
+    padding: 4% 0;
+    font-size: min(5.5vw, 3.1svh);
+    border-radius: 24px;
+    box-shadow:
+      0 5px var(--edge),
+      0 10px 15px #59422229;
+  }
+  .welcome-card img {
+    width: min(26vw, 13.4svh);
+  }
+  .welcome .welcome-song {
+    grid-column: 1/-1;
+    flex-direction: row;
+    justify-content: center;
+    gap: 5%;
+    padding: 1.5% 0;
+  }
+  .welcome-song img {
+    width: min(17.5vw, 8svh);
+  }
+  .welcome-install {
+    font-size: min(4vw, 18px);
+    margin-top: 3.1svh;
+  }
+  .welcome-install button {
+    gap: 4px;
+    padding: 0 8px;
+  }
+  .install-tip button + button {
+    padding: 0;
+  }
+}
+@media (orientation: landscape) and (max-height: 540px) {
+  .welcome {
+    padding: 46px 4vw 5vh;
+  }
+  .welcome-tools {
+    top: 6px;
+    right: 8px;
+  }
+  .welcome-language button {
+    min-height: 30px;
+    font-size: 14px;
+    padding: 0 9px;
+  }
+  .welcome-heading {
+    margin-bottom: 4svh;
+  }
+  .welcome-heading p {
+    display: none;
+  }
+  .welcome-guide,
+  .welcome-plane {
+    width: 16svh;
+  }
+  .welcome-install {
+    margin-top: 6svh;
+    font-size: 15px;
+  }
+  .welcome-install button {
+    min-height: 32px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .welcome .welcome-card,
+  .welcome-card img {
+    transition: none;
+  }
+  .welcome .welcome-card:hover,
+  .welcome-card:hover img {
+    transform: none;
+  }
+}

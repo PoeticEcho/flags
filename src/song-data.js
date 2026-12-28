@@ -67,14 +67,15 @@ export const CURATED_SONGS = [
   },
   {
     num: 5,
-    id: "eWXZ7-_o_R4",
+    id: "jhipskc0q-Q",
     category: "world",
-    title: "어린이용 세계 나라·지도·국기 정리 (Happy Okapi)",
-    originalTitle: "COUNTRIES of the World for Kids - Learn Continents, Countries Map, Names and Flags",
-    channel: "Happy Okapi",
-    duration: "7:23",
-    note: "대륙별 지도 위치, 나라 이름, 국기를 차분하고 정확한 발음으로 정리해 주어 최신 국명 학습에 좋습니다.",
-    keywords: "어린이 지도 국기 차분 Happy Okapi flags map",
+    title: "세계 국기송 · 다섯 번째 영상",
+    originalTitle: "World flag songs · Video 5",
+    channel: "YouTube",
+    duration: "–:––",
+    usePlayerTitle: true,
+    note: "어떤 나라를 찾았나요? 노래를 들으며 아는 국기를 찾아보세요.",
+    keywords: "세계 국기 폴란드볼 컨트리볼 Polandball countryballs flags",
   },
   {
     num: 6,
@@ -83,7 +84,7 @@ export const CURATED_SONGS = [
     title: "The Nations of the World (Full Song!) — 폴란드볼 세계 나라 송",
     originalTitle: "The Nations of the World (Full Song!) - Polandball Official",
     channel: "Polandball Official",
-    duration: "4:00",
+    duration: "2:51",
     note: "귀여운 폴란드볼(컨트리볼) 애니메이션과 경쾌한 리듬으로 세계 여러 나라들을 신나게 따라 부르는 풀버전 노래입니다.",
     keywords: "폴란드볼 컨트리볼 세계 나라 국기 Polandball Official Nations of the World full song",
   },
@@ -333,4 +334,21 @@ export function saveWatchedSongs(storage, ids) {
   } catch {
     return false;
   }
+}
+
+// YouTube can report zero before metadata arrives, or still describe the previous video.
+export function playerMetadata(song, video, seconds) {
+  if (!song || video?.video_id !== song.id) return null;
+  const fields = {};
+  if (Number.isFinite(seconds) && seconds >= 1) {
+    const total = Math.round(seconds);
+    const hours = Math.floor(total / 3600);
+    const minutes = String(Math.floor(total / 60) % 60).padStart(hours ? 2 : 1, "0");
+    fields.duration = `${hours ? hours + ":" : ""}${minutes}:${String(total % 60).padStart(2, "0")}`;
+  }
+  if (song.usePlayerTitle) {
+    if (video.title?.trim()) fields.title = fields.originalTitle = video.title.trim();
+    if (video.author?.trim()) fields.channel = video.author.trim();
+  }
+  return Object.keys(fields).length ? fields : null;
 }

@@ -81,6 +81,16 @@ export function languageRoutePath(language, baseUrl = "/") {
 }
 
 const ROUTE_SEO = {
+  home: {
+    ko: {
+      title: "꼬마 세계 탐험대 — 세계 지도와 국기 놀이",
+      description: "지도 탐험, 탐험 퀴즈, 국기 색칠, 내 국기 만들기, 국기송 중에서 오늘의 놀이를 골라 보세요.",
+    },
+    en: {
+      title: "Little World Explorers — Maps and flags",
+      description: "Explore the world, play a quiz, colour flags, make your own flag or listen to flag songs.",
+    },
+  },
   explore: {
     ko: {
       title: "세계지도 나라찾기·국기찾기·어린이국가 — 꼬마 세계 탐험대",

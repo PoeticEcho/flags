@@ -276,3 +276,9 @@ Build app UI in `src/`. Keep `.openai/hosting.json`, `worker/index.js`, `scripts
 
 ## Approved browser icon
 - Keep the raster globe with a red pennant as the favicon. Preserve the existing social preview and the country flag artwork.
+
+## First visit and installation
+
+- Start at an illustrated five-activity chooser on the base URL. Keep explicit activity links usable and preserve saved art and progress when returning home.
+- Offer install help on first visit and keep it accessible afterward. On Android Samsung Internet, explain both web app installation and the Home screen shortcut. No separate APK download is required.
+- Keep the fifth song linked to `jhipskc0q-Q` and check displayed durations against the selected YouTube video.

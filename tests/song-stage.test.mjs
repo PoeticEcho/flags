@@ -6,6 +6,7 @@ import {
   SONG_CATEGORY_META,
   filterCuratedSongs,
   nextSongInSequence,
+  playerMetadata,
   readWatchedSongs,
   saveWatchedSongs,
 } from "../src/song-data.js";
@@ -63,4 +64,20 @@ test("watched song progress persists safely and ignores invalid or broken storag
   assert.deepEqual(readWatchedSongs(storage), [CURATED_SONGS[0].id]);
   assert.deepEqual(readWatchedSongs({ getItem: () => "{broken" }), []);
   assert.equal(saveWatchedSongs({ setItem() { throw new Error("quota"); } }, [CURATED_SONGS[0].id]), false);
+});
+
+test("player times and replacement metadata stay tied to the selected video", () => {
+  const [fifth, sixth] = CURATED_SONGS.slice(4, 6);
+  assert.equal(fifth.id, "jhipskc0q-Q");
+  assert.equal(sixth.id, "yvAjxmhn3OM");
+  assert.equal(sixth.duration, "2:51");
+  const video = {video_id: fifth.id, title: "New video", author: "Channel"};
+  assert.deepEqual(playerMetadata(fifth, video, 125), {
+    title: video.title, originalTitle: video.title, channel: video.author, duration: "2:05",
+  });
+  assert.equal(playerMetadata(sixth, video, 125), null);
+  assert.equal(playerMetadata(sixth, {video_id: sixth.id}, 0), null);
+  assert.equal(playerMetadata(sixth, undefined, 171), null);
+  assert.deepEqual(playerMetadata(sixth, { ...video, video_id: sixth.id }, 171), {duration: "2:51"});
+  assert.deepEqual(playerMetadata(sixth, {video_id: sixth.id}, 3671), {duration: "1:01:11"});
 });

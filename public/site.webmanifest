@@ -2,7 +2,7 @@
   "name": "꼬마 세계 탐험대 · Little World Explorers",
   "short_name": "꼬마 세계 탐험대",
   "description": "어린이 국기그리기, 세계지도 나라찾기, 국기퀴즈·수도퀴즈, 어린이국가 및 국기송듣기 학습 앱",
-  "start_url": "/",
+  "start_url": "./",
   "display": "standalone",
   "background_color": "#fffaf2",
   "theme_color": "#fffaf2",
@@ -17,6 +17,18 @@
       "src": "apple-touch-icon.png",
       "sizes": "180x180",
       "type": "image/png"
+    },
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
     }
-  ]
+  ],
+  "scope": "./",
+  "id": "./"
 }
