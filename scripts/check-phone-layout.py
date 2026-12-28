@@ -11,6 +11,13 @@ def check(page, name, controls):
         page.set_viewport_size({"width": width, "height": height})
         page.evaluate("() => document.fonts.ready")
         page.wait_for_function("() => window.innerWidth === document.documentElement.clientWidth")
+        if name != "home":
+            assert page.locator(".phone-nav [data-activity]").count() == 5
+            assert page.locator(".phone-nav [aria-current=page]").count() == 1
+            assert page.locator(".phone-nav button").evaluate_all("""items => items.every(el => {
+              const r = el.getBoundingClientRect();
+              return r.width >= 44 && r.height >= 44 && r.left >= 0 && r.right <= innerWidth;
+            })"""), (name, width, "phone navigation")
         for selector in controls:
             element = page.locator(selector).last
             element.wait_for(state="visible")
@@ -31,6 +38,7 @@ def run(browser, url):
       localStorage.setItem('world-explorer-settings-v1', JSON.stringify({
         language: 'ko', selectedCode: 'KR', mode: 'colour', difficulty: 'mixed'
       }));
+      window.speechSynthesis.speak = utterance => { window.spoken = utterance.text };
       window.YT = {Player: class { destroy() {} }};
     """)
     page.route("https://**/*", lambda request: request.abort())
@@ -38,12 +46,23 @@ def run(browser, url):
     check(page, "home", [".welcome-song", ".install-tip button"])
 
     def enter(mode):
-        if page.locator(".brand-block").count():
-            page.locator(".brand-block").tap()
-        page.locator(".welcome-" + mode).tap()
+        if page.locator(".welcome").count():
+            page.locator(".welcome-" + mode).tap()
+        else:
+            page.locator(f'[data-activity="{mode}"]').tap()
+        page.locator(f'[data-activity="{mode}"][aria-current=page]').wait_for()
 
     enter("explore")
     check(page, "map", [".map-shell", ".phone-actions button"])
+    page.locator(".compact-search-trigger").tap()
+    page.locator("#country-search").fill("서울")
+    page.locator("#country-search-results [role=option]").first.wait_for()
+    page.keyboard.press("Escape")
+    page.locator(".phone-more").tap()
+    page.locator(".explorer-menu [lang=en]").tap()
+    page.locator("html[lang=en]").wait_for()
+    page.locator(".explorer-menu [lang=ko]").tap()
+    page.locator(".sheet-body header button").tap()
     page.locator(".phone-actions button").first.tap()
     page.locator(".sheet-body header button").tap()
     enter("quiz")
@@ -51,11 +70,23 @@ def run(browser, url):
         page.locator(".learning-controls select").last.select_option(mode)
         choice = ".flag-quiz-choice" if mode == "true-flag" else ".capital-option"
         check(page, mode, [choice, ".quiz-card .primary-action"])
+        if mode == "flag":
+            page.locator(".card-sound").tap()
+            assert page.evaluate("window.spoken") == page.locator(".quiz-question-wrap h2").text_content()
+            page.locator(".capital-option").filter(has_not_text="대한민국").first.tap()
+            page.locator(".retry-prompt").wait_for()
+            assert page.locator(".capital-option:enabled").count() == 4
 
     for mode in ["colour", "custom"]:
         enter(mode)
         check(page, mode, [".art-tool", ".flag-paper", ".finish-country"])
-        page.locator(".tray-switch button").nth(1).tap()
+        if mode == "colour":
+            page.locator(".sample-trigger").tap()
+            page.locator(".full-sample").wait_for()
+            page.locator(".sheet-body header button").tap()
+            page.locator(".art-tool").first.tap()
+        else:
+            page.locator(".ink-shortcut").tap()
         check(page, mode + " palette", [".color-well", ".flag-paper", ".finish-country"])
     page.locator(".tray-switch button").nth(2).tap()
     page.locator(".symbol-toggle").tap()

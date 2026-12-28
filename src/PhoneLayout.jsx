@@ -1,5 +1,7 @@
 import { useEffect, useRef, useSyncExternalStore } from "react";
-import { X } from "@phosphor-icons/react";
+import { X, House, DotsThree, MagnifyingGlass, Star, CaretRight } from "@phosphor-icons/react";
+
+import { assetUrl } from "./asset-url.js";
 
 const query = "(max-width: 600px) and (orientation: portrait)";
 function subscribe(listener) {
@@ -48,5 +50,89 @@ export function PhoneSheet({ phone, open, onClose, title, language, children }) 
         <div className="sheet-content">{children}</div>
       </div>
     </dialog>
+  );
+}
+
+const shortcuts = [
+  ["explore", "지도", "Map"],
+  ["quiz", "퀴즈", "Quiz"],
+  ["colour", "색칠", "Colour"],
+  ["custom", "만들기", "Make"],
+  ["song", "노래", "Songs"],
+];
+
+export function PhoneNav({ language, mode, choose, onMore }) {
+  const ko = language === "ko";
+  return (
+    <nav className="phone-nav" aria-label={ko ? "놀이 선택" : "Choose an activity"}>
+      <button className="brand-block" onClick={() => choose("home")}>
+        <House weight="fill" size={22} />
+        {ko ? "처음" : "Home"}
+      </button>
+      {shortcuts.map(([id, kr, en]) => (
+        <button
+          key={id}
+          data-activity={id}
+          aria-current={mode === id ? "page" : undefined}
+          onClick={() => {
+            if (mode !== id) choose(id);
+          }}
+        >
+          <img src={assetUrl("assets/welcome/" + id + ".webp")} alt="" draggable="false" />
+          {ko ? kr : en}
+        </button>
+      ))}
+      <button aria-haspopup="dialog" className="phone-more" onClick={onMore}>
+        <DotsThree weight="bold" size={26} />
+        {ko ? "더보기" : "More"}
+      </button>
+    </nav>
+  );
+}
+
+export function ExplorerMenu({ language, open, onClose, onSearch, onCollection, onLanguage, solved, total }) {
+  const ko = language === "ko";
+  return (
+    <PhoneSheet
+      phone
+      open={open}
+      language={language}
+      onClose={onClose}
+      title={ko ? "탐험 메뉴" : "Explorer menu"}
+    >
+      <div className="explorer-menu">
+        <button
+          onClick={() => {
+            onClose();
+            onSearch();
+          }}
+        >
+          <MagnifyingGlass weight="bold" size={22} />
+          {ko ? "나라와 수도 찾기" : "Find countries and capitals"}
+          <CaretRight />
+        </button>
+        <button
+          onClick={() => {
+            onClose();
+            onCollection();
+          }}
+        >
+          <Star size={22} weight="fill" color="#dd9516" />
+          {ko ? "나라 카드와 도장" : "Cards and stamps"}{" "}
+          <small>
+            {solved} / {total}
+          </small>
+          <CaretRight />
+        </button>
+        <div role="group" aria-label={ko ? "언어" : "Language"}>
+          <button lang="ko" aria-pressed={ko} onClick={() => onLanguage("ko")}>
+            한국어
+          </button>
+          <button lang="en" aria-pressed={!ko} onClick={() => onLanguage("en")}>
+            English
+          </button>
+        </div>
+      </div>
+    </PhoneSheet>
   );
 }

@@ -409,7 +409,7 @@ export default function SongStage({ language = "ko" }) {
               title={tr("한 곡이 끝나면 다음 곡으로 자동 재생", "Automatically play the next song when one ends")}
             >
               <Repeat size={16} weight="bold" />
-              <span>{phone ? tr("연속", "Auto") : autoAdvance ? tr("연속 재생 켜짐", "Auto-next ON") : tr("연속 재생 끔", "Auto-next OFF")}</span>
+              <span>{phone ? (autoAdvance ? tr("연속 켬", "Auto on") : tr("연속 끔", "Auto off")) : autoAdvance ? tr("연속 재생 켜짐", "Auto-next ON") : tr("연속 재생 끔", "Auto-next OFF")}</span>
             </button>
             <button
               type="button"
