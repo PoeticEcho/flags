@@ -1,3 +1,4 @@
+import NarrationButton from "./NarrationButton.jsx";
 import { PhoneNav, ExplorerMenu, PhoneSheet, usePhoneLayout } from "./PhoneLayout.jsx";
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { Map as MapLibreMap, Marker as MapLibreMarker, setWorkerUrl } from "maplibre-gl";
@@ -683,18 +684,6 @@ function App() {
     if (mode === "quiz") startQuiz(next);
   };
 
-  const playName = () => {
-    if (!country?.name || !("speechSynthesis" in window)) return;
-    const text = phone && mode === "quiz"
-      ? quizQuestionText(quizChoices, country, language)
-      : countryName(country, language);
-    window.speechSynthesis.cancel();
-    const utterance = new SpeechSynthesisUtterance(text);
-    utterance.lang = language === "ko" ? "ko-KR" : "en-US";
-    window.speechSynthesis.cancel();
-    window.speechSynthesis.speak(utterance);
-  };
-
   const handleSearchInput = (value) => {
     if(value.trim())autoAdvance.current.cancel();
     setSearch(value);
@@ -717,8 +706,14 @@ function App() {
   const quizType = mode === "quiz" ? quizChoices?.type : null;
   const showMap = !phone || mode === "explore" || quizType === "map";
   const infoTitle = countryName(country, language);
-  const speechLabel = phone && mode === "quiz" ? (ko ? "문제 듣기" : "Read question") : t.speak;
-  const speaker = <button className="card-sound" onClick={playName} aria-label={speechLabel} title={speechLabel}><SpeakerHigh size={18} weight="fill" /></button>;
+  const questionText = mode === "quiz" ? quizQuestionText(quizChoices, country, language) : null;
+  const speaker = <NarrationButton
+    text={questionText ?? countryName(country, language)}
+    language={language}
+    label={questionText ? (ko ? "문제 듣기" : "Read question") : t.speak}
+    question={mode === "quiz" ? quizChoices : null}
+    answer={textChoice}
+  />;
   const homeLabel = language === "ko" ? "첫 화면으로" : "Home";
   return (
     <div className={`app-shell ${studioOpen?"studio-screen":songOpen?"song-screen":"map-screen"}`} onDragStart={e=>e.preventDefault()}>
@@ -867,7 +862,7 @@ function App() {
               <>
                 <div className="quiz-banner"><div className="quiz-banner-icon"><MapPin size={21} weight="fill" /></div><div><span>{t.selected}</span><strong>{quizChoices?.type==='flag'&&quizStatus!=='correct'?(language==='ko'?'어느 나라의 국기일까요?':'Mystery flag'):quizChoices?.type==='true-flag'&&quizStatus!=='correct'?countryName(country, language):<>{countryName(country, language)} {renderFlag(selectedCode, "small")}</>}</strong></div><span className="quiz-step">{pool.some(entry=>entry.code===selectedCode)?<>{pool.findIndex(entry=>entry.code===selectedCode)+1}<i>/{pool.length}</i></>:<small>{language==='ko'?'개별 탐험':'Individual'}</small>}</span></div>
                 <div className="quiz-journey" aria-label={language==='ko'?`이번 탐험 정답 ${sessionCorrect}개`:`This adventure: ${sessionCorrect} correct answers`}><span className="journey-stars" aria-hidden="true">{[0,1,2].map(index=><Star key={index} size={19} weight={((sessionCorrect-1)%3+1)>index&&sessionCorrect>0?'fill':'regular'}/>)}</span><span>{phone ? (ko ? `정답 ${sessionCorrect}개` : `${sessionCorrect} correct`) : ko?`이번 탐험 · 정답 ${sessionCorrect}`:`This adventure · ${sessionCorrect} correct`}</span>{phone && quizStatus==="wrong" && <b className="retry-prompt" role="status">{ko?"다시 골라 봐요!":"Try again!"}</b>}{phone && speaker}</div>
-                <div className="quiz-question-wrap"><span className="question-label"><Sparkle size={14} weight="fill" />{quizChoices?.type==='knowledge'?(language==='ko'?'극지 탐험 퀴즈':'Polar explorer quiz'):quizChoices?.type==='true-flag'?(quizChoices.variantMode==='trick'?(language==='ko'?'심화 국기 퀴즈 · #유형2~6':'Challenge flag quiz · #Types 2–6'):(language==='ko'?'기본 국기 퀴즈 · #유형1':'Basic flag quiz · #Type 1')):quizChoices?.type==='flag'?(language==='ko'?'국기 보고 나라 찾기':'Match the flag'):t.discover}</span>{phone && quizType==='word' && <div className="quiz-mystery-flag-wrap">{renderFlag(selectedCode,"large")}</div>}{quizChoices?.type==='flag'&&<div className="quiz-mystery-flag-wrap"><img className="quiz-mystery-flag" src={assetUrl(`/flags/${selectedCode.toLowerCase()}.svg`)} draggable={false} alt={language==='ko'?'어느 나라의 국기일까요?':'Mystery flag to identify'}/></div>}<h2 ref={questionHeading} tabIndex={-1}>{quizQuestionText(quizChoices,country,language)}</h2><p>{quizChoices?.type === "true-flag" ? (quizChoices.subPrompt?.[language] || t.choose) : quizChoices?.type === "map" ? t.lookFor : t.choose}</p></div>
+                <div className="quiz-question-wrap"><span className="question-label"><Sparkle size={14} weight="fill" />{quizChoices?.type==='knowledge'?(language==='ko'?'극지 탐험 퀴즈':'Polar explorer quiz'):quizChoices?.type==='true-flag'?(quizChoices.variantMode==='trick'?(language==='ko'?'심화 국기 퀴즈 · #유형2~6':'Challenge flag quiz · #Types 2–6'):(language==='ko'?'기본 국기 퀴즈 · #유형1':'Basic flag quiz · #Type 1')):quizChoices?.type==='flag'?(language==='ko'?'국기 보고 나라 찾기':'Match the flag'):t.discover}</span>{phone && quizType==='word' && <div className="quiz-mystery-flag-wrap">{renderFlag(selectedCode,"large")}</div>}{quizChoices?.type==='flag'&&<div className="quiz-mystery-flag-wrap"><img className="quiz-mystery-flag" src={assetUrl(`/flags/${selectedCode.toLowerCase()}.svg`)} draggable={false} alt={language==='ko'?'어느 나라의 국기일까요?':'Mystery flag to identify'}/></div>}<h2 ref={questionHeading} tabIndex={-1}>{questionText}</h2><p>{quizChoices?.type === "true-flag" ? (quizChoices.subPrompt?.[language] || t.choose) : quizChoices?.type === "map" ? t.lookFor : t.choose}</p></div>
 
                 {quizChoices?.type === "true-flag" ? (
                   <FlagGridQuizAnswers

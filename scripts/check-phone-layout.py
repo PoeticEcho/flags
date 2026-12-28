@@ -38,6 +38,12 @@ def run(browser, url):
       localStorage.setItem('world-explorer-settings-v1', JSON.stringify({
         language: 'ko', selectedCode: 'KR', mode: 'colour', difficulty: 'mixed'
       }));
+      const nativeAudio = window.Audio;
+      window.Audio = function(url) {
+        const audio = new nativeAudio(url);
+        audio.addEventListener("playing", () => { window.voice = audio });
+        return audio;
+      };
       window.speechSynthesis.speak = utterance => { window.spoken = utterance.text };
       window.YT = {Player: class { destroy() {} }};
     """)
@@ -72,6 +78,14 @@ def run(browser, url):
         check(page, mode, [choice, ".quiz-card .primary-action"])
         if mode == "flag":
             page.locator(".card-sound").tap()
+            page.wait_for_function("window.voice?.currentTime > 0")
+            assert "/voices/ko/quiz/" in page.evaluate("window.voice.currentSrc")
+            assert not page.evaluate("window.spoken")
+            page.locator('.card-sound[data-reading="true"]').tap()
+            assert page.evaluate("window.voice.paused")
+            page.route("**/voices/ko/quiz/*.mp3", lambda route: route.abort())
+            page.locator(".card-sound").tap()
+            page.wait_for_function("!!window.spoken")
             assert page.evaluate("window.spoken") == page.locator(".quiz-question-wrap h2").text_content()
             page.locator(".capital-option").filter(has_not_text="대한민국").first.tap()
             page.locator(".retry-prompt").wait_for()

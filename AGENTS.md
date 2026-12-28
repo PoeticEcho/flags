@@ -288,3 +288,6 @@ Build app UI in `src/`. Keep `.openai/hosting.json`, `worker/index.js`, `scripts
 - On portrait phones, keep the five main activities usable without page scrolling. Preserve the iPad and desktop layouts.
 - Keep map questions, all answer choices, hints, the flag canvas and the active drawing tray accessible in the visible viewport. Longer references, song browsing and galleries can open in a separate panel.
 - Make portrait controls intuitive for children. Keep the same illustrated shortcuts in a stable order across activities, label actions clearly and show feedback where children are already looking.
+
+## Korean narration
+- Use the typhoon-lab TTS engine for Korean sentence narration. Keep quiz speech aligned with the visible question on phones and larger screens. Never announce the answer to a mystery flag question.
