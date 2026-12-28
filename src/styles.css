@@ -115,6 +115,7 @@ button:focus-visible, input:focus-visible { outline: 3px solid #6aadd0; outline-
 .card-kicker svg { color: #d59a4d; }
 .card-sound { width: 31px; height: 31px; display: grid; place-items: center; border: 1px solid #ede8db; border-radius: 10px; color: #7d9b89; background: #fbfbf5; cursor: pointer; }
 .card-sound:hover { background: #eff7ee; }
+.country-card .card-sound[data-reading="true"] { background: #086966; color: white; border-color: #086966; }
 .arrival-label { display: inline-flex; align-items: center; gap: 5px; align-self: flex-start; margin-bottom: 8px; color: #b48142; font-size: 11px; font-weight: 900; }
 .arrival-spark { color: #e3ac52; font-size: 15px; }
 .country-heading { display: flex; align-items: center; gap: 11px; min-height: 52px; margin-bottom: 12px; }

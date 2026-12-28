@@ -1,3 +1,4 @@
+import { PhoneSheet, usePhoneLayout } from "./PhoneLayout.jsx";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
   ArrowClockwise,
@@ -73,6 +74,8 @@ function fallbackThumbnail(num, channel) {
 }
 
 export default function SongStage({ language = "ko" }) {
+  const phone = usePhoneLayout();
+  const [libraryOpen,setLibraryOpen] = useState(false);
   const ko = language === "ko";
   const tr = (k, e) => (ko ? k : e);
 
@@ -401,11 +404,12 @@ export default function SongStage({ language = "ko" }) {
               type="button"
               className={`song-btn ${autoAdvance ? "is-active" : "secondary"}`}
               aria-pressed={autoAdvance}
+              aria-label={tr("연속 재생", "Auto-next")}
               onClick={() => setAutoAdvance((v) => !v)}
               title={tr("한 곡이 끝나면 다음 곡으로 자동 재생", "Automatically play the next song when one ends")}
             >
               <Repeat size={16} weight="bold" />
-              <span>{autoAdvance ? tr("연속 재생 켜짐", "Auto-next ON") : tr("연속 재생 끔", "Auto-next OFF")}</span>
+              <span>{phone ? (autoAdvance ? tr("연속 켬", "Auto on") : tr("연속 끔", "Auto off")) : autoAdvance ? tr("연속 재생 켜짐", "Auto-next ON") : tr("연속 재생 끔", "Auto-next OFF")}</span>
             </button>
             <button
               type="button"
@@ -524,6 +528,11 @@ export default function SongStage({ language = "ko" }) {
         </div>
       </div>
 
+      {phone && <button className="phone-library" onClick={()=>setLibraryOpen(true)} aria-haspopup="dialog">
+        <MusicNotes size={20} weight="fill"/>{tr("25곡 목록과 검색", "Browse and search 25 songs")}
+      </button>}
+      <PhoneSheet phone={phone} open={libraryOpen} title={tr("국기송 목록","Flag songs")} language={language} onClose={()=>setLibraryOpen(false)}>
+      {phone && <p className="song-note">{activeSong.note}</p>}
       {/* Filter & Quick Search Strip */}
       <div className="song-filter-bar">
         <div className="song-cat-pills" role="tablist" aria-label={tr("주제별 필터", "Category filter")}>
@@ -605,7 +614,7 @@ export default function SongStage({ language = "ko" }) {
                 className={`song-card ${playing ? "playing" : ""}`}
                 aria-pressed={playing}
                 aria-label={`${song.num}. ${ko ? song.title : song.originalTitle}`}
-                onClick={() => selectSong(song.id, true)}
+                onClick={() => {setLibraryOpen(false);selectSong(song.id, !phone)}}
               >
                 <div className="song-thumb-box">
                   <img
@@ -638,6 +647,7 @@ export default function SongStage({ language = "ko" }) {
           })
         )}
       </div>
+      </PhoneSheet>
     </section>
   );
 }

@@ -282,3 +282,16 @@ Build app UI in `src/`. Keep `.openai/hosting.json`, `worker/index.js`, `scripts
 - Start at an illustrated five-activity chooser on the base URL. Keep explicit activity links usable and preserve saved art and progress when returning home.
 - Offer install help on first visit and keep it accessible afterward. On Android Samsung Internet, explain both web app installation and the Home screen shortcut. No separate APK download is required.
 - Keep the fifth song linked to `jhipskc0q-Q` and check displayed durations against the selected YouTube video.
+
+## Portrait phones
+
+- On portrait phones, keep the five main activities usable without page scrolling. Preserve the iPad and desktop activity layouts.
+- Keep map questions, all answer choices, hints, the flag canvas and the active drawing tray accessible in the visible viewport. Longer references, song browsing and galleries can open in a separate panel.
+- Make portrait controls intuitive for children. Keep the same illustrated shortcuts in a stable order across activities, label actions clearly and show feedback where children are already looking.
+
+## Tablet navigation
+
+- Keep the five illustrated activities, home, search, stamp collection and both languages reachable without scrolling the toolbar in either orientation. Keep the map, quiz and drawing area at their existing height.
+
+## Korean narration
+- Use the typhoon-lab TTS engine for Korean sentence narration. Keep quiz speech aligned with the visible question on phones and larger screens. Never announce the answer to a mystery flag question.
