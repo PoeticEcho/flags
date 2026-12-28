@@ -1,3 +1,4 @@
+import { PhoneSheet, usePhoneLayout } from "./PhoneLayout.jsx";
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { Map as MapLibreMap, Marker as MapLibreMarker, setWorkerUrl } from "maplibre-gl";
 import mapWorkerUrl from "maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url";
@@ -94,7 +95,7 @@ function countryName(country, language) {
   return language === "ko" ? country.nameKo : country.name;
 }
 
-function MapView({ language, selectedCode, selectedCountry, selectedTerritory, onSelect, onSelectTerritory, onAnswer, quizMode, quizStatus, quizChoices, textChoice, region, setRegion, focusRequest,onUnavailable,onOpenCards,onWordQuiz }) {
+function MapView({ phone, language, selectedCode, selectedCountry, selectedTerritory, onSelect, onSelectTerritory, onAnswer, quizMode, quizStatus, quizChoices, textChoice, region, setRegion, focusRequest,onUnavailable,onOpenCards,onWordQuiz }) {
   const hostRef = useRef(null);
   const fitQuizRef=useRef(null);
   const mapRef = useRef(null);
@@ -361,12 +362,12 @@ function MapView({ language, selectedCode, selectedCountry, selectedTerritory, o
     }
     const frame=quizChoices.type==='knowledge'?{bounds:regionBounds.Antarctica,wrapped:false}:quizMapFrame(quizChoices.options);
     if(!frame)return;
-    const fit=()=>{const {width,height}=hostRef.current.getBoundingClientRect();map.stop();map.setRenderWorldCopies(true);map.fitBounds(nearestWorldBounds(frame.bounds,map.getCenter().lng),{padding:{top:Math.min(140,height*.34),bottom:Math.min(95,height*.24),left:Math.min(85,width*.24),right:Math.min(85,width*.24)},duration:motionDuration(650),maxZoom:5.4});};
+    const fit=()=>{const {width,height}=hostRef.current.getBoundingClientRect();map.stop();map.setRenderWorldCopies(true);map.fitBounds(nearestWorldBounds(frame.bounds,map.getCenter().lng),{padding:phone ? {top:Math.min(64,height*.3),bottom:Math.min(86,height*.4),left:55,right:55} : {top:Math.min(140,height*.34),bottom:Math.min(95,height*.24),left:Math.min(85,width*.24),right:Math.min(85,width*.24)},duration:motionDuration(650),maxZoom:5.4});};
     fitQuizRef.current=fit;fit();const observer=new ResizeObserver(fit);observer.observe(hostRef.current);return()=>{observer.disconnect();fitQuizRef.current=null;};
-  }, [ready, quizMode, quizChoices, selectedCode, selectedCountry]);
+  }, [ready, quizMode, quizChoices, selectedCode, selectedCountry, phone]);
 
   const handlePointerDown = (event) => {
-    if (!mapRef.current || event.button>0 || event.target.closest("button, input, .map-region-list")) return;
+    if (!mapRef.current || event.button>0 || event.target.closest("button, input, select, .map-region-list")) return;
     activePointersRef.current.add(event.pointerId);
     if (activePointersRef.current.size>1) {
       ignoreClickUntilRef.current=Date.now()+800;
@@ -436,7 +437,9 @@ function MapView({ language, selectedCode, selectedCountry, selectedTerritory, o
 
       </div>
       {!quizMode&&!mapLoadError&&<div className="map-region-list" role="group" aria-label={t.region}>
-        {continentItems.map((item) => (
+        {phone ? <select value={region} aria-label={t.region} onChange={event => flyToRegion(event.target.value)}>
+          {continentItems.map(item => <option key={item.code} value={item.code}>{item.icon} {item.label[language]}</option>)}
+        </select> : continentItems.map((item) => (
           <button className={`region-chip ${region === item.code ? "active" : ""}`} key={item.code} onClick={() => flyToRegion(item.code)} aria-pressed={region === item.code}>
             <span aria-hidden="true">{item.icon}</span>{item.label[language]}
           </button>
@@ -457,6 +460,8 @@ function MapView({ language, selectedCode, selectedCountry, selectedTerritory, o
 }
 
 function App() {
+  const phone = usePhoneLayout();
+  const [detailsOpen, setDetailsOpen] = useState(false);
   const [settings]=useState(()=>launchExplorerSettings(browserStorage(),countryByCode));
   const [initialRoute] = useState(() =>
     parseAppRoute(globalThis.window?.location?.pathname || "/", import.meta.env?.BASE_URL)
@@ -553,6 +558,7 @@ function App() {
     autoAdvance.current.cancel();answerLock.current=false;focusQuestion.current=false;
     setCollectionOpen(false);
     setSelectedCode(code);
+    setDetailsOpen(false);
     setSelectedTerritory(null);
     setProgress(v => addProgress(v, "discovered", code));
     setRegion(found.region || "World");
@@ -572,6 +578,7 @@ function App() {
     autoAdvance.current.cancel();answerLock.current=false;focusQuestion.current=false;
     setCollectionOpen(false);
     setSelectedCode(territory.linkedCode);
+    setDetailsOpen(true);
     setSelectedTerritory({ ...territory, clickCoordinates });
     setProgress(v => addProgress(v, "discovered", territory.linkedCode));
     setRegion(territory.region || linked.region || "World");
@@ -608,6 +615,7 @@ function App() {
 
   const startQuiz = (code = selectedCode, questionType = difficulty, updateUrl = true) => {
     autoAdvance.current.cancel();answerLock.current=false;focusQuestion.current=true;
+    setDetailsOpen(false);
     setSelectedTerritory(null);
     quizCountryRef.current = code;
     setMode("quiz");
@@ -621,6 +629,7 @@ function App() {
   };
 
   const openMode = (next, updateUrl = true) => {
+    setDetailsOpen(false);
     autoAdvance.current.cancel();
     setSearchOpen(false);
     if (next === "home") {
@@ -694,6 +703,11 @@ function App() {
   if (mode === "home") {
     return <Welcome language={language} title={t.appName} onLanguage={changeLanguage} onChoose={openMode} install={install} />;
   }
+  const ko = language === "ko";
+  const quizType = mode === "quiz" ? quizChoices?.type : null;
+  const showMap = !phone || mode === "explore" || quizType === "map";
+  const infoTitle = ko ? "나라 정보" : "Country info";
+  const speaker = <button className="card-sound" onClick={playName} aria-label={t.speak} title={t.speak}><SpeakerHigh size={18} weight="fill" /></button>;
   const homeLabel = language === "ko" ? "첫 화면으로" : "Home";
   return (
     <div className={`app-shell ${studioOpen?"studio-screen":songOpen?"song-screen":"map-screen"}`} onDragStart={e=>e.preventDefault()}>
@@ -721,8 +735,8 @@ function App() {
       <main className="main-content">
 
         {mode==='quiz' && <section className="learning-controls" aria-label={language==='ko'?'퀴즈 설정':'Quiz settings'}>
-          <label>{language==='ko'?'학습 묶음':'Study set'} <select value={poolSize} onChange={e=>setPoolSize(Number(e.target.value))}>{[20,40,48,60,100,120,197,roster.length].map(n=><option key={n} value={n}>{n===48?(language==='ko'?'주요 48개국':'Priority 48'):n===roster.length?(language==='ko'?`전체 ${n}곳`:`All ${n} places`):language==='ko'?`${n}개국`:`${n} countries`}</option>)}</select></label>
-          <label>{language==='ko'?'문제 방식':'Question type'} <select value={difficulty.startsWith('true-flag')?'true-flag':(mapUnavailable&&difficulty==='mixed'?'word':difficulty)} onChange={e=>{setDifficulty(e.target.value);startQuiz(selectedCode,e.target.value);}}><option value="word">{language==='ko'?'수도 이름':'Capital names'}</option><option value="true-flag">{language==='ko'?'올바른 국기 고르기 (6개)':'Pick the true flag (6)'}</option><option value="flag">{language==='ko'?'국기 보고 나라 찾기':'Match the flag'}</option><option value="mixed" disabled={mapUnavailable}>{language==='ko'?'지도에서 찾기':'Find on map'}</option></select></label>
+          <label>{!phone && (ko?'학습 묶음':'Study set')} <select aria-label={ko?'학습 묶음':'Study set'} value={poolSize} onChange={e=>setPoolSize(Number(e.target.value))}>{[20,40,48,60,100,120,197,roster.length].map(n=><option key={n} value={n}>{phone?(ko?(n===roster.length?'전체':n+'개국'):(n===roster.length?'All':n+' places')):n===48?(language==='ko'?'주요 48개국':'Priority 48'):n===roster.length?(language==='ko'?`전체 ${n}곳`:`All ${n} places`):language==='ko'?`${n}개국`:`${n} countries`}</option>)}</select></label>
+          <label>{!phone && (ko?'문제 방식':'Question type')} <select aria-label={ko?'문제 방식':'Question type'} value={difficulty.startsWith('true-flag')?'true-flag':(mapUnavailable&&difficulty==='mixed'?'word':difficulty)} onChange={e=>{setDifficulty(e.target.value);startQuiz(selectedCode,e.target.value);}}><option value="word">{language==='ko'?'수도 이름':'Capital names'}</option><option value="true-flag">{phone?(ko?'진짜 국기':'True flag'):ko?'올바른 국기 고르기 (6개)':'Pick the true flag (6)'}</option><option value="flag">{phone?(ko?'국기 맞추기':'Flag quiz'):ko?'국기 보고 나라 찾기':'Match the flag'}</option><option value="mixed" disabled={mapUnavailable}>{language==='ko'?'지도에서 찾기':'Find on map'}</option></select></label>
           {difficulty.startsWith('true-flag') && (
             <div className="true-flag-submodes" role="group" aria-label={language==='ko'?'올바른 국기 퀴즈 유형':'True flag quiz mode'}>
               {[
@@ -734,7 +748,7 @@ function App() {
               ))}
             </div>
           )}
-          <button onClick={()=>{selectCountry(pool[0].code,true);startQuiz(pool[0].code);}}>{language==='ko'?'묶음 첫 나라부터':'Start this set'}</button>
+          <button title={ko?'묶음 첫 나라부터':'Start this set'} aria-label={ko?'묶음 첫 나라부터':'Start this set'} onClick={()=>{selectCountry(pool[0].code,true);startQuiz(pool[0].code);}}>{phone ? <ArrowClockwise size={20}/> : language==='ko'?'묶음 첫 나라부터':'Start this set'}</button>
           <button className="quiz-sound-toggle" aria-pressed={quizSoundEnabled} aria-label={language==='ko'?`퀴즈 소리 ${quizSoundEnabled?'끄기':'켜기'}`:`Turn quiz sound ${quizSoundEnabled?'off':'on'}`} title={language==='ko'?`퀴즈 소리 ${quizSoundEnabled?'끄기':'켜기'}`:`Quiz sound ${quizSoundEnabled?'off':'on'}`} onClick={()=>setQuizSoundEnabled(value=>!value)}>{quizSoundEnabled?<SpeakerHigh size={20}/>:<SpeakerSlash size={20}/>}</button>
         </section>}
         {studioOpen && <FlagStudio key={`${selectedCode}:${mode}:${studioRevision}`} initialCode={selectedCode} initialCustom={mode==='custom'} language={language} onPreview={setWaveItem} onCountryChange={code=>selectCountry(code,true)} onModeChange={custom=>openMode(custom?'custom':'colour')} onOpenArtwork={(code,custom)=>{selectCountry(code,true);setMode(custom?'custom':'colour');}}/>}
@@ -748,8 +762,9 @@ function App() {
           <div className="intro-copy"><div className="eyebrow"><Sparkle size={14} weight="fill" />{t.journey}</div><h1>{t.worldTrip}</h1></div>
           <div className="intro-note"><span className="note-icon">✈</span><span>{t.hold}</span><span className="note-sparkle">✦</span></div>
         </div>
-        <div className={`adventure-layout ${mode === "quiz" && quizChoices?.type === "true-flag" ? "is-true-flag-quiz" : ""}`}>
-          <MapView
+        <div data-quiz={quizType} className={`adventure-layout ${mode === "quiz" && quizChoices?.type === "true-flag" ? "is-true-flag-quiz" : ""}`}>
+          {showMap && <MapView
+            phone={phone}
             language={language}
             selectedCode={selectedCode}
             selectedCountry={country}
@@ -767,19 +782,40 @@ function App() {
             onUnavailable={handleMapUnavailable}
             onOpenCards={()=>{autoAdvance.current.cancel();setCollectionOpen(true);}}
             onWordQuiz={()=>{setDifficulty('word');startQuiz(selectedCode,'word');}}
-          />
+          />}
 
           <aside className={`country-card ${mode === "quiz" ? `quiz-card quiz-result-${quizStatus}` : ""}`}>
-            <div className="card-topline"><span className="card-kicker"><Compass size={16} weight="fill" />{mode === "quiz" ? (country.quizKind==='knowledge'?(language==='ko'?'남극 탐험 퀴즈':'Antarctic explorer quiz'):quizChoices?.type==='true-flag'?(language==='ko'?'올바른 국기 퀴즈':'True flag quiz'):quizChoices?.type==='flag'?(language==='ko'?'국기 맞추기 퀴즈':'Flag quiz'):t.quiz) : t.today}</span>{mode==='explore'&&place?.image&&<PostcardPreview compact key={selectedCode} place={place} language={language} onOpen={event=>setPostcardItem({country,place,trigger:event.currentTarget})}/>}<button className="card-sound" onClick={playName} aria-label={t.speak} title={t.speak}><SpeakerHigh size={18} weight="fill" /></button></div>
+            {(!phone || mode !== "quiz") && <div className="card-topline"><span className="card-kicker"><Compass size={16} weight="fill" />{mode === "quiz" ? (country.quizKind==='knowledge'?(language==='ko'?'남극 탐험 퀴즈':'Antarctic explorer quiz'):quizChoices?.type==='true-flag'?(language==='ko'?'올바른 국기 퀴즈':'True flag quiz'):quizChoices?.type==='flag'?(language==='ko'?'국기 맞추기 퀴즈':'Flag quiz'):t.quiz) : t.today}</span>{mode==='explore'&&place?.image&&<PostcardPreview compact key={selectedCode} place={place} language={language} onOpen={event=>setPostcardItem({country,place,trigger:event.currentTarget})}/>}{speaker}</div>}
 
             {mode === "explore" ? (
+              <>
+              {phone && <>
+                <div className="phone-destination">
+                  {renderFlag(selectedCode)}
+                  <div><strong>{selectedTerritory ? (ko ? selectedTerritory.nameKo : selectedTerritory.nameEn) : countryName(country, language)}</strong>
+                  <span>{selectedTerritory ? countryName(country, language) : `${capitalRole(country,language)} · ${capitalName(country,language)}`}</span></div>
+                </div>
+                {learning && !selectedTerritory && <div className="phone-story">
+                  <button aria-label={ko?'이전 이야기':'Previous story'} onClick={()=>setStoryIndex(i=>(i+learning.facts.length-1)%learning.facts.length)}><CaretLeft size={20}/></button>
+                  <button aria-haspopup="dialog" onClick={()=>setDetailsOpen(true)}>
+                    <small>{ko?'이야기':'Story'} {storyIndex+1}/{learning.facts.length}</small>
+                    <span aria-live="polite">{learning.facts[storyIndex]?.[language]}</span>
+                  </button>
+                  <button aria-label={ko?'다음 이야기':'Next story'} onClick={()=>setStoryIndex(i=>(i+1)%learning.facts.length)}><ArrowRight size={20}/></button>
+                </div>}
+                <div className="phone-actions">
+                  <button aria-haspopup="dialog" onClick={()=>setDetailsOpen(true)}>{ko?'나라 정보 · 국가':'Info & anthem'}</button>
+                  <button onClick={()=>startQuiz()}>{ko?'퀴즈 풀기':'Start quiz'} <ArrowRight size={17}/></button>
+                </div>
+              </>}
+              <PhoneSheet phone={phone} open={detailsOpen} onClose={()=>setDetailsOpen(false)} title={infoTitle} language={language}>
               <div className="country-overview">
                 <div className="country-detail-stack">
                 {selectedTerritory && (
                   <div className="territory-callout" role="region" aria-label={language === "ko" ? "선택한 지역 안내" : "Selected territory info"}>
                     <div className="territory-callout-head">
                       <span className="territory-callout-badge"><MapPin size={14} weight="fill" aria-hidden="true" />{language === "ko" ? selectedTerritory.kindKo : selectedTerritory.kindEn}</span>
-                      <button type="button" className="territory-callout-close" aria-label={language === "ko" ? "지역 안내 닫기" : "Close territory info"} onClick={() => setSelectedTerritory(null)}><X size={14} weight="bold" /></button>
+                      <button type="button" className="territory-callout-close" aria-label={language === "ko" ? "지역 안내 닫기" : "Close territory info"} onClick={() => {setSelectedTerritory(null);setDetailsOpen(false);}}><X size={14} weight="bold" /></button>
                     </div>
                     <strong className="territory-callout-title">
                       {language === "ko" ? selectedTerritory.nameKo : selectedTerritory.nameEn}
@@ -804,15 +840,17 @@ function App() {
                 {learning && <section className="story-reader" aria-label={t.moreFacts}>
                   <div className="story-nav"><button type="button" aria-label={language==='ko'?'이전 이야기':'Previous story'} title={language==='ko'?'이전 이야기':'Previous story'} onClick={()=>setStoryIndex(i=>(i+learning.facts.length-1)%learning.facts.length)}><CaretLeft size={18}/></button><span aria-label={language==='ko'?`이야기 ${storyIndex+1} / ${learning.facts.length}`:`Story ${storyIndex+1} of ${learning.facts.length}`}>{storyIndex+1}/{learning.facts.length}</span><button type="button" aria-label={language==='ko'?'다음 이야기':'Next story'} title={language==='ko'?'다음 이야기':'Next story'} onClick={()=>setStoryIndex(i=>(i+1)%learning.facts.length)}><ArrowRight size={18}/></button></div>
                   <p aria-live="polite">{learning.facts[storyIndex]?.[language]}</p>
-                  <details className="story-keywords"><summary>{language==='ko'?'탐험 키워드':'Explorer words'} · {learning.keywords.length}</summary><div className="keyword-cloud">{learning.keywords.map(word=><button type="button" key={word.en} data-kind={word.type} data-artwork={Boolean(word.artwork)} aria-label={`${word[language]} ${language==='ko'?'태그로 탐험지 찾기':'tag · Find places'}`} onClick={()=>{setSearch(word[language]);setSearchRequest(value=>value+1);openSearch(true);}}>{word.artwork?'✦ ':''}{word[language]}</button>)}</div>{selectedCode==='AQ'&&<div className="polar-symbols">{antarcticSymbols.map(symbol=><figure key={symbol.image}><img src={assetUrl(symbol.image)} alt={symbol.label[language]} loading="lazy" decoding="async" draggable={false}/><figcaption>{symbol.label[language]}</figcaption></figure>)}</div>}</details>
+                  <details className="story-keywords"><summary>{language==='ko'?'탐험 키워드':'Explorer words'} · {learning.keywords.length}</summary><div className="keyword-cloud">{learning.keywords.map(word=><button type="button" key={word.en} data-kind={word.type} data-artwork={Boolean(word.artwork)} aria-label={`${word[language]} ${language==='ko'?'태그로 탐험지 찾기':'tag · Find places'}`} onClick={()=>{setDetailsOpen(false);setSearch(word[language]);setSearchRequest(value=>value+1);openSearch(true);}}>{word.artwork?'✦ ':''}{word[language]}</button>)}</div>{selectedCode==='AQ'&&<div className="polar-symbols">{antarcticSymbols.map(symbol=><figure key={symbol.image}><img src={assetUrl(symbol.image)} alt={symbol.label[language]} loading="lazy" decoding="async" draggable={false}/><figcaption>{symbol.label[language]}</figcaption></figure>)}</div>}</details>
                 </section>}
                 <div className="card-footnote"><span className="tiny-plane">✈</span>{t.countryHint}</div>
               </div>
+              </PhoneSheet>
+              </>
             ) : (
               <>
                 <div className="quiz-banner"><div className="quiz-banner-icon"><MapPin size={21} weight="fill" /></div><div><span>{t.selected}</span><strong>{quizChoices?.type==='flag'&&quizStatus!=='correct'?(language==='ko'?'어느 나라의 국기일까요?':'Mystery flag'):quizChoices?.type==='true-flag'&&quizStatus!=='correct'?countryName(country, language):<>{countryName(country, language)} {renderFlag(selectedCode, "small")}</>}</strong></div><span className="quiz-step">{pool.some(entry=>entry.code===selectedCode)?<>{pool.findIndex(entry=>entry.code===selectedCode)+1}<i>/{pool.length}</i></>:<small>{language==='ko'?'개별 탐험':'Individual'}</small>}</span></div>
-                <div className="quiz-journey" aria-label={language==='ko'?`이번 탐험 정답 ${sessionCorrect}개`:`This adventure: ${sessionCorrect} correct answers`}><span className="journey-stars" aria-hidden="true">{[0,1,2].map(index=><Star key={index} size={19} weight={((sessionCorrect-1)%3+1)>index&&sessionCorrect>0?'fill':'regular'}/>)}</span><span>{language==='ko'?`이번 탐험 · 정답 ${sessionCorrect}`:`This adventure · ${sessionCorrect} correct`}</span></div>
-                <div className="quiz-question-wrap"><span className="question-label"><Sparkle size={14} weight="fill" />{quizChoices?.type==='knowledge'?(language==='ko'?'극지 탐험 퀴즈':'Polar explorer quiz'):quizChoices?.type==='true-flag'?(quizChoices.variantMode==='trick'?(language==='ko'?'심화 국기 퀴즈 · #유형2~6':'Challenge flag quiz · #Types 2–6'):(language==='ko'?'기본 국기 퀴즈 · #유형1':'Basic flag quiz · #Type 1')):quizChoices?.type==='flag'?(language==='ko'?'국기 보고 나라 찾기':'Match the flag'):t.discover}</span>{quizChoices?.type==='flag'&&<div className="quiz-mystery-flag-wrap"><img className="quiz-mystery-flag" src={assetUrl(`/flags/${selectedCode.toLowerCase()}.svg`)} draggable={false} alt={language==='ko'?'어느 나라의 국기일까요?':'Mystery flag to identify'}/></div>}<h2 ref={questionHeading} tabIndex={-1}>{quizQuestionText(quizChoices,country,language)}</h2><p>{quizChoices?.type === "true-flag" ? (quizChoices.subPrompt?.[language] || t.choose) : quizChoices?.type === "map" ? t.lookFor : t.choose}</p></div>
+                <div className="quiz-journey" aria-label={language==='ko'?`이번 탐험 정답 ${sessionCorrect}개`:`This adventure: ${sessionCorrect} correct answers`}><span className="journey-stars" aria-hidden="true">{[0,1,2].map(index=><Star key={index} size={19} weight={((sessionCorrect-1)%3+1)>index&&sessionCorrect>0?'fill':'regular'}/>)}</span><span>{language==='ko'?`이번 탐험 · 정답 ${sessionCorrect}`:`This adventure · ${sessionCorrect} correct`}</span>{phone && speaker}</div>
+                <div className="quiz-question-wrap"><span className="question-label"><Sparkle size={14} weight="fill" />{quizChoices?.type==='knowledge'?(language==='ko'?'극지 탐험 퀴즈':'Polar explorer quiz'):quizChoices?.type==='true-flag'?(quizChoices.variantMode==='trick'?(language==='ko'?'심화 국기 퀴즈 · #유형2~6':'Challenge flag quiz · #Types 2–6'):(language==='ko'?'기본 국기 퀴즈 · #유형1':'Basic flag quiz · #Type 1')):quizChoices?.type==='flag'?(language==='ko'?'국기 보고 나라 찾기':'Match the flag'):t.discover}</span>{phone && quizType==='word' && <div className="quiz-mystery-flag-wrap">{renderFlag(selectedCode,"large")}</div>}{quizChoices?.type==='flag'&&<div className="quiz-mystery-flag-wrap"><img className="quiz-mystery-flag" src={assetUrl(`/flags/${selectedCode.toLowerCase()}.svg`)} draggable={false} alt={language==='ko'?'어느 나라의 국기일까요?':'Mystery flag to identify'}/></div>}<h2 ref={questionHeading} tabIndex={-1}>{quizQuestionText(quizChoices,country,language)}</h2><p>{quizChoices?.type === "true-flag" ? (quizChoices.subPrompt?.[language] || t.choose) : quizChoices?.type === "map" ? t.lookFor : t.choose}</p></div>
 
                 {quizChoices?.type === "true-flag" ? (
                   <FlagGridQuizAnswers

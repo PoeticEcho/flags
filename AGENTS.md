@@ -282,3 +282,8 @@ Build app UI in `src/`. Keep `.openai/hosting.json`, `worker/index.js`, `scripts
 - Start at an illustrated five-activity chooser on the base URL. Keep explicit activity links usable and preserve saved art and progress when returning home.
 - Offer install help on first visit and keep it accessible afterward. On Android Samsung Internet, explain both web app installation and the Home screen shortcut. No separate APK download is required.
 - Keep the fifth song linked to `jhipskc0q-Q` and check displayed durations against the selected YouTube video.
+
+## Portrait phones
+
+- On portrait phones, keep the five main activities usable without page scrolling. Preserve the iPad and desktop layouts.
+- Keep map questions, all answer choices, hints, the flag canvas and the active drawing tray accessible in the visible viewport. Longer references, song browsing and galleries can open in a separate panel.
