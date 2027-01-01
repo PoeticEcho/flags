@@ -968,3 +968,46 @@ button,select,summary{touch-action:manipulation}
     width:min(44px,calc((100vw - 184px)/4));
   }
 }
+
+/* Story quizzes keep the explanation visible until the learner moves on. */
+[data-quiz=story] .quiz-card {overflow-y:auto;justify-content:safe center}
+[data-quiz=story] .quiz-banner, [data-quiz=story] .question-label {display:none}
+.story-round {color:#326d65;font-size:15px;font-weight:800}
+.story-explanation {background:#fff6db;color:#59431e;border-radius:14px;padding:10px 14px;margin-bottom:8px;font-size:15px;line-height:1.55;word-break:keep-all;overflow-wrap:anywhere}
+.story-explanation strong {margin-right:8px;color:#805112}
+[data-quiz=story] .capital-option {white-space:normal;overflow-wrap:anywhere;height:auto;min-height:44px}
+[data-quiz=story] .quiz-card > * {flex-shrink:0}
+
+/* The postcard itself is the clue, with no place names until the reveal. */
+.quiz-postcard {
+  min-height:0; min-width:0; display:grid; place-items:center; padding:clamp(16px,4vw,58px);
+  border-radius:22px; overflow:hidden; position:relative;
+  background:radial-gradient(#bcded8 1.2px, transparent 1.4px) 0 0 / 16px 16px, #e2f3f0;
+}
+.postcard-picture {
+  display:block; padding:0; background:transparent; border:0; min-width:0; min-height:0;
+  position:relative; cursor:zoom-in; max-width:100%; max-height:100%;
+}
+.postcard-picture img {
+  display:block; box-sizing:border-box; max-width:100%; max-height:calc(100dvh - 340px);
+  margin:auto; border:10px solid #fffefa; border-radius:8px; box-shadow:0 8px 22px #20584f30;
+}
+.postcard-picture span,.quiz-zoom button {
+  display:grid; place-items:center; position:absolute; right:16px; bottom:16px;
+  width:40px; height:40px; color:#20584f; background:white; border-radius:50%; box-shadow:0 2px 8px #112a3933;
+}
+.postcard-retry {background:white; color:#245950; border-radius:12px; padding:12px 18px}
+.quiz-zoom {margin:auto;padding:0;border:0;border-radius:14px;cursor:zoom-out;max-width:96vw;max-height:92dvh}
+.quiz-zoom::backdrop {background:#112d36cf}
+.quiz-zoom img {display:block;max-width:96vw;max-height:92dvh}
+.quiz-zoom button {top:10px;right:10px;bottom:auto;width:44px;height:44px;border:0}
+.review-count,.review-note {color:#265d54;font-size:14px;font-weight:800;text-align:center}
+.review-count {padding:7px;background:#e2f3f0;border-radius:12px}
+.review-note {padding:5px;line-height:1.4}
+.adventure-layout .quiz-card {overflow-y:auto;justify-content:safe center}
+.quiz-card .quiz-question-wrap,.quiz-card .capital-options,.quiz-card .quiz-feedback,.quiz-card .story-explanation {flex-shrink:0}
+[data-quiz=postcard] .capital-option,[data-quiz=continent] .capital-option {word-break:keep-all;overflow-wrap:anywhere;height:auto;min-height:44px}
+@media (max-height:540px) {
+  .postcard-picture img {max-height:230px}
+}
+.story-round select {margin-bottom:6px;border:1px solid #b5dcd4;border-radius:10px;color:inherit;background:#ecfaf6;padding:6px;max-width:100%;font:inherit;min-height:40px}

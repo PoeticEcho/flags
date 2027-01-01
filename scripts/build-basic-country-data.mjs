@@ -331,16 +331,54 @@ YE|사나 구시가지|Old City of Sana’a
 ZM|빅토리아 폭포|Mosi-oa-Tunya / Victoria Falls
 ZW|그레이트짐바브웨 유적|Great Zimbabwe National Monument`.split('\n').map(row=>{const [code,ko,en]=row.split('|');return [code,{ko,en}];}));
 const regions={Africa:'아프리카',Americas:'아메리카',Asia:'아시아',Europe:'유럽',Oceania:'오세아니아'};
+const areas = {
+  Caribbean:'카리브해 지역', 'Southern Asia':'남아시아', 'Middle Africa':'중부 아프리카',
+  'Northern Europe':'북유럽', 'Southeast Europe':'동남유럽', 'Southern Europe':'남유럽',
+  'Western Asia':'서아시아','South America':'남아메리카', Polynesia:'폴리네시아',
+  'Central Europe':'중부 유럽','Eastern Africa':'동아프리카','Western Europe':'서유럽',
+  'Western Africa':'서아프리카','Eastern Europe':'동유럽','Central America':'중앙아메리카',
+  'North America':'북아메리카','South-Eastern Asia':'동남아시아','Southern Africa':'남부 아프리카',
+  'Eastern Asia':'동아시아','Northern Africa':'북아프리카', Melanesia:'멜라네시아',
+  Micronesia:'미크로네시아','Central Asia':'중앙아시아','Australia and New Zealand':'오세아니아'
+};
+const koreanName = c => c.cca2 === 'KP' ? '북한' : c.cca2 === 'DM' ? '도미니카 연방' : c.translations.kor.common;
+function introduction(c, capital, neighbours, languages) {
+ const name = koreanName(c), city = capitalKo[c.cca2];
+ const area = areas[c.subregion] || regions[c.region];
+ const region = c.subregion === 'Caribbean' ? 'the Caribbean' : c.subregion || c.region;
+ const nameEn = ['BS','GM','MV','MH','SB','SC','AE','GB','US','PH','NL','DO','CF','CD','CG'].includes(c.cca2) ? 'the '+c.name.common : c.name.common;
+ const start = `${area}에 있는 ${name}의 수도는 ${city}${hasBatchim(city)?'이에요':'예요'}.`;
+ const englishStart = `${capital} is the capital of ${nameEn} in ${region}.`;
+ const spoken = languages.filter(l=>languageKo[l] && l!=='Moldavian');
+ if(spoken.length >= 2) {
+   const [a,b] = spoken;
+   return {ko:`${start} 이곳에서는 ${languageKo[a]}도 쓰고 ${languageKo[b]}도 써요.`,
+           en:`${englishStart} People here speak both ${a} and ${b}.`};
+ }
+ if(c.landlocked && neighbours.length) {
+   const other = neighbours.find(n=>n.cca2!=='CG') || neighbours[0];
+   return {ko:`${topic(name)} ${area}의 내륙 나라로 바다에 닿지 않아요. 지도에서 수도 ${city}부터 이웃 나라 ${koreanName(other)}까지 손가락으로 길을 그려 보세요.`,
+           en:`${englishStart} This country is landlocked. Can you find its neighbour ${other.name.common} on the map?`};
+ }
+ if(!neighbours.length) {
+   return {ko:`${area}에 있는 섬나라 ${topic(name)} 바다로 둘러싸여 있어요. 지도에서 해안선을 따라가 보세요. 수도 ${city}에서 바다까지 얼마나 가까울까요?`,
+           en:`Trace the coastline of ${nameEn}, an island nation in ${region}. How close is its capital, ${capital}, to the sea?`};
+ }
+ const other = neighbours.find(n=>n.cca2!=='CG') || neighbours[0];
+ return {ko:`${area} 지도에서 ${name}의 수도 ${city}부터 찾아볼까요? 이웃 나라 ${koreanName(other)}까지 육지로 이어져요. 두 나라가 만나는 곳을 짚어 보세요.`,
+         en:`${englishStart} Can you trace the land border with neighbouring ${other.name.common} on the map?`};
+}
 const by3=new Map(countries.map(c=>[c.cca3,c]));
 const wbBy2=new Map(wb.map(c=>[c.iso2Code,c]));
 const dataset={};
-const topic=name=>name+((name.codePointAt(name.length-1)-0xAC00)%28===0?'는':'은');
+const hasBatchim=name=>(name.codePointAt(name.length-1)-0xAC00)%28!==0;
+const topic=name=>name+(!hasBatchim(name)?'는':'은');
 for(const c of countries.filter(c=>c.independent===true||['TW','PS','XK'].includes(c.cca2))){
- const code=c.cca2,nameKo=code==='DM'?'도미니카 연방':c.translations.kor.common,capital=english[code]||c.capital[0];
+ const code=c.cca2,nameKo=koreanName(c),capital=english[code]||c.capital[0];
  const w=wbBy2.get(code),coordinates=overrides[code]||[Number(w?.longitude),Number(w?.latitude)];
  if(!capitalKo[code]||!coordinates.every(Number.isFinite)||(!overrides[code]&&(!w?.longitude||!w?.latitude)))throw Error(`Missing capital data: ${code}`);
  const neighbours=(c.borders||[]).map(b=>by3.get(b)).filter(Boolean).slice(0,3);
- const geography=c.landlocked?{ko:`${topic(nameKo)} 바다와 직접 닿지 않는 내륙 나라예요. ${neighbours.map(n=>n.translations.kor.common).join(', ')} 등과 육지로 이어져요.`,en:`${c.name.common} is landlocked. Its land neighbours include ${neighbours.map(n=>n.name.common).join(', ')}.`}:neighbours.length?{ko:`${nameKo}에는 바다와 만나는 해안이 있어요. 육지 이웃에는 ${neighbours.map(n=>n.translations.kor.common).join(', ')} 등이 있어요.`,en:`${c.name.common} has a coast. Its land neighbours include ${neighbours.map(n=>n.name.common).join(', ')}.`}:{ko:`${topic(nameKo)} 바다로 둘러싸인 섬나라예요. 지도에서 해안선과 주변 바다를 살펴보세요.`,en:`${c.name.common} is an island country. Look for its coastline and surrounding sea on the map.`};
+ const geography=c.landlocked?{ko:`${topic(nameKo)} 바다와 직접 닿지 않는 내륙 나라예요. ${neighbours.map(koreanName).join(', ')} 등과 육지로 이어져요.`,en:`${c.name.common} is landlocked. Its land neighbours include ${neighbours.map(n=>n.name.common).join(', ')}.`}:neighbours.length?{ko:`${nameKo}에는 바다와 만나는 해안이 있어요. 육지 이웃에는 ${neighbours.map(koreanName).join(', ')} 등이 있어요.`,en:`${c.name.common} has a coast. Its land neighbours include ${neighbours.map(n=>n.name.common).join(', ')}.`}:{ko:`${topic(nameKo)} 바다로 둘러싸인 섬나라예요. 지도에서 해안선과 주변 바다를 살펴보세요.`,en:`${c.name.common} is an island country. Look for its coastline and surrounding sea on the map.`};
  const languages=Object.values(c.languages||{}).slice(0,3),langsKo=languages.map(l=>languageKo[l]||l);
  let story={ko:`이 나라에서 사용하는 언어에는 ${langsKo.join(', ')} 등이 있어요. 인사말을 찾아보며 문화를 알아볼 수 있어요.`,en:`Languages used in this country include ${languages.join(', ')}. Learning a greeting is one way to discover its culture.`};
  let landmark=familiarHeritage[code];
@@ -348,7 +386,7 @@ for(const c of countries.filter(c=>c.independent===true||['TW','PS','XK'].includ
  else if(heritageKo[code]&&heritage[code]?.heritage[0])landmark={ko:heritageKo[code],en:heritage[code].heritage[0]};
  if(landmark)story={ko:`${landmark.ko}은 유네스코 세계유산으로 보호받는 곳이에요. 이 나라의 자연이나 역사 이야기를 만날 수 있어요.`,en:`${landmark.en} is a UNESCO World Heritage site. It is a place to discover this country’s nature or history.`};
  const role=roles[code]||{ko:'수도',en:'Capital'};
- const first=notes[code]||{ko:`${topic(nameKo)} ${regions[c.region]}에 있어요. 수도는 ${capitalKo[code]}예요.`,en:`${c.name.common} is in ${c.region}. Its capital is ${capital}.`};
+ const first=notes[code]||introduction(c,capital,neighbours,languages);
  dataset[code]={capital,capitalKo:capitalKo[code],capitalRole:role,capitalNote:notes[code]||null,coordinates,facts:[first,geography,story],keywords:[{ko:capitalKo[code],en:capital,type:'city'},{ko:regions[c.region],en:c.region,type:'place'},...(landmark?[{...landmark,type:'landmark'}]:languages.slice(0,2).map(l=>({ko:languageKo[l]||l,en:l,type:'language'})))],sources:[...(coordinateSources[code]||[]),'https://github.com/mledoze/countries','https://api.worldbank.org/v2/country?format=json&per_page=400',...(landmark?[`https://whc.unesco.org/en/statesparties/${code.toLowerCase()}/`]:[])],reviewedAt:'2026-10-01'};
  if(code==='GQ')dataset[code].sources.push('https://www.guineaecuatorialpress.com/noticias/decreto_ley_por_el_que_se_declara_la_ciudad_de_la_paz_djibloho_capital_de_la_republica_de_guinea_ecuatorial');
  if(code==='NR')dataset[code].sources.push('https://thecommonwealth.org/our-member-countries/nauru');

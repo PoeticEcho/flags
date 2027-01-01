@@ -1,3 +1,10 @@
+// Read a visible blank aloud without disclosing the answer. Match the
+// placeholder to the following Korean particle when it requires a vowel.
+export function spokenPrompt(text,language) {
+  if (language==='en') return text.replaceAll('_____', 'blank');
+  return text.replace(/_____(?=[는가를와로])/g, '네모').replaceAll('_____', '빈칸');
+}
+
 // A changed question must never play the previous wording from a browser cache.
 export function voicePath(kind, text) {
   let hash = 0;
@@ -42,7 +49,7 @@ export function playNarration({ text, language, src, onFinish }, host = window) 
     if (stopped || utterance) return;
     releaseAudio();
     try {
-      utterance = new host.SpeechSynthesisUtterance(text);
+      utterance = new host.SpeechSynthesisUtterance(spokenPrompt(text,language));
       utterance.lang = language === "ko" ? "ko-KR" : "en-US";
       utterance.onend = () => finish();
       utterance.onerror = () => finish(true);

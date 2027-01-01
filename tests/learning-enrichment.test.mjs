@@ -10,15 +10,15 @@ import threeStoryEdition from '../sources/learning-three-story-edition.json' wit
 
 const normalized = text=>text.normalize('NFKC').toLowerCase().replace(/[\s\p{P}\p{S}]/gu,'');
 
-test('all 197 countries have five bilingual stories and ten distinct words in both languages',()=>{
+test('all 197 countries have five bilingual stories and fifteen distinct words in both languages',()=>{
   assert.equal(Object.keys(learningData).length,199);
   for(const country of roster){
     const data=learningData[country.code];
     assert.equal(data.facts.length,5,country.code);
-    assert.equal(data.keywords.length,10,country.code);
+    assert.equal(data.keywords.length,15,country.code);
     for(const lang of ['ko','en']){
       assert.ok(data.facts.every(f=>f[lang].trim().length>15),`${country.code}/${lang}`);
-      assert.equal(new Set(data.keywords.map(w=>normalized(w[lang]))).size,10,`${country.code}/${lang}`);
+      assert.equal(new Set(data.keywords.map(w=>normalized(w[lang]))).size,15,`${country.code}/${lang}`);
       assert.ok(data.keywords.some(w=>normalized(w[lang])===normalized(lang==='ko'?country.capitalKo:country.capital)),country.code);
     }
   }
@@ -56,7 +56,7 @@ test('downloadable edition matches every app record, capital coordinate and popu
   assert.equal(pack.storyCountPerCountry,5);
   assert.equal(pack.storyCount,985);
   assert.equal(pack.additionalStoryCount,394);
-  assert.equal(pack.preservedStoryCount,591);
+  assert.equal(pack.preservedStoryCount,459);
   assert.equal(pack.countries.length,197);
   assert.equal(new Set(pack.countries.map(c=>c.code)).size,197);
   assert.equal(pack.countries.reduce((n,c)=>n+c.facts.length,0),pack.storyCount);
@@ -74,11 +74,21 @@ test('downloadable edition matches every app record, capital coordinate and popu
   }
 });
 
-test('five-story expansion preserves all 591 original passages and 1,970 keyword pairs exactly',()=>{
+test('only the 132 reviewed introductions change, all other original stories and keywords stay intact',()=>{
   assert.equal(Object.keys(threeStoryEdition).length,197);
   for(const {code} of roster){
-    assert.deepEqual(learningData[code].facts.slice(0,3),threeStoryEdition[code].facts,code);
-    assert.deepEqual(learningData[code].keywords,threeStoryEdition[code].keywords,code);
+    const original = threeStoryEdition[code].facts;
+    const revised = code === 'FI' || original[0].ko.includes('에 있어요. 수도는 ');
+    const current = learningData[code].facts;
+    if(revised) {
+      assert.notDeepEqual(current[0],original[0],code);
+      assert.deepEqual(learningData[code].contentReview.revisedStoryNumbers,[1]);
+      if(code === 'FI') assert.match(current[0].ko,/둥근 돔/);
+      else assert.deepEqual(current[0],baseline[code].facts[0]);
+    }
+    const start = revised ? 1 : 0;
+    assert.deepEqual(current.slice(start,3),original.slice(start),code);
+    assert.deepEqual(learningData[code].keywords.slice(0,10),threeStoryEdition[code].keywords,code);
     for(const lang of ['ko','en']){
       assert.equal(new Set(learningData[code].facts.map(f=>normalized(f[lang]))).size,5,`${code}/${lang}`);
     }

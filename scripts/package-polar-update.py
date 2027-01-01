@@ -10,7 +10,7 @@ pack = json.loads((data / 'learning-content-polar-edition.json').read_text())
 places = pack['countries'] + pack['additionalDestinations']
 assert len(pack['countries']) == 197 and len(places) == 199
 assert sum(len(p['facts']) for p in places) == 995
-assert sum(len(p['keywords']) for p in places) == 1990
+assert sum(len(p['keywords']) for p in places) == pack['bilingualKeywordCount'] == 2985
 
 def original_bytes(name):
     source = originals / name
@@ -48,13 +48,15 @@ files = {
     'antarctica-quiz.json': (data / 'antarctica-quiz.json').read_bytes(),
     'learning-enrichment-sources.json': (data / 'learning-enrichment-sources.json').read_bytes(),
     'learning-story-expansion-sources.json': (data / 'learning-story-expansion-sources.json').read_bytes(),
+    'explorer-references.json': (root / 'sources/explorer-references.json').read_bytes(),
+    'explorer-review.tsv': (root / 'sources/explorer-review.tsv').read_bytes(),
     'source-notices.txt': (data / 'learning-content-notice.txt').read_bytes(),
     'polar-learning-notice.txt': (data / 'polar-learning-notice.txt').read_bytes(),
     'postcard-prompts.json': (root / 'artwork/polar-postcard-prompts.json').read_bytes(),
     'postcard-provenance.json': (root / 'artwork/polar-postcards.json').read_bytes(),
     'README.md': ('# Flags · Final learning update\n\n'
         '197개국 + 그린란드(GL) + 남극(AQ), 총 199곳. 장소별 한영 이야기 5편, '
-        '총 995쌍과 키워드 1,990쌍. 기존 197개국 원고와 기존 ZIP은 그대로 보존했습니다.\n\n'
+        '총 995쌍과 키워드 2,985쌍. 각 탐험지의 기존 키워드 10개에 5개를 더했습니다.\n\n'
         '이 ZIP은 교육 원고와 신규 극지 이미지 묶음입니다. 실행 앱은 포함하지 않습니다. '
         'JSON의 countries에는 기존 197개국, additionalDestinations에는 추가 두 지역이 들어 있습니다. '
         '그린란드는 덴마크 왕국의 자치 지역이며 수도는 누크입니다. '
@@ -76,7 +78,7 @@ for code in ['gl', 'aq']:
     files[f'flags/{code}.svg'] = (root / f'public/flags/{code}.svg').read_bytes()
     files[f'web/{code}.webp'] = (root / f'public/assets/postcards/{code}.webp').read_bytes()
     files[f'web/{code}-preview.webp'] = (root / f'public/assets/postcards/preview/{code}.webp').read_bytes()
-target = data / 'flags-final-learning-update-20261002.zip'
+target = data / 'flags-199-learning-content-15keywords.zip'
 with ZipFile(target, 'w', compression=ZIP_DEFLATED, compresslevel=9) as archive:
     for name, contents in files.items():
         entry = ZipInfo(name, date_time=(2026, 10, 2, 0, 0, 0))

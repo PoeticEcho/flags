@@ -13,8 +13,8 @@
     ],
     "facts": [
       {
-        "ko": "아프가니스탄은 아시아에 있어요. 수도는 카불예요.",
-        "en": "Afghanistan is in Asia. Its capital is Kabul."
+        "ko": "남아시아에 있는 아프가니스탄의 수도는 카불이에요. 이곳에서는 다리어도 쓰고 파슈토어도 써요.",
+        "en": "Kabul is the capital of Afghanistan in Southern Asia. People here speak both Dari and Pashto."
       },
       {
         "ko": "아프가니스탄은 바다와 직접 닿지 않는 내륙 나라예요. 이란, 파키스탄, 투르크메니스탄 등과 육지로 이어져요.",
@@ -63,8 +63,8 @@
     ],
     "facts": [
       {
-        "ko": "앙골라는 아프리카에 있어요. 수도는 루안다예요.",
-        "en": "Angola is in Africa. Its capital is Luanda."
+        "ko": "중부 아프리카 지도에서 앙골라의 수도 루안다부터 찾아볼까요? 이웃 나라 콩고 민주 공화국까지 육지로 이어져요. 두 나라가 만나는 곳을 짚어 보세요.",
+        "en": "Luanda is the capital of Angola in Middle Africa. Can you trace the land border with neighbouring DR Congo on the map?"
       },
       {
         "ko": "앙골라에는 바다와 만나는 해안이 있어요. 육지 이웃에는 콩고, 콩고 민주 공화국, 잠비아 등이 있어요.",
@@ -113,8 +113,8 @@
     ],
     "facts": [
       {
-        "ko": "알바니아는 유럽에 있어요. 수도는 티라나예요.",
-        "en": "Albania is in Europe. Its capital is Tirana."
+        "ko": "동남유럽 지도에서 알바니아의 수도 티라나부터 찾아볼까요? 이웃 나라 몬테네그로까지 육지로 이어져요. 두 나라가 만나는 곳을 짚어 보세요.",
+        "en": "Tirana is the capital of Albania in Southeast Europe. Can you trace the land border with neighbouring Montenegro on the map?"
       },
       {
         "ko": "알바니아에는 바다와 만나는 해안이 있어요. 육지 이웃에는 몬테네그로, 그리스, 북마케도니아 등이 있어요.",
@@ -163,8 +163,8 @@
     ],
     "facts": [
       {
-        "ko": "안도라는 유럽에 있어요. 수도는 안도라라베야예요.",
-        "en": "Andorra is in Europe. Its capital is Andorra la Vella."
+        "ko": "안도라는 남유럽의 내륙 나라로 바다에 닿지 않아요. 지도에서 수도 안도라라베야부터 이웃 나라 프랑스까지 손가락으로 길을 그려 보세요.",
+        "en": "Andorra la Vella is the capital of Andorra in Southern Europe. This country is landlocked. Can you find its neighbour France on the map?"
       },
       {
         "ko": "안도라는 바다와 직접 닿지 않는 내륙 나라예요. 프랑스, 스페인 등과 육지로 이어져요.",
@@ -213,8 +213,8 @@
     ],
     "facts": [
       {
-        "ko": "아랍에미리트는 아시아에 있어요. 수도는 아부다비예요.",
-        "en": "United Arab Emirates is in Asia. Its capital is Abu Dhabi."
+        "ko": "서아시아 지도에서 아랍에미리트의 수도 아부다비부터 찾아볼까요? 이웃 나라 오만까지 육지로 이어져요. 두 나라가 만나는 곳을 짚어 보세요.",
+        "en": "Abu Dhabi is the capital of the United Arab Emirates in Western Asia. Can you trace the land border with neighbouring Oman on the map?"
       },
       {
         "ko": "아랍에미리트에는 바다와 만나는 해안이 있어요. 육지 이웃에는 오만, 사우디아라비아 등이 있어요.",
@@ -263,8 +263,8 @@
     ],
     "facts": [
       {
-        "ko": "아르헨티나는 아메리카에 있어요. 수도는 부에노스아이레스예요.",
-        "en": "Argentina is in Americas. Its capital is Buenos Aires."
+        "ko": "남아메리카에 있는 아르헨티나의 수도는 부에노스아이레스예요. 이곳에서는 과라니어도 쓰고 스페인어도 써요.",
+        "en": "Buenos Aires is the capital of Argentina in South America. People here speak both Guaraní and Spanish."
       },
       {
         "ko": "아르헨티나에는 바다와 만나는 해안이 있어요. 육지 이웃에는 볼리비아, 브라질, 칠레 등이 있어요.",
@@ -317,8 +317,8 @@
     ],
     "facts": [
       {
-        "ko": "아르메니아는 아시아에 있어요. 수도는 예레반예요.",
-        "en": "Armenia is in Asia. Its capital is Yerevan."
+        "ko": "아르메니아는 서아시아의 내륙 나라로 바다에 닿지 않아요. 지도에서 수도 예레반부터 이웃 나라 아제르바이잔까지 손가락으로 길을 그려 보세요.",
+        "en": "Yerevan is the capital of Armenia in Western Asia. This country is landlocked. Can you find its neighbour Azerbaijan on the map?"
       },
       {
         "ko": "아르메니아는 바다와 직접 닿지 않는 내륙 나라예요. 아제르바이잔, 조지아, 이란 등과 육지로 이어져요.",
@@ -367,8 +367,8 @@
     ],
     "facts": [
       {
-        "ko": "앤티가 바부다는 아메리카에 있어요. 수도는 세인트존스예요.",
-        "en": "Antigua and Barbuda is in Americas. Its capital is Saint John's."
+        "ko": "카리브해 지역에 있는 섬나라 앤티가 바부다는 바다로 둘러싸여 있어요. 지도에서 해안선을 따라가 보세요. 수도 세인트존스에서 바다까지 얼마나 가까울까요?",
+        "en": "Trace the coastline of Antigua and Barbuda, an island nation in the Caribbean. How close is its capital, Saint John's, to the sea?"
       },
       {
         "ko": "앤티가 바부다는 바다로 둘러싸인 섬나라예요. 지도에서 해안선과 주변 바다를 살펴보세요.",
@@ -417,8 +417,8 @@
     ],
     "facts": [
       {
-        "ko": "호주는 오세아니아에 있어요. 수도는 캔버라예요.",
-        "en": "Australia is in Oceania. Its capital is Canberra."
+        "ko": "오세아니아에 있는 섬나라 호주는 바다로 둘러싸여 있어요. 지도에서 해안선을 따라가 보세요. 수도 캔버라에서 바다까지 얼마나 가까울까요?",
+        "en": "Trace the coastline of Australia, an island nation in Australia and New Zealand. How close is its capital, Canberra, to the sea?"
       },
       {
         "ko": "호주는 바다로 둘러싸인 섬나라예요. 지도에서 해안선과 주변 바다를 살펴보세요.",
@@ -466,8 +466,8 @@
     ],
     "facts": [
       {
-        "ko": "오스트리아는 유럽에 있어요. 수도는 빈예요.",
-        "en": "Austria is in Europe. Its capital is Vienna."
+        "ko": "오스트리아는 중부 유럽의 내륙 나라로 바다에 닿지 않아요. 지도에서 수도 빈부터 이웃 나라 체코까지 손가락으로 길을 그려 보세요.",
+        "en": "Vienna is the capital of Austria in Central Europe. This country is landlocked. Can you find its neighbour Czechia on the map?"
       },
       {
         "ko": "오스트리아는 바다와 직접 닿지 않는 내륙 나라예요. 체코, 독일, 헝가리 등과 육지로 이어져요.",
@@ -516,8 +516,8 @@
     ],
     "facts": [
       {
-        "ko": "아제르바이잔은 아시아에 있어요. 수도는 바쿠예요.",
-        "en": "Azerbaijan is in Asia. Its capital is Baku."
+        "ko": "서아시아에 있는 아제르바이잔의 수도는 바쿠예요. 이곳에서는 아제르바이잔어도 쓰고 러시아어도 써요.",
+        "en": "Baku is the capital of Azerbaijan in Western Asia. People here speak both Azerbaijani and Russian."
       },
       {
         "ko": "아제르바이잔은 바다와 직접 닿지 않는 내륙 나라예요. 아르메니아, 조지아, 이란 등과 육지로 이어져요.",
@@ -566,8 +566,8 @@
     ],
     "facts": [
       {
-        "ko": "부룬디는 아프리카에 있어요. 수도는 기테가예요.",
-        "en": "Burundi is in Africa. Its capital is Gitega."
+        "ko": "동아프리카에 있는 부룬디의 수도는 기테가예요. 이곳에서는 프랑스어도 쓰고 키룬디어도 써요.",
+        "en": "Gitega is the capital of Burundi in Eastern Africa. People here speak both French and Kirundi."
       },
       {
         "ko": "부룬디는 바다와 직접 닿지 않는 내륙 나라예요. 콩고 민주 공화국, 르완다, 탄자니아 등과 육지로 이어져요.",
@@ -620,8 +620,8 @@
     ],
     "facts": [
       {
-        "ko": "벨기에는 유럽에 있어요. 수도는 브뤼셀예요.",
-        "en": "Belgium is in Europe. Its capital is Brussels."
+        "ko": "서유럽에 있는 벨기에의 수도는 브뤼셀이에요. 이곳에서는 독일어도 쓰고 프랑스어도 써요.",
+        "en": "Brussels is the capital of Belgium in Western Europe. People here speak both German and French."
       },
       {
         "ko": "벨기에에는 바다와 만나는 해안이 있어요. 육지 이웃에는 프랑스, 독일, 룩셈부르크 등이 있어요.",
@@ -723,8 +723,8 @@
     ],
     "facts": [
       {
-        "ko": "부르키나파소는 아프리카에 있어요. 수도는 와가두구예요.",
-        "en": "Burkina Faso is in Africa. Its capital is Ouagadougou."
+        "ko": "부르키나파소는 서아프리카의 내륙 나라로 바다에 닿지 않아요. 지도에서 수도 와가두구부터 이웃 나라 베냉까지 손가락으로 길을 그려 보세요.",
+        "en": "Ouagadougou is the capital of Burkina Faso in Western Africa. This country is landlocked. Can you find its neighbour Benin on the map?"
       },
       {
         "ko": "부르키나파소는 바다와 직접 닿지 않는 내륙 나라예요. 베냉, 코트디부아르, 가나 등과 육지로 이어져요.",
@@ -773,8 +773,8 @@
     ],
     "facts": [
       {
-        "ko": "방글라데시는 아시아에 있어요. 수도는 다카예요.",
-        "en": "Bangladesh is in Asia. Its capital is Dhaka."
+        "ko": "남아시아 지도에서 방글라데시의 수도 다카부터 찾아볼까요? 이웃 나라 미얀마까지 육지로 이어져요. 두 나라가 만나는 곳을 짚어 보세요.",
+        "en": "Dhaka is the capital of Bangladesh in Southern Asia. Can you trace the land border with neighbouring Myanmar on the map?"
       },
       {
         "ko": "방글라데시에는 바다와 만나는 해안이 있어요. 육지 이웃에는 미얀마, 인도 등이 있어요.",
@@ -822,8 +822,8 @@
     ],
     "facts": [
       {
-        "ko": "불가리아는 유럽에 있어요. 수도는 소피아예요.",
-        "en": "Bulgaria is in Europe. Its capital is Sofia."
+        "ko": "동남유럽 지도에서 불가리아의 수도 소피아부터 찾아볼까요? 이웃 나라 그리스까지 육지로 이어져요. 두 나라가 만나는 곳을 짚어 보세요.",
+        "en": "Sofia is the capital of Bulgaria in Southeast Europe. Can you trace the land border with neighbouring Greece on the map?"
       },
       {
         "ko": "불가리아에는 바다와 만나는 해안이 있어요. 육지 이웃에는 그리스, 북마케도니아, 루마니아 등이 있어요.",
@@ -872,8 +872,8 @@
     ],
     "facts": [
       {
-        "ko": "바레인은 아시아에 있어요. 수도는 마나마예요.",
-        "en": "Bahrain is in Asia. Its capital is Manama."
+        "ko": "서아시아에 있는 섬나라 바레인은 바다로 둘러싸여 있어요. 지도에서 해안선을 따라가 보세요. 수도 마나마에서 바다까지 얼마나 가까울까요?",
+        "en": "Trace the coastline of Bahrain, an island nation in Western Asia. How close is its capital, Manama, to the sea?"
       },
       {
         "ko": "바레인은 바다로 둘러싸인 섬나라예요. 지도에서 해안선과 주변 바다를 살펴보세요.",
@@ -922,8 +922,8 @@
     ],
     "facts": [
       {
-        "ko": "바하마는 아메리카에 있어요. 수도는 나소예요.",
-        "en": "Bahamas is in Americas. Its capital is Nassau."
+        "ko": "카리브해 지역에 있는 섬나라 바하마는 바다로 둘러싸여 있어요. 지도에서 해안선을 따라가 보세요. 수도 나소에서 바다까지 얼마나 가까울까요?",
+        "en": "Trace the coastline of the Bahamas, an island nation in the Caribbean. How close is its capital, Nassau, to the sea?"
       },
       {
         "ko": "바하마는 바다로 둘러싸인 섬나라예요. 지도에서 해안선과 주변 바다를 살펴보세요.",
@@ -971,8 +971,8 @@
     ],
     "facts": [
       {
-        "ko": "보스니아 헤르체고비나는 유럽에 있어요. 수도는 사라예보예요.",
-        "en": "Bosnia and Herzegovina is in Europe. Its capital is Sarajevo."
+        "ko": "동남유럽에 있는 보스니아 헤르체고비나의 수도는 사라예보예요. 이곳에서는 보스니아어도 쓰고 크로아티아어도 써요.",
+        "en": "Sarajevo is the capital of Bosnia and Herzegovina in Southeast Europe. People here speak both Bosnian and Croatian."
       },
       {
         "ko": "보스니아 헤르체고비나에는 바다와 만나는 해안이 있어요. 육지 이웃에는 크로아티아, 몬테네그로, 세르비아 등이 있어요.",
@@ -1021,8 +1021,8 @@
     ],
     "facts": [
       {
-        "ko": "벨라루스는 유럽에 있어요. 수도는 민스크예요.",
-        "en": "Belarus is in Europe. Its capital is Minsk."
+        "ko": "동유럽에 있는 벨라루스의 수도는 민스크예요. 이곳에서는 벨라루스어도 쓰고 러시아어도 써요.",
+        "en": "Minsk is the capital of Belarus in Eastern Europe. People here speak both Belarusian and Russian."
       },
       {
         "ko": "벨라루스는 바다와 직접 닿지 않는 내륙 나라예요. 라트비아, 리투아니아, 폴란드 등과 육지로 이어져요.",
@@ -1071,8 +1071,8 @@
     ],
     "facts": [
       {
-        "ko": "벨리즈는 아메리카에 있어요. 수도는 벨모판예요.",
-        "en": "Belize is in Americas. Its capital is Belmopan."
+        "ko": "중앙아메리카에 있는 벨리즈의 수도는 벨모판이에요. 이곳에서는 벨리즈 크레올어도 쓰고 영어도 써요.",
+        "en": "Belmopan is the capital of Belize in Central America. People here speak both Belizean Creole and English."
       },
       {
         "ko": "벨리즈에는 바다와 만나는 해안이 있어요. 육지 이웃에는 과테말라, 멕시코 등이 있어요.",
@@ -1174,8 +1174,8 @@
     ],
     "facts": [
       {
-        "ko": "브라질은 아메리카에 있어요. 수도는 브라질리아예요.",
-        "en": "Brazil is in Americas. Its capital is Brasília."
+        "ko": "남아메리카 지도에서 브라질의 수도 브라질리아부터 찾아볼까요? 이웃 나라 아르헨티나까지 육지로 이어져요. 두 나라가 만나는 곳을 짚어 보세요.",
+        "en": "Brasília is the capital of Brazil in South America. Can you trace the land border with neighbouring Argentina on the map?"
       },
       {
         "ko": "브라질에는 바다와 만나는 해안이 있어요. 육지 이웃에는 아르헨티나, 볼리비아, 콜롬비아 등이 있어요.",
@@ -1223,8 +1223,8 @@
     ],
     "facts": [
       {
-        "ko": "바베이도스는 아메리카에 있어요. 수도는 브리지타운예요.",
-        "en": "Barbados is in Americas. Its capital is Bridgetown."
+        "ko": "카리브해 지역에 있는 섬나라 바베이도스는 바다로 둘러싸여 있어요. 지도에서 해안선을 따라가 보세요. 수도 브리지타운에서 바다까지 얼마나 가까울까요?",
+        "en": "Trace the coastline of Barbados, an island nation in the Caribbean. How close is its capital, Bridgetown, to the sea?"
       },
       {
         "ko": "바베이도스는 바다로 둘러싸인 섬나라예요. 지도에서 해안선과 주변 바다를 살펴보세요.",
@@ -1273,8 +1273,8 @@
     ],
     "facts": [
       {
-        "ko": "브루나이는 아시아에 있어요. 수도는 반다르스리브가완예요.",
-        "en": "Brunei is in Asia. Its capital is Bandar Seri Begawan."
+        "ko": "동남아시아 지도에서 브루나이의 수도 반다르스리브가완부터 찾아볼까요? 이웃 나라 말레이시아까지 육지로 이어져요. 두 나라가 만나는 곳을 짚어 보세요.",
+        "en": "Bandar Seri Begawan is the capital of Brunei in South-Eastern Asia. Can you trace the land border with neighbouring Malaysia on the map?"
       },
       {
         "ko": "브루나이에는 바다와 만나는 해안이 있어요. 육지 이웃에는 말레이시아 등이 있어요.",
@@ -1322,8 +1322,8 @@
     ],
     "facts": [
       {
-        "ko": "부탄은 아시아에 있어요. 수도는 팀푸예요.",
-        "en": "Bhutan is in Asia. Its capital is Thimphu."
+        "ko": "부탄은 남아시아의 내륙 나라로 바다에 닿지 않아요. 지도에서 수도 팀푸부터 이웃 나라 중국까지 손가락으로 길을 그려 보세요.",
+        "en": "Thimphu is the capital of Bhutan in Southern Asia. This country is landlocked. Can you find its neighbour China on the map?"
       },
       {
         "ko": "부탄은 바다와 직접 닿지 않는 내륙 나라예요. 중국, 인도 등과 육지로 이어져요.",
@@ -1371,8 +1371,8 @@
     ],
     "facts": [
       {
-        "ko": "보츠와나는 아프리카에 있어요. 수도는 가보로네예요.",
-        "en": "Botswana is in Africa. Its capital is Gaborone."
+        "ko": "남부 아프리카에 있는 보츠와나의 수도는 가보로네예요. 이곳에서는 영어도 쓰고 츠와나어도 써요.",
+        "en": "Gaborone is the capital of Botswana in Southern Africa. People here speak both English and Tswana."
       },
       {
         "ko": "보츠와나는 바다와 직접 닿지 않는 내륙 나라예요. 나미비아, 남아프리카, 잠비아 등과 육지로 이어져요.",
@@ -1421,8 +1421,8 @@
     ],
     "facts": [
       {
-        "ko": "중앙아프리카 공화국은 아프리카에 있어요. 수도는 방기예요.",
-        "en": "Central African Republic is in Africa. Its capital is Bangui."
+        "ko": "중부 아프리카에 있는 중앙아프리카 공화국의 수도는 방기예요. 이곳에서는 프랑스어도 쓰고 상고어도 써요.",
+        "en": "Bangui is the capital of the Central African Republic in Middle Africa. People here speak both French and Sango."
       },
       {
         "ko": "중앙아프리카 공화국은 바다와 직접 닿지 않는 내륙 나라예요. 카메룬, 차드, 콩고 민주 공화국 등과 육지로 이어져요.",
@@ -1471,8 +1471,8 @@
     ],
     "facts": [
       {
-        "ko": "캐나다는 아메리카에 있어요. 수도는 오타와예요.",
-        "en": "Canada is in Americas. Its capital is Ottawa."
+        "ko": "북아메리카에 있는 캐나다의 수도는 오타와예요. 이곳에서는 영어도 쓰고 프랑스어도 써요.",
+        "en": "Ottawa is the capital of Canada in North America. People here speak both English and French."
       },
       {
         "ko": "캐나다에는 바다와 만나는 해안이 있어요. 육지 이웃에는 미국 등이 있어요.",
@@ -1578,8 +1578,8 @@
     ],
     "facts": [
       {
-        "ko": "칠레는 아메리카에 있어요. 수도는 산티아고예요.",
-        "en": "Chile is in Americas. Its capital is Santiago."
+        "ko": "남아메리카 지도에서 칠레의 수도 산티아고부터 찾아볼까요? 이웃 나라 아르헨티나까지 육지로 이어져요. 두 나라가 만나는 곳을 짚어 보세요.",
+        "en": "Santiago is the capital of Chile in South America. Can you trace the land border with neighbouring Argentina on the map?"
       },
       {
         "ko": "칠레에는 바다와 만나는 해안이 있어요. 육지 이웃에는 아르헨티나, 볼리비아, 페루 등이 있어요.",
@@ -1627,8 +1627,8 @@
     ],
     "facts": [
       {
-        "ko": "중국은 아시아에 있어요. 수도는 베이징예요.",
-        "en": "China is in Asia. Its capital is Beijing."
+        "ko": "동아시아 지도에서 중국의 수도 베이징부터 찾아볼까요? 이웃 나라 아프가니스탄까지 육지로 이어져요. 두 나라가 만나는 곳을 짚어 보세요.",
+        "en": "Beijing is the capital of China in Eastern Asia. Can you trace the land border with neighbouring Afghanistan on the map?"
       },
       {
         "ko": "중국에는 바다와 만나는 해안이 있어요. 육지 이웃에는 아프가니스탄, 부탄, 미얀마 등이 있어요.",
@@ -1676,8 +1676,8 @@
     ],
     "facts": [
       {
-        "ko": "코트디부아르는 아프리카에 있어요. 수도는 야무수크로예요.",
-        "en": "Ivory Coast is in Africa. Its capital is Yamoussoukro."
+        "ko": "서아프리카 지도에서 코트디부아르의 수도 야무수크로부터 찾아볼까요? 이웃 나라 부르키나파소까지 육지로 이어져요. 두 나라가 만나는 곳을 짚어 보세요.",
+        "en": "Yamoussoukro is the capital of Ivory Coast in Western Africa. Can you trace the land border with neighbouring Burkina Faso on the map?"
       },
       {
         "ko": "코트디부아르에는 바다와 만나는 해안이 있어요. 육지 이웃에는 부르키나파소, 가나, 기니 등이 있어요.",
@@ -1726,8 +1726,8 @@
     ],
     "facts": [
       {
-        "ko": "카메룬은 아프리카에 있어요. 수도는 야운데예요.",
-        "en": "Cameroon is in Africa. Its capital is Yaoundé."
+        "ko": "중부 아프리카에 있는 카메룬의 수도는 야운데예요. 이곳에서는 영어도 쓰고 프랑스어도 써요.",
+        "en": "Yaoundé is the capital of Cameroon in Middle Africa. People here speak both English and French."
       },
       {
         "ko": "카메룬에는 바다와 만나는 해안이 있어요. 육지 이웃에는 중앙아프리카 공화국, 차드, 콩고 등이 있어요.",
@@ -1776,8 +1776,8 @@
     ],
     "facts": [
       {
-        "ko": "콩고 민주 공화국은 아프리카에 있어요. 수도는 킨샤사예요.",
-        "en": "DR Congo is in Africa. Its capital is Kinshasa."
+        "ko": "중부 아프리카에 있는 콩고 민주 공화국의 수도는 킨샤사예요. 이곳에서는 프랑스어도 쓰고 키콩고어도 써요.",
+        "en": "Kinshasa is the capital of the DR Congo in Middle Africa. People here speak both French and Kikongo."
       },
       {
         "ko": "콩고 민주 공화국에는 바다와 만나는 해안이 있어요. 육지 이웃에는 앙골라, 부룬디, 중앙아프리카 공화국 등이 있어요.",
@@ -1826,8 +1826,8 @@
     ],
     "facts": [
       {
-        "ko": "콩고는 아프리카에 있어요. 수도는 브라자빌예요.",
-        "en": "Republic of the Congo is in Africa. Its capital is Brazzaville."
+        "ko": "중부 아프리카에 있는 콩고의 수도는 브라자빌이에요. 이곳에서는 프랑스어도 쓰고 키콩고어도 써요.",
+        "en": "Brazzaville is the capital of the Republic of the Congo in Middle Africa. People here speak both French and Kikongo."
       },
       {
         "ko": "콩고에는 바다와 만나는 해안이 있어요. 육지 이웃에는 앙골라, 카메룬, 중앙아프리카 공화국 등이 있어요.",
@@ -1876,8 +1876,8 @@
     ],
     "facts": [
       {
-        "ko": "콜롬비아는 아메리카에 있어요. 수도는 보고타예요.",
-        "en": "Colombia is in Americas. Its capital is Bogotá."
+        "ko": "남아메리카 지도에서 콜롬비아의 수도 보고타부터 찾아볼까요? 이웃 나라 브라질까지 육지로 이어져요. 두 나라가 만나는 곳을 짚어 보세요.",
+        "en": "Bogotá is the capital of Colombia in South America. Can you trace the land border with neighbouring Brazil on the map?"
       },
       {
         "ko": "콜롬비아에는 바다와 만나는 해안이 있어요. 육지 이웃에는 브라질, 에콰도르, 파나마 등이 있어요.",
@@ -1925,8 +1925,8 @@
     ],
     "facts": [
       {
-        "ko": "코모로는 아프리카에 있어요. 수도는 모로니예요.",
-        "en": "Comoros is in Africa. Its capital is Moroni."
+        "ko": "동아프리카에 있는 코모로의 수도는 모로니예요. 이곳에서는 아랍어도 쓰고 프랑스어도 써요.",
+        "en": "Moroni is the capital of Comoros in Eastern Africa. People here speak both Arabic and French."
       },
       {
         "ko": "코모로는 바다로 둘러싸인 섬나라예요. 지도에서 해안선과 주변 바다를 살펴보세요.",
@@ -1975,8 +1975,8 @@
     ],
     "facts": [
       {
-        "ko": "카보베르데는 아프리카에 있어요. 수도는 프라이아예요.",
-        "en": "Cape Verde is in Africa. Its capital is Praia."
+        "ko": "서아프리카에 있는 섬나라 카보베르데는 바다로 둘러싸여 있어요. 지도에서 해안선을 따라가 보세요. 수도 프라이아에서 바다까지 얼마나 가까울까요?",
+        "en": "Trace the coastline of Cape Verde, an island nation in Western Africa. How close is its capital, Praia, to the sea?"
       },
       {
         "ko": "카보베르데는 바다로 둘러싸인 섬나라예요. 지도에서 해안선과 주변 바다를 살펴보세요.",
@@ -2025,8 +2025,8 @@
     ],
     "facts": [
       {
-        "ko": "코스타리카는 아메리카에 있어요. 수도는 산호세예요.",
-        "en": "Costa Rica is in Americas. Its capital is San José."
+        "ko": "중앙아메리카 지도에서 코스타리카의 수도 산호세부터 찾아볼까요? 이웃 나라 니카라과까지 육지로 이어져요. 두 나라가 만나는 곳을 짚어 보세요.",
+        "en": "San José is the capital of Costa Rica in Central America. Can you trace the land border with neighbouring Nicaragua on the map?"
       },
       {
         "ko": "코스타리카에는 바다와 만나는 해안이 있어요. 육지 이웃에는 니카라과, 파나마 등이 있어요.",
@@ -2075,8 +2075,8 @@
     ],
     "facts": [
       {
-        "ko": "쿠바는 아메리카에 있어요. 수도는 아바나예요.",
-        "en": "Cuba is in Americas. Its capital is Havana."
+        "ko": "카리브해 지역에 있는 섬나라 쿠바는 바다로 둘러싸여 있어요. 지도에서 해안선을 따라가 보세요. 수도 아바나에서 바다까지 얼마나 가까울까요?",
+        "en": "Trace the coastline of Cuba, an island nation in the Caribbean. How close is its capital, Havana, to the sea?"
       },
       {
         "ko": "쿠바는 바다로 둘러싸인 섬나라예요. 지도에서 해안선과 주변 바다를 살펴보세요.",
@@ -2125,8 +2125,8 @@
     ],
     "facts": [
       {
-        "ko": "키프로스는 유럽에 있어요. 수도는 니코시아예요.",
-        "en": "Cyprus is in Europe. Its capital is Nicosia."
+        "ko": "남유럽에 있는 키프로스의 수도는 니코시아예요. 이곳에서는 그리스어도 쓰고 튀르키예어도 써요.",
+        "en": "Nicosia is the capital of Cyprus in Southern Europe. People here speak both Greek and Turkish."
       },
       {
         "ko": "키프로스는 바다로 둘러싸인 섬나라예요. 지도에서 해안선과 주변 바다를 살펴보세요.",
@@ -2175,8 +2175,8 @@
     ],
     "facts": [
       {
-        "ko": "체코는 유럽에 있어요. 수도는 프라하예요.",
-        "en": "Czechia is in Europe. Its capital is Prague."
+        "ko": "중부 유럽에 있는 체코의 수도는 프라하예요. 이곳에서는 체코어도 쓰고 슬로바키아어도 써요.",
+        "en": "Prague is the capital of Czechia in Central Europe. People here speak both Czech and Slovak."
       },
       {
         "ko": "체코는 바다와 직접 닿지 않는 내륙 나라예요. 오스트리아, 독일, 폴란드 등과 육지로 이어져요.",
@@ -2225,8 +2225,8 @@
     ],
     "facts": [
       {
-        "ko": "독일은 유럽에 있어요. 수도는 베를린예요.",
-        "en": "Germany is in Europe. Its capital is Berlin."
+        "ko": "서유럽 지도에서 독일의 수도 베를린부터 찾아볼까요? 이웃 나라 오스트리아까지 육지로 이어져요. 두 나라가 만나는 곳을 짚어 보세요.",
+        "en": "Berlin is the capital of Germany in Western Europe. Can you trace the land border with neighbouring Austria on the map?"
       },
       {
         "ko": "독일에는 바다와 만나는 해안이 있어요. 육지 이웃에는 오스트리아, 벨기에, 체코 등이 있어요.",
@@ -2274,8 +2274,8 @@
     ],
     "facts": [
       {
-        "ko": "지부티는 아프리카에 있어요. 수도는 지부티예요.",
-        "en": "Djibouti is in Africa. Its capital is Djibouti."
+        "ko": "동아프리카에 있는 지부티의 수도는 지부티예요. 이곳에서는 아랍어도 쓰고 프랑스어도 써요.",
+        "en": "Djibouti is the capital of Djibouti in Eastern Africa. People here speak both Arabic and French."
       },
       {
         "ko": "지부티에는 바다와 만나는 해안이 있어요. 육지 이웃에는 에리트레아, 에티오피아, 소말리아 등이 있어요.",
@@ -2328,8 +2328,8 @@
     ],
     "facts": [
       {
-        "ko": "도미니카 연방은 아메리카에 있어요. 수도는 로조예요.",
-        "en": "Dominica is in Americas. Its capital is Roseau."
+        "ko": "카리브해 지역에 있는 섬나라 도미니카 연방은 바다로 둘러싸여 있어요. 지도에서 해안선을 따라가 보세요. 수도 로조에서 바다까지 얼마나 가까울까요?",
+        "en": "Trace the coastline of Dominica, an island nation in the Caribbean. How close is its capital, Roseau, to the sea?"
       },
       {
         "ko": "도미니카 연방은 바다로 둘러싸인 섬나라예요. 지도에서 해안선과 주변 바다를 살펴보세요.",
@@ -2378,8 +2378,8 @@
     ],
     "facts": [
       {
-        "ko": "덴마크는 유럽에 있어요. 수도는 코펜하겐예요.",
-        "en": "Denmark is in Europe. Its capital is Copenhagen."
+        "ko": "북유럽 지도에서 덴마크의 수도 코펜하겐부터 찾아볼까요? 이웃 나라 독일까지 육지로 이어져요. 두 나라가 만나는 곳을 짚어 보세요.",
+        "en": "Copenhagen is the capital of Denmark in Northern Europe. Can you trace the land border with neighbouring Germany on the map?"
       },
       {
         "ko": "덴마크에는 바다와 만나는 해안이 있어요. 육지 이웃에는 독일 등이 있어요.",
@@ -2428,8 +2428,8 @@
     ],
     "facts": [
       {
-        "ko": "도미니카 공화국은 아메리카에 있어요. 수도는 산토도밍고예요.",
-        "en": "Dominican Republic is in Americas. Its capital is Santo Domingo."
+        "ko": "카리브해 지역 지도에서 도미니카 공화국의 수도 산토도밍고부터 찾아볼까요? 이웃 나라 아이티까지 육지로 이어져요. 두 나라가 만나는 곳을 짚어 보세요.",
+        "en": "Santo Domingo is the capital of the Dominican Republic in the Caribbean. Can you trace the land border with neighbouring Haiti on the map?"
       },
       {
         "ko": "도미니카 공화국에는 바다와 만나는 해안이 있어요. 육지 이웃에는 아이티 등이 있어요.",
@@ -2478,8 +2478,8 @@
     ],
     "facts": [
       {
-        "ko": "알제리는 아프리카에 있어요. 수도는 알제예요.",
-        "en": "Algeria is in Africa. Its capital is Algiers."
+        "ko": "북아프리카 지도에서 알제리의 수도 알제부터 찾아볼까요? 이웃 나라 튀니지까지 육지로 이어져요. 두 나라가 만나는 곳을 짚어 보세요.",
+        "en": "Algiers is the capital of Algeria in Northern Africa. Can you trace the land border with neighbouring Tunisia on the map?"
       },
       {
         "ko": "알제리에는 바다와 만나는 해안이 있어요. 육지 이웃에는 튀니지, 리비아, 니제르 등이 있어요.",
@@ -2528,8 +2528,8 @@
     ],
     "facts": [
       {
-        "ko": "에콰도르는 아메리카에 있어요. 수도는 키토예요.",
-        "en": "Ecuador is in Americas. Its capital is Quito."
+        "ko": "남아메리카 지도에서 에콰도르의 수도 키토부터 찾아볼까요? 이웃 나라 콜롬비아까지 육지로 이어져요. 두 나라가 만나는 곳을 짚어 보세요.",
+        "en": "Quito is the capital of Ecuador in South America. Can you trace the land border with neighbouring Colombia on the map?"
       },
       {
         "ko": "에콰도르에는 바다와 만나는 해안이 있어요. 육지 이웃에는 콜롬비아, 페루 등이 있어요.",
@@ -2578,8 +2578,8 @@
     ],
     "facts": [
       {
-        "ko": "이집트는 아프리카에 있어요. 수도는 카이로예요.",
-        "en": "Egypt is in Africa. Its capital is Cairo."
+        "ko": "북아프리카 지도에서 이집트의 수도 카이로부터 찾아볼까요? 이웃 나라 이스라엘까지 육지로 이어져요. 두 나라가 만나는 곳을 짚어 보세요.",
+        "en": "Cairo is the capital of Egypt in Northern Africa. Can you trace the land border with neighbouring Israel on the map?"
       },
       {
         "ko": "이집트에는 바다와 만나는 해안이 있어요. 육지 이웃에는 이스라엘, 리비아, 팔레스타인 등이 있어요.",
@@ -2627,8 +2627,8 @@
     ],
     "facts": [
       {
-        "ko": "에리트레아는 아프리카에 있어요. 수도는 아스마라예요.",
-        "en": "Eritrea is in Africa. Its capital is Asmara."
+        "ko": "동아프리카에 있는 에리트레아의 수도는 아스마라예요. 이곳에서는 아랍어도 쓰고 영어도 써요.",
+        "en": "Asmara is the capital of Eritrea in Eastern Africa. People here speak both Arabic and English."
       },
       {
         "ko": "에리트레아에는 바다와 만나는 해안이 있어요. 육지 이웃에는 지부티, 에티오피아, 수단 등이 있어요.",
@@ -2677,8 +2677,8 @@
     ],
     "facts": [
       {
-        "ko": "스페인은 유럽에 있어요. 수도는 마드리드예요.",
-        "en": "Spain is in Europe. Its capital is Madrid."
+        "ko": "남유럽 지도에서 스페인의 수도 마드리드부터 찾아볼까요? 이웃 나라 안도라까지 육지로 이어져요. 두 나라가 만나는 곳을 짚어 보세요.",
+        "en": "Madrid is the capital of Spain in Southern Europe. Can you trace the land border with neighbouring Andorra on the map?"
       },
       {
         "ko": "스페인에는 바다와 만나는 해안이 있어요. 육지 이웃에는 안도라, 프랑스, 지브롤터 등이 있어요.",
@@ -2726,8 +2726,8 @@
     ],
     "facts": [
       {
-        "ko": "에스토니아는 유럽에 있어요. 수도는 탈린예요.",
-        "en": "Estonia is in Europe. Its capital is Tallinn."
+        "ko": "북유럽 지도에서 에스토니아의 수도 탈린부터 찾아볼까요? 이웃 나라 라트비아까지 육지로 이어져요. 두 나라가 만나는 곳을 짚어 보세요.",
+        "en": "Tallinn is the capital of Estonia in Northern Europe. Can you trace the land border with neighbouring Latvia on the map?"
       },
       {
         "ko": "에스토니아에는 바다와 만나는 해안이 있어요. 육지 이웃에는 라트비아, 러시아 등이 있어요.",
@@ -2776,8 +2776,8 @@
     ],
     "facts": [
       {
-        "ko": "에티오피아는 아프리카에 있어요. 수도는 아디스아바바예요.",
-        "en": "Ethiopia is in Africa. Its capital is Addis Ababa."
+        "ko": "에티오피아는 동아프리카의 내륙 나라로 바다에 닿지 않아요. 지도에서 수도 아디스아바바부터 이웃 나라 지부티까지 손가락으로 길을 그려 보세요.",
+        "en": "Addis Ababa is the capital of Ethiopia in Eastern Africa. This country is landlocked. Can you find its neighbour Djibouti on the map?"
       },
       {
         "ko": "에티오피아는 바다와 직접 닿지 않는 내륙 나라예요. 지부티, 에리트레아, 케냐 등과 육지로 이어져요.",
@@ -2826,8 +2826,8 @@
     ],
     "facts": [
       {
-        "ko": "핀란드는 유럽에 있어요. 수도는 헬싱키예요.",
-        "en": "Finland is in Europe. Its capital is Helsinki."
+        "ko": "북유럽에 있는 핀란드의 수도는 헬싱키예요. 이곳에서는 핀란드어도 쓰고 스웨덴어도 써요.",
+        "en": "Helsinki is the capital of Finland in Northern Europe. People here speak both Finnish and Swedish."
       },
       {
         "ko": "핀란드에는 바다와 만나는 해안이 있어요. 육지 이웃에는 노르웨이, 스웨덴, 러시아 등이 있어요.",
@@ -2880,8 +2880,8 @@
     ],
     "facts": [
       {
-        "ko": "피지는 오세아니아에 있어요. 수도는 수바예요.",
-        "en": "Fiji is in Oceania. Its capital is Suva."
+        "ko": "멜라네시아에 있는 피지의 수도는 수바예요. 이곳에서는 영어도 쓰고 피지어도 써요.",
+        "en": "Suva is the capital of Fiji in Melanesia. People here speak both English and Fijian."
       },
       {
         "ko": "피지는 바다로 둘러싸인 섬나라예요. 지도에서 해안선과 주변 바다를 살펴보세요.",
@@ -2930,8 +2930,8 @@
     ],
     "facts": [
       {
-        "ko": "프랑스는 유럽에 있어요. 수도는 파리예요.",
-        "en": "France is in Europe. Its capital is Paris."
+        "ko": "서유럽 지도에서 프랑스의 수도 파리부터 찾아볼까요? 이웃 나라 안도라까지 육지로 이어져요. 두 나라가 만나는 곳을 짚어 보세요.",
+        "en": "Paris is the capital of France in Western Europe. Can you trace the land border with neighbouring Andorra on the map?"
       },
       {
         "ko": "프랑스에는 바다와 만나는 해안이 있어요. 육지 이웃에는 안도라, 벨기에, 독일 등이 있어요.",
@@ -2979,8 +2979,8 @@
     ],
     "facts": [
       {
-        "ko": "미크로네시아는 오세아니아에 있어요. 수도는 팔리키르예요.",
-        "en": "Micronesia is in Oceania. Its capital is Palikir."
+        "ko": "미크로네시아에 있는 섬나라 미크로네시아는 바다로 둘러싸여 있어요. 지도에서 해안선을 따라가 보세요. 수도 팔리키르에서 바다까지 얼마나 가까울까요?",
+        "en": "Trace the coastline of Micronesia, an island nation in Micronesia. How close is its capital, Palikir, to the sea?"
       },
       {
         "ko": "미크로네시아는 바다로 둘러싸인 섬나라예요. 지도에서 해안선과 주변 바다를 살펴보세요.",
@@ -3029,8 +3029,8 @@
     ],
     "facts": [
       {
-        "ko": "가봉은 아프리카에 있어요. 수도는 리브르빌예요.",
-        "en": "Gabon is in Africa. Its capital is Libreville."
+        "ko": "중부 아프리카 지도에서 가봉의 수도 리브르빌부터 찾아볼까요? 이웃 나라 카메룬까지 육지로 이어져요. 두 나라가 만나는 곳을 짚어 보세요.",
+        "en": "Libreville is the capital of Gabon in Middle Africa. Can you trace the land border with neighbouring Cameroon on the map?"
       },
       {
         "ko": "가봉에는 바다와 만나는 해안이 있어요. 육지 이웃에는 카메룬, 콩고, 적도 기니 등이 있어요.",
@@ -3079,8 +3079,8 @@
     ],
     "facts": [
       {
-        "ko": "영국은 유럽에 있어요. 수도는 런던예요.",
-        "en": "United Kingdom is in Europe. Its capital is London."
+        "ko": "북유럽 지도에서 영국의 수도 런던부터 찾아볼까요? 이웃 나라 아일랜드까지 육지로 이어져요. 두 나라가 만나는 곳을 짚어 보세요.",
+        "en": "London is the capital of the United Kingdom in Northern Europe. Can you trace the land border with neighbouring Ireland on the map?"
       },
       {
         "ko": "영국에는 바다와 만나는 해안이 있어요. 육지 이웃에는 아일랜드 등이 있어요.",
@@ -3128,8 +3128,8 @@
     ],
     "facts": [
       {
-        "ko": "조지아는 아시아에 있어요. 수도는 트빌리시예요.",
-        "en": "Georgia is in Asia. Its capital is Tbilisi."
+        "ko": "서아시아 지도에서 조지아의 수도 트빌리시부터 찾아볼까요? 이웃 나라 아르메니아까지 육지로 이어져요. 두 나라가 만나는 곳을 짚어 보세요.",
+        "en": "Tbilisi is the capital of Georgia in Western Asia. Can you trace the land border with neighbouring Armenia on the map?"
       },
       {
         "ko": "조지아에는 바다와 만나는 해안이 있어요. 육지 이웃에는 아르메니아, 아제르바이잔, 러시아 등이 있어요.",
@@ -3178,8 +3178,8 @@
     ],
     "facts": [
       {
-        "ko": "가나는 아프리카에 있어요. 수도는 아크라예요.",
-        "en": "Ghana is in Africa. Its capital is Accra."
+        "ko": "서아프리카 지도에서 가나의 수도 아크라부터 찾아볼까요? 이웃 나라 부르키나파소까지 육지로 이어져요. 두 나라가 만나는 곳을 짚어 보세요.",
+        "en": "Accra is the capital of Ghana in Western Africa. Can you trace the land border with neighbouring Burkina Faso on the map?"
       },
       {
         "ko": "가나에는 바다와 만나는 해안이 있어요. 육지 이웃에는 부르키나파소, 코트디부아르, 토고 등이 있어요.",
@@ -3228,8 +3228,8 @@
     ],
     "facts": [
       {
-        "ko": "기니는 아프리카에 있어요. 수도는 코나크리예요.",
-        "en": "Guinea is in Africa. Its capital is Conakry."
+        "ko": "서아프리카 지도에서 기니의 수도 코나크리부터 찾아볼까요? 이웃 나라 코트디부아르까지 육지로 이어져요. 두 나라가 만나는 곳을 짚어 보세요.",
+        "en": "Conakry is the capital of Guinea in Western Africa. Can you trace the land border with neighbouring Ivory Coast on the map?"
       },
       {
         "ko": "기니에는 바다와 만나는 해안이 있어요. 육지 이웃에는 코트디부아르, 기니비사우, 라이베리아 등이 있어요.",
@@ -3278,8 +3278,8 @@
     ],
     "facts": [
       {
-        "ko": "감비아는 아프리카에 있어요. 수도는 반줄예요.",
-        "en": "Gambia is in Africa. Its capital is Banjul."
+        "ko": "서아프리카 지도에서 감비아의 수도 반줄부터 찾아볼까요? 이웃 나라 세네갈까지 육지로 이어져요. 두 나라가 만나는 곳을 짚어 보세요.",
+        "en": "Banjul is the capital of the Gambia in Western Africa. Can you trace the land border with neighbouring Senegal on the map?"
       },
       {
         "ko": "감비아에는 바다와 만나는 해안이 있어요. 육지 이웃에는 세네갈 등이 있어요.",
@@ -3328,8 +3328,8 @@
     ],
     "facts": [
       {
-        "ko": "기니비사우는 아프리카에 있어요. 수도는 비사우예요.",
-        "en": "Guinea-Bissau is in Africa. Its capital is Bissau."
+        "ko": "서아프리카에 있는 기니비사우의 수도는 비사우예요. 이곳에서는 포르투갈어도 쓰고 기니비사우 크레올어도 써요.",
+        "en": "Bissau is the capital of Guinea-Bissau in Western Africa. People here speak both Portuguese and Upper Guinea Creole."
       },
       {
         "ko": "기니비사우에는 바다와 만나는 해안이 있어요. 육지 이웃에는 기니, 세네갈 등이 있어요.",
@@ -3436,8 +3436,8 @@
     ],
     "facts": [
       {
-        "ko": "그리스는 유럽에 있어요. 수도는 아테네예요.",
-        "en": "Greece is in Europe. Its capital is Athens."
+        "ko": "남유럽 지도에서 그리스의 수도 아테네부터 찾아볼까요? 이웃 나라 알바니아까지 육지로 이어져요. 두 나라가 만나는 곳을 짚어 보세요.",
+        "en": "Athens is the capital of Greece in Southern Europe. Can you trace the land border with neighbouring Albania on the map?"
       },
       {
         "ko": "그리스에는 바다와 만나는 해안이 있어요. 육지 이웃에는 알바니아, 불가리아, 터키 등이 있어요.",
@@ -3485,8 +3485,8 @@
     ],
     "facts": [
       {
-        "ko": "그레나다는 아메리카에 있어요. 수도는 세인트조지스예요.",
-        "en": "Grenada is in Americas. Its capital is St. George's."
+        "ko": "카리브해 지역에 있는 섬나라 그레나다는 바다로 둘러싸여 있어요. 지도에서 해안선을 따라가 보세요. 수도 세인트조지스에서 바다까지 얼마나 가까울까요?",
+        "en": "Trace the coastline of Grenada, an island nation in the Caribbean. How close is its capital, St. George's, to the sea?"
       },
       {
         "ko": "그레나다는 바다로 둘러싸인 섬나라예요. 지도에서 해안선과 주변 바다를 살펴보세요.",
@@ -3534,8 +3534,8 @@
     ],
     "facts": [
       {
-        "ko": "과테말라는 아메리카에 있어요. 수도는 과테말라시티예요.",
-        "en": "Guatemala is in Americas. Its capital is Guatemala City."
+        "ko": "중앙아메리카 지도에서 과테말라의 수도 과테말라시티부터 찾아볼까요? 이웃 나라 벨리즈까지 육지로 이어져요. 두 나라가 만나는 곳을 짚어 보세요.",
+        "en": "Guatemala City is the capital of Guatemala in Central America. Can you trace the land border with neighbouring Belize on the map?"
       },
       {
         "ko": "과테말라에는 바다와 만나는 해안이 있어요. 육지 이웃에는 벨리즈, 엘살바도르, 온두라스 등이 있어요.",
@@ -3584,8 +3584,8 @@
     ],
     "facts": [
       {
-        "ko": "가이아나는 아메리카에 있어요. 수도는 조지타운예요.",
-        "en": "Guyana is in Americas. Its capital is Georgetown."
+        "ko": "남아메리카 지도에서 가이아나의 수도 조지타운부터 찾아볼까요? 이웃 나라 브라질까지 육지로 이어져요. 두 나라가 만나는 곳을 짚어 보세요.",
+        "en": "Georgetown is the capital of Guyana in South America. Can you trace the land border with neighbouring Brazil on the map?"
       },
       {
         "ko": "가이아나에는 바다와 만나는 해안이 있어요. 육지 이웃에는 브라질, 수리남, 베네수엘라 등이 있어요.",
@@ -3633,8 +3633,8 @@
     ],
     "facts": [
       {
-        "ko": "온두라스는 아메리카에 있어요. 수도는 테구시갈파예요.",
-        "en": "Honduras is in Americas. Its capital is Tegucigalpa."
+        "ko": "중앙아메리카 지도에서 온두라스의 수도 테구시갈파부터 찾아볼까요? 이웃 나라 과테말라까지 육지로 이어져요. 두 나라가 만나는 곳을 짚어 보세요.",
+        "en": "Tegucigalpa is the capital of Honduras in Central America. Can you trace the land border with neighbouring Guatemala on the map?"
       },
       {
         "ko": "온두라스에는 바다와 만나는 해안이 있어요. 육지 이웃에는 과테말라, 엘살바도르, 니카라과 등이 있어요.",
@@ -3683,8 +3683,8 @@
     ],
     "facts": [
       {
-        "ko": "크로아티아는 유럽에 있어요. 수도는 자그레브예요.",
-        "en": "Croatia is in Europe. Its capital is Zagreb."
+        "ko": "동남유럽 지도에서 크로아티아의 수도 자그레브부터 찾아볼까요? 이웃 나라 보스니아 헤르체고비나까지 육지로 이어져요. 두 나라가 만나는 곳을 짚어 보세요.",
+        "en": "Zagreb is the capital of Croatia in Southeast Europe. Can you trace the land border with neighbouring Bosnia and Herzegovina on the map?"
       },
       {
         "ko": "크로아티아에는 바다와 만나는 해안이 있어요. 육지 이웃에는 보스니아 헤르체고비나, 헝가리, 몬테네그로 등이 있어요.",
@@ -3733,8 +3733,8 @@
     ],
     "facts": [
       {
-        "ko": "아이티는 아메리카에 있어요. 수도는 포르토프랭스예요.",
-        "en": "Haiti is in Americas. Its capital is Port-au-Prince."
+        "ko": "카리브해 지역에 있는 아이티의 수도는 포르토프랭스예요. 이곳에서는 프랑스어도 쓰고 아이티 크레올어도 써요.",
+        "en": "Port-au-Prince is the capital of Haiti in the Caribbean. People here speak both French and Haitian Creole."
       },
       {
         "ko": "아이티에는 바다와 만나는 해안이 있어요. 육지 이웃에는 도미니카 공화국 등이 있어요.",
@@ -3783,8 +3783,8 @@
     ],
     "facts": [
       {
-        "ko": "헝가리는 유럽에 있어요. 수도는 부다페스트예요.",
-        "en": "Hungary is in Europe. Its capital is Budapest."
+        "ko": "헝가리는 중부 유럽의 내륙 나라로 바다에 닿지 않아요. 지도에서 수도 부다페스트부터 이웃 나라 오스트리아까지 손가락으로 길을 그려 보세요.",
+        "en": "Budapest is the capital of Hungary in Central Europe. This country is landlocked. Can you find its neighbour Austria on the map?"
       },
       {
         "ko": "헝가리는 바다와 직접 닿지 않는 내륙 나라예요. 오스트리아, 크로아티아, 루마니아 등과 육지로 이어져요.",
@@ -3833,8 +3833,8 @@
     ],
     "facts": [
       {
-        "ko": "인도네시아는 아시아에 있어요. 수도는 자카르타예요.",
-        "en": "Indonesia is in Asia. Its capital is Jakarta."
+        "ko": "동남아시아 지도에서 인도네시아의 수도 자카르타부터 찾아볼까요? 이웃 나라 동티모르까지 육지로 이어져요. 두 나라가 만나는 곳을 짚어 보세요.",
+        "en": "Jakarta is the capital of Indonesia in South-Eastern Asia. Can you trace the land border with neighbouring Timor-Leste on the map?"
       },
       {
         "ko": "인도네시아에는 바다와 만나는 해안이 있어요. 육지 이웃에는 동티모르, 말레이시아, 파푸아뉴기니 등이 있어요.",
@@ -3882,8 +3882,8 @@
     ],
     "facts": [
       {
-        "ko": "인도는 아시아에 있어요. 수도는 뉴델리예요.",
-        "en": "India is in Asia. Its capital is New Delhi."
+        "ko": "남아시아에 있는 인도의 수도는 뉴델리예요. 이곳에서는 영어도 쓰고 힌디어도 써요.",
+        "en": "New Delhi is the capital of India in Southern Asia. People here speak both English and Hindi."
       },
       {
         "ko": "인도에는 바다와 만나는 해안이 있어요. 육지 이웃에는 방글라데시, 부탄, 미얀마 등이 있어요.",
@@ -3936,8 +3936,8 @@
     ],
     "facts": [
       {
-        "ko": "아일랜드는 유럽에 있어요. 수도는 더블린예요.",
-        "en": "Ireland is in Europe. Its capital is Dublin."
+        "ko": "북유럽에 있는 아일랜드의 수도는 더블린이에요. 이곳에서는 영어도 쓰고 아일랜드어도 써요.",
+        "en": "Dublin is the capital of Ireland in Northern Europe. People here speak both English and Irish."
       },
       {
         "ko": "아일랜드에는 바다와 만나는 해안이 있어요. 육지 이웃에는 영국 등이 있어요.",
@@ -3986,8 +3986,8 @@
     ],
     "facts": [
       {
-        "ko": "이란은 아시아에 있어요. 수도는 테헤란예요.",
-        "en": "Iran is in Asia. Its capital is Tehran."
+        "ko": "남아시아 지도에서 이란의 수도 테헤란부터 찾아볼까요? 이웃 나라 아프가니스탄까지 육지로 이어져요. 두 나라가 만나는 곳을 짚어 보세요.",
+        "en": "Tehran is the capital of Iran in Southern Asia. Can you trace the land border with neighbouring Afghanistan on the map?"
       },
       {
         "ko": "이란에는 바다와 만나는 해안이 있어요. 육지 이웃에는 아프가니스탄, 아르메니아, 아제르바이잔 등이 있어요.",
@@ -4036,8 +4036,8 @@
     ],
     "facts": [
       {
-        "ko": "이라크는 아시아에 있어요. 수도는 바그다드예요.",
-        "en": "Iraq is in Asia. Its capital is Baghdad."
+        "ko": "서아시아에 있는 이라크의 수도는 바그다드예요. 이곳에서는 아랍어도 쓰고 아람어도 써요.",
+        "en": "Baghdad is the capital of Iraq in Western Asia. People here speak both Arabic and Aramaic."
       },
       {
         "ko": "이라크에는 바다와 만나는 해안이 있어요. 육지 이웃에는 이란, 요르단, 쿠웨이트 등이 있어요.",
@@ -4086,8 +4086,8 @@
     ],
     "facts": [
       {
-        "ko": "아이슬란드는 유럽에 있어요. 수도는 레이캬비크예요.",
-        "en": "Iceland is in Europe. Its capital is Reykjavik."
+        "ko": "북유럽에 있는 섬나라 아이슬란드는 바다로 둘러싸여 있어요. 지도에서 해안선을 따라가 보세요. 수도 레이캬비크에서 바다까지 얼마나 가까울까요?",
+        "en": "Trace the coastline of Iceland, an island nation in Northern Europe. How close is its capital, Reykjavik, to the sea?"
       },
       {
         "ko": "아이슬란드는 바다로 둘러싸인 섬나라예요. 지도에서 해안선과 주변 바다를 살펴보세요.",
@@ -4189,8 +4189,8 @@
     ],
     "facts": [
       {
-        "ko": "이탈리아는 유럽에 있어요. 수도는 로마예요.",
-        "en": "Italy is in Europe. Its capital is Rome."
+        "ko": "남유럽 지도에서 이탈리아의 수도 로마부터 찾아볼까요? 이웃 나라 오스트리아까지 육지로 이어져요. 두 나라가 만나는 곳을 짚어 보세요.",
+        "en": "Rome is the capital of Italy in Southern Europe. Can you trace the land border with neighbouring Austria on the map?"
       },
       {
         "ko": "이탈리아에는 바다와 만나는 해안이 있어요. 육지 이웃에는 오스트리아, 프랑스, 산마리노 등이 있어요.",
@@ -4238,8 +4238,8 @@
     ],
     "facts": [
       {
-        "ko": "자메이카는 아메리카에 있어요. 수도는 킹스턴예요.",
-        "en": "Jamaica is in Americas. Its capital is Kingston."
+        "ko": "카리브해 지역에 있는 자메이카의 수도는 킹스턴이에요. 이곳에서는 영어도 쓰고 자메이카 파투아도 써요.",
+        "en": "Kingston is the capital of Jamaica in the Caribbean. People here speak both English and Jamaican Patois."
       },
       {
         "ko": "자메이카는 바다로 둘러싸인 섬나라예요. 지도에서 해안선과 주변 바다를 살펴보세요.",
@@ -4288,8 +4288,8 @@
     ],
     "facts": [
       {
-        "ko": "요르단은 아시아에 있어요. 수도는 암만예요.",
-        "en": "Jordan is in Asia. Its capital is Amman."
+        "ko": "서아시아 지도에서 요르단의 수도 암만부터 찾아볼까요? 이웃 나라 이라크까지 육지로 이어져요. 두 나라가 만나는 곳을 짚어 보세요.",
+        "en": "Amman is the capital of Jordan in Western Asia. Can you trace the land border with neighbouring Iraq on the map?"
       },
       {
         "ko": "요르단에는 바다와 만나는 해안이 있어요. 육지 이웃에는 이라크, 이스라엘, 팔레스타인 등이 있어요.",
@@ -4338,8 +4338,8 @@
     ],
     "facts": [
       {
-        "ko": "일본은 아시아에 있어요. 수도는 도쿄예요.",
-        "en": "Japan is in Asia. Its capital is Tokyo."
+        "ko": "동아시아에 있는 섬나라 일본은 바다로 둘러싸여 있어요. 지도에서 해안선을 따라가 보세요. 수도 도쿄에서 바다까지 얼마나 가까울까요?",
+        "en": "Trace the coastline of Japan, an island nation in Eastern Asia. How close is its capital, Tokyo, to the sea?"
       },
       {
         "ko": "일본은 바다로 둘러싸인 섬나라예요. 지도에서 해안선과 주변 바다를 살펴보세요.",
@@ -4387,8 +4387,8 @@
     ],
     "facts": [
       {
-        "ko": "카자흐스탄은 아시아에 있어요. 수도는 아스타나예요.",
-        "en": "Kazakhstan is in Asia. Its capital is Astana."
+        "ko": "중앙아시아에 있는 카자흐스탄의 수도는 아스타나예요. 이곳에서는 카자흐어도 쓰고 러시아어도 써요.",
+        "en": "Astana is the capital of Kazakhstan in Central Asia. People here speak both Kazakh and Russian."
       },
       {
         "ko": "카자흐스탄은 바다와 직접 닿지 않는 내륙 나라예요. 중국, 키르기스스탄, 러시아 등과 육지로 이어져요.",
@@ -4437,8 +4437,8 @@
     ],
     "facts": [
       {
-        "ko": "케냐는 아프리카에 있어요. 수도는 나이로비예요.",
-        "en": "Kenya is in Africa. Its capital is Nairobi."
+        "ko": "동아프리카에 있는 케냐의 수도는 나이로비예요. 이곳에서는 영어도 쓰고 스와힐리어도 써요.",
+        "en": "Nairobi is the capital of Kenya in Eastern Africa. People here speak both English and Swahili."
       },
       {
         "ko": "케냐에는 바다와 만나는 해안이 있어요. 육지 이웃에는 에티오피아, 소말리아, 남수단 등이 있어요.",
@@ -4491,8 +4491,8 @@
     ],
     "facts": [
       {
-        "ko": "키르기스스탄은 아시아에 있어요. 수도는 비슈케크예요.",
-        "en": "Kyrgyzstan is in Asia. Its capital is Bishkek."
+        "ko": "중앙아시아에 있는 키르기스스탄의 수도는 비슈케크예요. 이곳에서는 키르기스어도 쓰고 러시아어도 써요.",
+        "en": "Bishkek is the capital of Kyrgyzstan in Central Asia. People here speak both Kyrgyz and Russian."
       },
       {
         "ko": "키르기스스탄은 바다와 직접 닿지 않는 내륙 나라예요. 중국, 카자흐스탄, 타지키스탄 등과 육지로 이어져요.",
@@ -4541,8 +4541,8 @@
     ],
     "facts": [
       {
-        "ko": "캄보디아는 아시아에 있어요. 수도는 프놈펜예요.",
-        "en": "Cambodia is in Asia. Its capital is Phnom Penh."
+        "ko": "동남아시아 지도에서 캄보디아의 수도 프놈펜부터 찾아볼까요? 이웃 나라 라오스까지 육지로 이어져요. 두 나라가 만나는 곳을 짚어 보세요.",
+        "en": "Phnom Penh is the capital of Cambodia in South-Eastern Asia. Can you trace the land border with neighbouring Laos on the map?"
       },
       {
         "ko": "캄보디아에는 바다와 만나는 해안이 있어요. 육지 이웃에는 라오스, 태국, 베트남 등이 있어요.",
@@ -4591,8 +4591,8 @@
     ],
     "facts": [
       {
-        "ko": "키리바시는 오세아니아에 있어요. 수도는 남타라와예요.",
-        "en": "Kiribati is in Oceania. Its capital is South Tarawa."
+        "ko": "미크로네시아에 있는 키리바시의 수도는 남타라와예요. 이곳에서는 영어도 쓰고 키리바시어도 써요.",
+        "en": "South Tarawa is the capital of Kiribati in Micronesia. People here speak both English and Gilbertese."
       },
       {
         "ko": "키리바시는 바다로 둘러싸인 섬나라예요. 지도에서 해안선과 주변 바다를 살펴보세요.",
@@ -4641,8 +4641,8 @@
     ],
     "facts": [
       {
-        "ko": "세인트키츠 네비스는 아메리카에 있어요. 수도는 바스테르예요.",
-        "en": "Saint Kitts and Nevis is in Americas. Its capital is Basseterre."
+        "ko": "카리브해 지역에 있는 섬나라 세인트키츠 네비스는 바다로 둘러싸여 있어요. 지도에서 해안선을 따라가 보세요. 수도 바스테르에서 바다까지 얼마나 가까울까요?",
+        "en": "Trace the coastline of Saint Kitts and Nevis, an island nation in the Caribbean. How close is its capital, Basseterre, to the sea?"
       },
       {
         "ko": "세인트키츠 네비스는 바다로 둘러싸인 섬나라예요. 지도에서 해안선과 주변 바다를 살펴보세요.",
@@ -4691,8 +4691,8 @@
     ],
     "facts": [
       {
-        "ko": "한국은 아시아에 있어요. 수도는 서울예요.",
-        "en": "South Korea is in Asia. Its capital is Seoul."
+        "ko": "동아시아 지도에서 한국의 수도 서울부터 찾아볼까요? 이웃 나라 북한까지 육지로 이어져요. 두 나라가 만나는 곳을 짚어 보세요.",
+        "en": "Seoul is the capital of South Korea in Eastern Asia. Can you trace the land border with neighbouring North Korea on the map?"
       },
       {
         "ko": "한국에는 바다와 만나는 해안이 있어요. 육지 이웃에는 북한 등이 있어요.",
@@ -4740,8 +4740,8 @@
     ],
     "facts": [
       {
-        "ko": "코소보는 유럽에 있어요. 수도는 프리슈티나예요.",
-        "en": "Kosovo is in Europe. Its capital is Pristina."
+        "ko": "동남유럽에 있는 코소보의 수도는 프리슈티나예요. 이곳에서는 알바니아어도 쓰고 세르비아어도 써요.",
+        "en": "Pristina is the capital of Kosovo in Southeast Europe. People here speak both Albanian and Serbian."
       },
       {
         "ko": "코소보는 바다와 직접 닿지 않는 내륙 나라예요. 알바니아, 북마케도니아, 몬테네그로 등과 육지로 이어져요.",
@@ -4794,8 +4794,8 @@
     ],
     "facts": [
       {
-        "ko": "쿠웨이트는 아시아에 있어요. 수도는 쿠웨이트시티예요.",
-        "en": "Kuwait is in Asia. Its capital is Kuwait City."
+        "ko": "서아시아 지도에서 쿠웨이트의 수도 쿠웨이트시티부터 찾아볼까요? 이웃 나라 이라크까지 육지로 이어져요. 두 나라가 만나는 곳을 짚어 보세요.",
+        "en": "Kuwait City is the capital of Kuwait in Western Asia. Can you trace the land border with neighbouring Iraq on the map?"
       },
       {
         "ko": "쿠웨이트에는 바다와 만나는 해안이 있어요. 육지 이웃에는 이라크, 사우디아라비아 등이 있어요.",
@@ -4843,8 +4843,8 @@
     ],
     "facts": [
       {
-        "ko": "라오스는 아시아에 있어요. 수도는 비엔티안예요.",
-        "en": "Laos is in Asia. Its capital is Vientiane."
+        "ko": "라오스는 동남아시아의 내륙 나라로 바다에 닿지 않아요. 지도에서 수도 비엔티안부터 이웃 나라 미얀마까지 손가락으로 길을 그려 보세요.",
+        "en": "Vientiane is the capital of Laos in South-Eastern Asia. This country is landlocked. Can you find its neighbour Myanmar on the map?"
       },
       {
         "ko": "라오스는 바다와 직접 닿지 않는 내륙 나라예요. 미얀마, 캄보디아, 중국 등과 육지로 이어져요.",
@@ -4893,8 +4893,8 @@
     ],
     "facts": [
       {
-        "ko": "레바논은 아시아에 있어요. 수도는 베이루트예요.",
-        "en": "Lebanon is in Asia. Its capital is Beirut."
+        "ko": "서아시아에 있는 레바논의 수도는 베이루트예요. 이곳에서는 아랍어도 쓰고 프랑스어도 써요.",
+        "en": "Beirut is the capital of Lebanon in Western Asia. People here speak both Arabic and French."
       },
       {
         "ko": "레바논에는 바다와 만나는 해안이 있어요. 육지 이웃에는 이스라엘, 시리아 등이 있어요.",
@@ -4943,8 +4943,8 @@
     ],
     "facts": [
       {
-        "ko": "라이베리아는 아프리카에 있어요. 수도는 몬로비아예요.",
-        "en": "Liberia is in Africa. Its capital is Monrovia."
+        "ko": "서아프리카 지도에서 라이베리아의 수도 몬로비아부터 찾아볼까요? 이웃 나라 기니까지 육지로 이어져요. 두 나라가 만나는 곳을 짚어 보세요.",
+        "en": "Monrovia is the capital of Liberia in Western Africa. Can you trace the land border with neighbouring Guinea on the map?"
       },
       {
         "ko": "라이베리아에는 바다와 만나는 해안이 있어요. 육지 이웃에는 기니, 코트디부아르, 시에라리온 등이 있어요.",
@@ -4992,8 +4992,8 @@
     ],
     "facts": [
       {
-        "ko": "리비아는 아프리카에 있어요. 수도는 트리폴리예요.",
-        "en": "Libya is in Africa. Its capital is Tripoli."
+        "ko": "북아프리카 지도에서 리비아의 수도 트리폴리부터 찾아볼까요? 이웃 나라 알제리까지 육지로 이어져요. 두 나라가 만나는 곳을 짚어 보세요.",
+        "en": "Tripoli is the capital of Libya in Northern Africa. Can you trace the land border with neighbouring Algeria on the map?"
       },
       {
         "ko": "리비아에는 바다와 만나는 해안이 있어요. 육지 이웃에는 알제리, 차드, 이집트 등이 있어요.",
@@ -5042,8 +5042,8 @@
     ],
     "facts": [
       {
-        "ko": "세인트루시아는 아메리카에 있어요. 수도는 캐스트리스예요.",
-        "en": "Saint Lucia is in Americas. Its capital is Castries."
+        "ko": "카리브해 지역에 있는 섬나라 세인트루시아는 바다로 둘러싸여 있어요. 지도에서 해안선을 따라가 보세요. 수도 캐스트리스에서 바다까지 얼마나 가까울까요?",
+        "en": "Trace the coastline of Saint Lucia, an island nation in the Caribbean. How close is its capital, Castries, to the sea?"
       },
       {
         "ko": "세인트루시아는 바다로 둘러싸인 섬나라예요. 지도에서 해안선과 주변 바다를 살펴보세요.",
@@ -5092,8 +5092,8 @@
     ],
     "facts": [
       {
-        "ko": "리히텐슈타인은 유럽에 있어요. 수도는 파두츠예요.",
-        "en": "Liechtenstein is in Europe. Its capital is Vaduz."
+        "ko": "리히텐슈타인은 서유럽의 내륙 나라로 바다에 닿지 않아요. 지도에서 수도 파두츠부터 이웃 나라 오스트리아까지 손가락으로 길을 그려 보세요.",
+        "en": "Vaduz is the capital of Liechtenstein in Western Europe. This country is landlocked. Can you find its neighbour Austria on the map?"
       },
       {
         "ko": "리히텐슈타인은 바다와 직접 닿지 않는 내륙 나라예요. 오스트리아, 스위스 등과 육지로 이어져요.",
@@ -5195,8 +5195,8 @@
     ],
     "facts": [
       {
-        "ko": "레소토는 아프리카에 있어요. 수도는 마세루예요.",
-        "en": "Lesotho is in Africa. Its capital is Maseru."
+        "ko": "남부 아프리카에 있는 레소토의 수도는 마세루예요. 이곳에서는 영어도 쓰고 소토어도 써요.",
+        "en": "Maseru is the capital of Lesotho in Southern Africa. People here speak both English and Sotho."
       },
       {
         "ko": "레소토는 바다와 직접 닿지 않는 내륙 나라예요. 남아프리카 등과 육지로 이어져요.",
@@ -5245,8 +5245,8 @@
     ],
     "facts": [
       {
-        "ko": "리투아니아는 유럽에 있어요. 수도는 빌뉴스예요.",
-        "en": "Lithuania is in Europe. Its capital is Vilnius."
+        "ko": "북유럽 지도에서 리투아니아의 수도 빌뉴스부터 찾아볼까요? 이웃 나라 벨라루스까지 육지로 이어져요. 두 나라가 만나는 곳을 짚어 보세요.",
+        "en": "Vilnius is the capital of Lithuania in Northern Europe. Can you trace the land border with neighbouring Belarus on the map?"
       },
       {
         "ko": "리투아니아에는 바다와 만나는 해안이 있어요. 육지 이웃에는 벨라루스, 라트비아, 폴란드 등이 있어요.",
@@ -5295,8 +5295,8 @@
     ],
     "facts": [
       {
-        "ko": "룩셈부르크는 유럽에 있어요. 수도는 룩셈부르크예요.",
-        "en": "Luxembourg is in Europe. Its capital is Luxembourg."
+        "ko": "서유럽에 있는 룩셈부르크의 수도는 룩셈부르크예요. 이곳에서는 독일어도 쓰고 프랑스어도 써요.",
+        "en": "Luxembourg is the capital of Luxembourg in Western Europe. People here speak both German and French."
       },
       {
         "ko": "룩셈부르크는 바다와 직접 닿지 않는 내륙 나라예요. 벨기에, 프랑스, 독일 등과 육지로 이어져요.",
@@ -5345,8 +5345,8 @@
     ],
     "facts": [
       {
-        "ko": "라트비아는 유럽에 있어요. 수도는 리가예요.",
-        "en": "Latvia is in Europe. Its capital is Riga."
+        "ko": "북유럽 지도에서 라트비아의 수도 리가부터 찾아볼까요? 이웃 나라 벨라루스까지 육지로 이어져요. 두 나라가 만나는 곳을 짚어 보세요.",
+        "en": "Riga is the capital of Latvia in Northern Europe. Can you trace the land border with neighbouring Belarus on the map?"
       },
       {
         "ko": "라트비아에는 바다와 만나는 해안이 있어요. 육지 이웃에는 벨라루스, 에스토니아, 리투아니아 등이 있어요.",
@@ -5395,8 +5395,8 @@
     ],
     "facts": [
       {
-        "ko": "모로코는 아프리카에 있어요. 수도는 라바트예요.",
-        "en": "Morocco is in Africa. Its capital is Rabat."
+        "ko": "북아프리카에 있는 모로코의 수도는 라바트예요. 이곳에서는 아랍어도 쓰고 베르베르어도 써요.",
+        "en": "Rabat is the capital of Morocco in Northern Africa. People here speak both Arabic and Berber."
       },
       {
         "ko": "모로코에는 바다와 만나는 해안이 있어요. 육지 이웃에는 알제리, 서사하라, 스페인 등이 있어요.",
@@ -5449,8 +5449,8 @@
     ],
     "facts": [
       {
-        "ko": "모나코는 유럽에 있어요. 수도는 모나코예요.",
-        "en": "Monaco is in Europe. Its capital is Monaco."
+        "ko": "서유럽 지도에서 모나코의 수도 모나코부터 찾아볼까요? 이웃 나라 프랑스까지 육지로 이어져요. 두 나라가 만나는 곳을 짚어 보세요.",
+        "en": "Monaco is the capital of Monaco in Western Europe. Can you trace the land border with neighbouring France on the map?"
       },
       {
         "ko": "모나코에는 바다와 만나는 해안이 있어요. 육지 이웃에는 프랑스 등이 있어요.",
@@ -5498,8 +5498,8 @@
     ],
     "facts": [
       {
-        "ko": "몰도바는 유럽에 있어요. 수도는 키시너우예요.",
-        "en": "Moldova is in Europe. Its capital is Chișinău."
+        "ko": "몰도바는 동유럽의 내륙 나라로 바다에 닿지 않아요. 지도에서 수도 키시너우부터 이웃 나라 루마니아까지 손가락으로 길을 그려 보세요.",
+        "en": "Chișinău is the capital of Moldova in Eastern Europe. This country is landlocked. Can you find its neighbour Romania on the map?"
       },
       {
         "ko": "몰도바는 바다와 직접 닿지 않는 내륙 나라예요. 루마니아, 우크라이나 등과 육지로 이어져요.",
@@ -5548,8 +5548,8 @@
     ],
     "facts": [
       {
-        "ko": "마다가스카르는 아프리카에 있어요. 수도는 안타나나리보예요.",
-        "en": "Madagascar is in Africa. Its capital is Antananarivo."
+        "ko": "동아프리카에 있는 마다가스카르의 수도는 안타나나리보예요. 이곳에서는 프랑스어도 쓰고 말라가시어도 써요.",
+        "en": "Antananarivo is the capital of Madagascar in Eastern Africa. People here speak both French and Malagasy."
       },
       {
         "ko": "마다가스카르는 바다로 둘러싸인 섬나라예요. 지도에서 해안선과 주변 바다를 살펴보세요.",
@@ -5598,8 +5598,8 @@
     ],
     "facts": [
       {
-        "ko": "몰디브는 아시아에 있어요. 수도는 말레예요.",
-        "en": "Maldives is in Asia. Its capital is Malé."
+        "ko": "남아시아에 있는 섬나라 몰디브는 바다로 둘러싸여 있어요. 지도에서 해안선을 따라가 보세요. 수도 말레에서 바다까지 얼마나 가까울까요?",
+        "en": "Trace the coastline of the Maldives, an island nation in Southern Asia. How close is its capital, Malé, to the sea?"
       },
       {
         "ko": "몰디브는 바다로 둘러싸인 섬나라예요. 지도에서 해안선과 주변 바다를 살펴보세요.",
@@ -5647,8 +5647,8 @@
     ],
     "facts": [
       {
-        "ko": "멕시코는 아메리카에 있어요. 수도는 멕시코시티예요.",
-        "en": "Mexico is in Americas. Its capital is Mexico City."
+        "ko": "북아메리카 지도에서 멕시코의 수도 멕시코시티부터 찾아볼까요? 이웃 나라 벨리즈까지 육지로 이어져요. 두 나라가 만나는 곳을 짚어 보세요.",
+        "en": "Mexico City is the capital of Mexico in North America. Can you trace the land border with neighbouring Belize on the map?"
       },
       {
         "ko": "멕시코에는 바다와 만나는 해안이 있어요. 육지 이웃에는 벨리즈, 과테말라, 미국 등이 있어요.",
@@ -5696,8 +5696,8 @@
     ],
     "facts": [
       {
-        "ko": "마셜 제도는 오세아니아에 있어요. 수도는 마주로예요.",
-        "en": "Marshall Islands is in Oceania. Its capital is Majuro."
+        "ko": "미크로네시아에 있는 마셜 제도의 수도는 마주로예요. 이곳에서는 영어도 쓰고 마셜어도 써요.",
+        "en": "Majuro is the capital of the Marshall Islands in Micronesia. People here speak both English and Marshallese."
       },
       {
         "ko": "마셜 제도는 바다로 둘러싸인 섬나라예요. 지도에서 해안선과 주변 바다를 살펴보세요.",
@@ -5746,8 +5746,8 @@
     ],
     "facts": [
       {
-        "ko": "북마케도니아는 유럽에 있어요. 수도는 스코페예요.",
-        "en": "North Macedonia is in Europe. Its capital is Skopje."
+        "ko": "북마케도니아는 동남유럽의 내륙 나라로 바다에 닿지 않아요. 지도에서 수도 스코페부터 이웃 나라 알바니아까지 손가락으로 길을 그려 보세요.",
+        "en": "Skopje is the capital of North Macedonia in Southeast Europe. This country is landlocked. Can you find its neighbour Albania on the map?"
       },
       {
         "ko": "북마케도니아는 바다와 직접 닿지 않는 내륙 나라예요. 알바니아, 불가리아, 그리스 등과 육지로 이어져요.",
@@ -5796,8 +5796,8 @@
     ],
     "facts": [
       {
-        "ko": "말리는 아프리카에 있어요. 수도는 바마코예요.",
-        "en": "Mali is in Africa. Its capital is Bamako."
+        "ko": "말리는 서아프리카의 내륙 나라로 바다에 닿지 않아요. 지도에서 수도 바마코부터 이웃 나라 알제리까지 손가락으로 길을 그려 보세요.",
+        "en": "Bamako is the capital of Mali in Western Africa. This country is landlocked. Can you find its neighbour Algeria on the map?"
       },
       {
         "ko": "말리는 바다와 직접 닿지 않는 내륙 나라예요. 알제리, 부르키나파소, 기니 등과 육지로 이어져요.",
@@ -5846,8 +5846,8 @@
     ],
     "facts": [
       {
-        "ko": "몰타는 유럽에 있어요. 수도는 발레타예요.",
-        "en": "Malta is in Europe. Its capital is Valletta."
+        "ko": "남유럽에 있는 몰타의 수도는 발레타예요. 이곳에서는 영어도 쓰고 몰타어도 써요.",
+        "en": "Valletta is the capital of Malta in Southern Europe. People here speak both English and Maltese."
       },
       {
         "ko": "몰타는 바다로 둘러싸인 섬나라예요. 지도에서 해안선과 주변 바다를 살펴보세요.",
@@ -5896,8 +5896,8 @@
     ],
     "facts": [
       {
-        "ko": "미얀마는 아시아에 있어요. 수도는 네피도예요.",
-        "en": "Myanmar is in Asia. Its capital is Naypyidaw."
+        "ko": "동남아시아 지도에서 미얀마의 수도 네피도부터 찾아볼까요? 이웃 나라 방글라데시까지 육지로 이어져요. 두 나라가 만나는 곳을 짚어 보세요.",
+        "en": "Naypyidaw is the capital of Myanmar in South-Eastern Asia. Can you trace the land border with neighbouring Bangladesh on the map?"
       },
       {
         "ko": "미얀마에는 바다와 만나는 해안이 있어요. 육지 이웃에는 방글라데시, 중국, 인도 등이 있어요.",
@@ -5946,8 +5946,8 @@
     ],
     "facts": [
       {
-        "ko": "몬테네그로는 유럽에 있어요. 수도는 포드고리차예요.",
-        "en": "Montenegro is in Europe. Its capital is Podgorica."
+        "ko": "동남유럽 지도에서 몬테네그로의 수도 포드고리차부터 찾아볼까요? 이웃 나라 알바니아까지 육지로 이어져요. 두 나라가 만나는 곳을 짚어 보세요.",
+        "en": "Podgorica is the capital of Montenegro in Southeast Europe. Can you trace the land border with neighbouring Albania on the map?"
       },
       {
         "ko": "몬테네그로에는 바다와 만나는 해안이 있어요. 육지 이웃에는 알바니아, 보스니아 헤르체고비나, 크로아티아 등이 있어요.",
@@ -5996,8 +5996,8 @@
     ],
     "facts": [
       {
-        "ko": "몽골국은 아시아에 있어요. 수도는 울란바토르예요.",
-        "en": "Mongolia is in Asia. Its capital is Ulaanbaatar."
+        "ko": "몽골국은 동아시아의 내륙 나라로 바다에 닿지 않아요. 지도에서 수도 울란바토르부터 이웃 나라 중국까지 손가락으로 길을 그려 보세요.",
+        "en": "Ulaanbaatar is the capital of Mongolia in Eastern Asia. This country is landlocked. Can you find its neighbour China on the map?"
       },
       {
         "ko": "몽골국은 바다와 직접 닿지 않는 내륙 나라예요. 중국, 러시아 등과 육지로 이어져요.",
@@ -6046,8 +6046,8 @@
     ],
     "facts": [
       {
-        "ko": "모잠비크는 아프리카에 있어요. 수도는 마푸투예요.",
-        "en": "Mozambique is in Africa. Its capital is Maputo."
+        "ko": "동아프리카 지도에서 모잠비크의 수도 마푸투부터 찾아볼까요? 이웃 나라 말라위까지 육지로 이어져요. 두 나라가 만나는 곳을 짚어 보세요.",
+        "en": "Maputo is the capital of Mozambique in Eastern Africa. Can you trace the land border with neighbouring Malawi on the map?"
       },
       {
         "ko": "모잠비크에는 바다와 만나는 해안이 있어요. 육지 이웃에는 말라위, 남아프리카, 에스와티니 등이 있어요.",
@@ -6096,8 +6096,8 @@
     ],
     "facts": [
       {
-        "ko": "모리타니는 아프리카에 있어요. 수도는 누악쇼트예요.",
-        "en": "Mauritania is in Africa. Its capital is Nouakchott."
+        "ko": "서아프리카 지도에서 모리타니의 수도 누악쇼트부터 찾아볼까요? 이웃 나라 알제리까지 육지로 이어져요. 두 나라가 만나는 곳을 짚어 보세요.",
+        "en": "Nouakchott is the capital of Mauritania in Western Africa. Can you trace the land border with neighbouring Algeria on the map?"
       },
       {
         "ko": "모리타니에는 바다와 만나는 해안이 있어요. 육지 이웃에는 알제리, 말리, 세네갈 등이 있어요.",
@@ -6146,8 +6146,8 @@
     ],
     "facts": [
       {
-        "ko": "모리셔스는 아프리카에 있어요. 수도는 포트루이스예요.",
-        "en": "Mauritius is in Africa. Its capital is Port Louis."
+        "ko": "동아프리카에 있는 모리셔스의 수도는 포트루이스예요. 이곳에서는 영어도 쓰고 프랑스어도 써요.",
+        "en": "Port Louis is the capital of Mauritius in Eastern Africa. People here speak both English and French."
       },
       {
         "ko": "모리셔스는 바다로 둘러싸인 섬나라예요. 지도에서 해안선과 주변 바다를 살펴보세요.",
@@ -6196,8 +6196,8 @@
     ],
     "facts": [
       {
-        "ko": "말라위는 아프리카에 있어요. 수도는 릴롱궤예요.",
-        "en": "Malawi is in Africa. Its capital is Lilongwe."
+        "ko": "동아프리카에 있는 말라위의 수도는 릴롱궤예요. 이곳에서는 영어도 쓰고 체와어도 써요.",
+        "en": "Lilongwe is the capital of Malawi in Eastern Africa. People here speak both English and Chewa."
       },
       {
         "ko": "말라위는 바다와 직접 닿지 않는 내륙 나라예요. 모잠비크, 탄자니아, 잠비아 등과 육지로 이어져요.",
@@ -6299,8 +6299,8 @@
     ],
     "facts": [
       {
-        "ko": "나미비아는 아프리카에 있어요. 수도는 빈트후크예요.",
-        "en": "Namibia is in Africa. Its capital is Windhoek."
+        "ko": "남부 아프리카에 있는 나미비아의 수도는 빈트후크예요. 이곳에서는 아프리칸스어도 쓰고 독일어도 써요.",
+        "en": "Windhoek is the capital of Namibia in Southern Africa. People here speak both Afrikaans and German."
       },
       {
         "ko": "나미비아에는 바다와 만나는 해안이 있어요. 육지 이웃에는 앙골라, 보츠와나, 남아프리카 등이 있어요.",
@@ -6349,8 +6349,8 @@
     ],
     "facts": [
       {
-        "ko": "니제르는 아프리카에 있어요. 수도는 니아메예요.",
-        "en": "Niger is in Africa. Its capital is Niamey."
+        "ko": "니제르는 서아프리카의 내륙 나라로 바다에 닿지 않아요. 지도에서 수도 니아메부터 이웃 나라 알제리까지 손가락으로 길을 그려 보세요.",
+        "en": "Niamey is the capital of Niger in Western Africa. This country is landlocked. Can you find its neighbour Algeria on the map?"
       },
       {
         "ko": "니제르는 바다와 직접 닿지 않는 내륙 나라예요. 알제리, 베냉, 부르키나파소 등과 육지로 이어져요.",
@@ -6399,8 +6399,8 @@
     ],
     "facts": [
       {
-        "ko": "나이지리아는 아프리카에 있어요. 수도는 아부자예요.",
-        "en": "Nigeria is in Africa. Its capital is Abuja."
+        "ko": "서아프리카 지도에서 나이지리아의 수도 아부자부터 찾아볼까요? 이웃 나라 베냉까지 육지로 이어져요. 두 나라가 만나는 곳을 짚어 보세요.",
+        "en": "Abuja is the capital of Nigeria in Western Africa. Can you trace the land border with neighbouring Benin on the map?"
       },
       {
         "ko": "나이지리아에는 바다와 만나는 해안이 있어요. 육지 이웃에는 베냉, 카메룬, 차드 등이 있어요.",
@@ -6448,8 +6448,8 @@
     ],
     "facts": [
       {
-        "ko": "니카라과는 아메리카에 있어요. 수도는 마나과예요.",
-        "en": "Nicaragua is in Americas. Its capital is Managua."
+        "ko": "중앙아메리카 지도에서 니카라과의 수도 마나과부터 찾아볼까요? 이웃 나라 코스타리카까지 육지로 이어져요. 두 나라가 만나는 곳을 짚어 보세요.",
+        "en": "Managua is the capital of Nicaragua in Central America. Can you trace the land border with neighbouring Costa Rica on the map?"
       },
       {
         "ko": "니카라과에는 바다와 만나는 해안이 있어요. 육지 이웃에는 코스타리카, 온두라스 등이 있어요.",
@@ -6551,8 +6551,8 @@
     ],
     "facts": [
       {
-        "ko": "노르웨이는 유럽에 있어요. 수도는 오슬로예요.",
-        "en": "Norway is in Europe. Its capital is Oslo."
+        "ko": "북유럽에 있는 노르웨이의 수도는 오슬로예요. 이곳에서는 노르웨이어 뉘노르스크도 쓰고 노르웨이어 보크몰도 써요.",
+        "en": "Oslo is the capital of Norway in Northern Europe. People here speak both Norwegian Nynorsk and Norwegian Bokmål."
       },
       {
         "ko": "노르웨이에는 바다와 만나는 해안이 있어요. 육지 이웃에는 핀란드, 스웨덴, 러시아 등이 있어요.",
@@ -6605,8 +6605,8 @@
     ],
     "facts": [
       {
-        "ko": "네팔은 아시아에 있어요. 수도는 카트만두예요.",
-        "en": "Nepal is in Asia. Its capital is Kathmandu."
+        "ko": "네팔은 남아시아의 내륙 나라로 바다에 닿지 않아요. 지도에서 수도 카트만두부터 이웃 나라 중국까지 손가락으로 길을 그려 보세요.",
+        "en": "Kathmandu is the capital of Nepal in Southern Asia. This country is landlocked. Can you find its neighbour China on the map?"
       },
       {
         "ko": "네팔은 바다와 직접 닿지 않는 내륙 나라예요. 중국, 인도 등과 육지로 이어져요.",
@@ -6713,8 +6713,8 @@
     ],
     "facts": [
       {
-        "ko": "뉴질랜드는 오세아니아에 있어요. 수도는 웰링턴예요.",
-        "en": "New Zealand is in Oceania. Its capital is Wellington."
+        "ko": "오세아니아에 있는 뉴질랜드의 수도는 웰링턴이에요. 이곳에서는 영어도 쓰고 마오리어도 써요.",
+        "en": "Wellington is the capital of New Zealand in Australia and New Zealand. People here speak both English and Māori."
       },
       {
         "ko": "뉴질랜드는 바다로 둘러싸인 섬나라예요. 지도에서 해안선과 주변 바다를 살펴보세요.",
@@ -6767,8 +6767,8 @@
     ],
     "facts": [
       {
-        "ko": "오만은 아시아에 있어요. 수도는 무스카트예요.",
-        "en": "Oman is in Asia. Its capital is Muscat."
+        "ko": "서아시아 지도에서 오만의 수도 무스카트부터 찾아볼까요? 이웃 나라 사우디아라비아까지 육지로 이어져요. 두 나라가 만나는 곳을 짚어 보세요.",
+        "en": "Muscat is the capital of Oman in Western Asia. Can you trace the land border with neighbouring Saudi Arabia on the map?"
       },
       {
         "ko": "오만에는 바다와 만나는 해안이 있어요. 육지 이웃에는 사우디아라비아, 아랍에미리트, 예멘 등이 있어요.",
@@ -6817,8 +6817,8 @@
     ],
     "facts": [
       {
-        "ko": "파키스탄은 아시아에 있어요. 수도는 이슬라마바드예요.",
-        "en": "Pakistan is in Asia. Its capital is Islamabad."
+        "ko": "남아시아에 있는 파키스탄의 수도는 이슬라마바드예요. 이곳에서는 영어도 쓰고 우르두어도 써요.",
+        "en": "Islamabad is the capital of Pakistan in Southern Asia. People here speak both English and Urdu."
       },
       {
         "ko": "파키스탄에는 바다와 만나는 해안이 있어요. 육지 이웃에는 아프가니스탄, 중국, 인도 등이 있어요.",
@@ -6871,8 +6871,8 @@
     ],
     "facts": [
       {
-        "ko": "파나마는 아메리카에 있어요. 수도는 파나마시티예요.",
-        "en": "Panama is in Americas. Its capital is Panama City."
+        "ko": "중앙아메리카 지도에서 파나마의 수도 파나마시티부터 찾아볼까요? 이웃 나라 콜롬비아까지 육지로 이어져요. 두 나라가 만나는 곳을 짚어 보세요.",
+        "en": "Panama City is the capital of Panama in Central America. Can you trace the land border with neighbouring Colombia on the map?"
       },
       {
         "ko": "파나마에는 바다와 만나는 해안이 있어요. 육지 이웃에는 콜롬비아, 코스타리카 등이 있어요.",
@@ -6921,8 +6921,8 @@
     ],
     "facts": [
       {
-        "ko": "페루는 아메리카에 있어요. 수도는 리마예요.",
-        "en": "Peru is in Americas. Its capital is Lima."
+        "ko": "남아메리카에 있는 페루의 수도는 리마예요. 이곳에서는 아이마라어도 쓰고 케추아어도 써요.",
+        "en": "Lima is the capital of Peru in South America. People here speak both Aymara and Quechua."
       },
       {
         "ko": "페루에는 바다와 만나는 해안이 있어요. 육지 이웃에는 볼리비아, 브라질, 칠레 등이 있어요.",
@@ -6975,8 +6975,8 @@
     ],
     "facts": [
       {
-        "ko": "필리핀은 아시아에 있어요. 수도는 마닐라예요.",
-        "en": "Philippines is in Asia. Its capital is Manila."
+        "ko": "동남아시아에 있는 필리핀의 수도는 마닐라예요. 이곳에서는 영어도 쓰고 필리핀어도 써요.",
+        "en": "Manila is the capital of the Philippines in South-Eastern Asia. People here speak both English and Filipino."
       },
       {
         "ko": "필리핀은 바다로 둘러싸인 섬나라예요. 지도에서 해안선과 주변 바다를 살펴보세요.",
@@ -7029,8 +7029,8 @@
     ],
     "facts": [
       {
-        "ko": "팔라우는 오세아니아에 있어요. 수도는 응게룰무드예요.",
-        "en": "Palau is in Oceania. Its capital is Ngerulmud."
+        "ko": "미크로네시아에 있는 팔라우의 수도는 응게룰무드예요. 이곳에서는 영어도 쓰고 팔라우어도 써요.",
+        "en": "Ngerulmud is the capital of Palau in Micronesia. People here speak both English and Palauan."
       },
       {
         "ko": "팔라우는 바다로 둘러싸인 섬나라예요. 지도에서 해안선과 주변 바다를 살펴보세요.",
@@ -7079,8 +7079,8 @@
     ],
     "facts": [
       {
-        "ko": "파푸아뉴기니는 오세아니아에 있어요. 수도는 포트모르즈비예요.",
-        "en": "Papua New Guinea is in Oceania. Its capital is Port Moresby."
+        "ko": "멜라네시아에 있는 파푸아뉴기니의 수도는 포트모르즈비예요. 이곳에서는 영어도 쓰고 히리모투어도 써요.",
+        "en": "Port Moresby is the capital of Papua New Guinea in Melanesia. People here speak both English and Hiri Motu."
       },
       {
         "ko": "파푸아뉴기니에는 바다와 만나는 해안이 있어요. 육지 이웃에는 인도네시아 등이 있어요.",
@@ -7129,8 +7129,8 @@
     ],
     "facts": [
       {
-        "ko": "폴란드는 유럽에 있어요. 수도는 바르샤바예요.",
-        "en": "Poland is in Europe. Its capital is Warsaw."
+        "ko": "중부 유럽 지도에서 폴란드의 수도 바르샤바부터 찾아볼까요? 이웃 나라 벨라루스까지 육지로 이어져요. 두 나라가 만나는 곳을 짚어 보세요.",
+        "en": "Warsaw is the capital of Poland in Central Europe. Can you trace the land border with neighbouring Belarus on the map?"
       },
       {
         "ko": "폴란드에는 바다와 만나는 해안이 있어요. 육지 이웃에는 벨라루스, 체코, 독일 등이 있어요.",
@@ -7178,8 +7178,8 @@
     ],
     "facts": [
       {
-        "ko": "북한은 아시아에 있어요. 수도는 평양예요.",
-        "en": "North Korea is in Asia. Its capital is Pyongyang."
+        "ko": "동아시아 지도에서 북한의 수도 평양부터 찾아볼까요? 이웃 나라 중국까지 육지로 이어져요. 두 나라가 만나는 곳을 짚어 보세요.",
+        "en": "Pyongyang is the capital of North Korea in Eastern Asia. Can you trace the land border with neighbouring China on the map?"
       },
       {
         "ko": "북한에는 바다와 만나는 해안이 있어요. 육지 이웃에는 중국, 한국, 러시아 등이 있어요.",
@@ -7228,8 +7228,8 @@
     ],
     "facts": [
       {
-        "ko": "포르투갈은 유럽에 있어요. 수도는 리스본예요.",
-        "en": "Portugal is in Europe. Its capital is Lisbon."
+        "ko": "남유럽 지도에서 포르투갈의 수도 리스본부터 찾아볼까요? 이웃 나라 스페인까지 육지로 이어져요. 두 나라가 만나는 곳을 짚어 보세요.",
+        "en": "Lisbon is the capital of Portugal in Southern Europe. Can you trace the land border with neighbouring Spain on the map?"
       },
       {
         "ko": "포르투갈에는 바다와 만나는 해안이 있어요. 육지 이웃에는 스페인 등이 있어요.",
@@ -7277,8 +7277,8 @@
     ],
     "facts": [
       {
-        "ko": "파라과이는 아메리카에 있어요. 수도는 아순시온예요.",
-        "en": "Paraguay is in Americas. Its capital is Asunción."
+        "ko": "남아메리카에 있는 파라과이의 수도는 아순시온이에요. 이곳에서는 과라니어도 쓰고 스페인어도 써요.",
+        "en": "Asunción is the capital of Paraguay in South America. People here speak both Guaraní and Spanish."
       },
       {
         "ko": "파라과이는 바다와 직접 닿지 않는 내륙 나라예요. 아르헨티나, 볼리비아, 브라질 등과 육지로 이어져요.",
@@ -7380,8 +7380,8 @@
     ],
     "facts": [
       {
-        "ko": "카타르는 아시아에 있어요. 수도는 도하예요.",
-        "en": "Qatar is in Asia. Its capital is Doha."
+        "ko": "서아시아 지도에서 카타르의 수도 도하부터 찾아볼까요? 이웃 나라 사우디아라비아까지 육지로 이어져요. 두 나라가 만나는 곳을 짚어 보세요.",
+        "en": "Doha is the capital of Qatar in Western Asia. Can you trace the land border with neighbouring Saudi Arabia on the map?"
       },
       {
         "ko": "카타르에는 바다와 만나는 해안이 있어요. 육지 이웃에는 사우디아라비아 등이 있어요.",
@@ -7430,8 +7430,8 @@
     ],
     "facts": [
       {
-        "ko": "루마니아는 유럽에 있어요. 수도는 부쿠레슈티예요.",
-        "en": "Romania is in Europe. Its capital is Bucharest."
+        "ko": "동남유럽 지도에서 루마니아의 수도 부쿠레슈티부터 찾아볼까요? 이웃 나라 불가리아까지 육지로 이어져요. 두 나라가 만나는 곳을 짚어 보세요.",
+        "en": "Bucharest is the capital of Romania in Southeast Europe. Can you trace the land border with neighbouring Bulgaria on the map?"
       },
       {
         "ko": "루마니아에는 바다와 만나는 해안이 있어요. 육지 이웃에는 불가리아, 헝가리, 몰도바 등이 있어요.",
@@ -7480,8 +7480,8 @@
     ],
     "facts": [
       {
-        "ko": "러시아는 유럽에 있어요. 수도는 모스크바예요.",
-        "en": "Russia is in Europe. Its capital is Moscow."
+        "ko": "동유럽 지도에서 러시아의 수도 모스크바부터 찾아볼까요? 이웃 나라 아제르바이잔까지 육지로 이어져요. 두 나라가 만나는 곳을 짚어 보세요.",
+        "en": "Moscow is the capital of Russia in Eastern Europe. Can you trace the land border with neighbouring Azerbaijan on the map?"
       },
       {
         "ko": "러시아에는 바다와 만나는 해안이 있어요. 육지 이웃에는 아제르바이잔, 벨라루스, 중국 등이 있어요.",
@@ -7529,8 +7529,8 @@
     ],
     "facts": [
       {
-        "ko": "르완다는 아프리카에 있어요. 수도는 키갈리예요.",
-        "en": "Rwanda is in Africa. Its capital is Kigali."
+        "ko": "동아프리카에 있는 르완다의 수도는 키갈리예요. 이곳에서는 영어도 쓰고 프랑스어도 써요.",
+        "en": "Kigali is the capital of Rwanda in Eastern Africa. People here speak both English and French."
       },
       {
         "ko": "르완다는 바다와 직접 닿지 않는 내륙 나라예요. 부룬디, 콩고 민주 공화국, 탄자니아 등과 육지로 이어져요.",
@@ -7579,8 +7579,8 @@
     ],
     "facts": [
       {
-        "ko": "사우디아라비아는 아시아에 있어요. 수도는 리야드예요.",
-        "en": "Saudi Arabia is in Asia. Its capital is Riyadh."
+        "ko": "서아시아 지도에서 사우디아라비아의 수도 리야드부터 찾아볼까요? 이웃 나라 이라크까지 육지로 이어져요. 두 나라가 만나는 곳을 짚어 보세요.",
+        "en": "Riyadh is the capital of Saudi Arabia in Western Asia. Can you trace the land border with neighbouring Iraq on the map?"
       },
       {
         "ko": "사우디아라비아에는 바다와 만나는 해안이 있어요. 육지 이웃에는 이라크, 요르단, 쿠웨이트 등이 있어요.",
@@ -7628,8 +7628,8 @@
     ],
     "facts": [
       {
-        "ko": "수단은 아프리카에 있어요. 수도는 하르툼예요.",
-        "en": "Sudan is in Africa. Its capital is Khartoum."
+        "ko": "북아프리카에 있는 수단의 수도는 하르툼이에요. 이곳에서는 아랍어도 쓰고 영어도 써요.",
+        "en": "Khartoum is the capital of Sudan in Northern Africa. People here speak both Arabic and English."
       },
       {
         "ko": "수단에는 바다와 만나는 해안이 있어요. 육지 이웃에는 중앙아프리카 공화국, 차드, 이집트 등이 있어요.",
@@ -7678,8 +7678,8 @@
     ],
     "facts": [
       {
-        "ko": "세네갈은 아프리카에 있어요. 수도는 다카르예요.",
-        "en": "Senegal is in Africa. Its capital is Dakar."
+        "ko": "서아프리카 지도에서 세네갈의 수도 다카르부터 찾아볼까요? 이웃 나라 감비아까지 육지로 이어져요. 두 나라가 만나는 곳을 짚어 보세요.",
+        "en": "Dakar is the capital of Senegal in Western Africa. Can you trace the land border with neighbouring Gambia on the map?"
       },
       {
         "ko": "세네갈에는 바다와 만나는 해안이 있어요. 육지 이웃에는 감비아, 기니, 기니비사우 등이 있어요.",
@@ -7728,8 +7728,8 @@
     ],
     "facts": [
       {
-        "ko": "싱가포르는 아시아에 있어요. 수도는 싱가포르예요.",
-        "en": "Singapore is in Asia. Its capital is Singapore."
+        "ko": "동남아시아에 있는 싱가포르의 수도는 싱가포르예요. 이곳에서는 영어도 쓰고 말레이어도 써요.",
+        "en": "Singapore is the capital of Singapore in South-Eastern Asia. People here speak both English and Malay."
       },
       {
         "ko": "싱가포르는 바다로 둘러싸인 섬나라예요. 지도에서 해안선과 주변 바다를 살펴보세요.",
@@ -7778,8 +7778,8 @@
     ],
     "facts": [
       {
-        "ko": "솔로몬 제도는 오세아니아에 있어요. 수도는 호니아라예요.",
-        "en": "Solomon Islands is in Oceania. Its capital is Honiara."
+        "ko": "멜라네시아에 있는 섬나라 솔로몬 제도는 바다로 둘러싸여 있어요. 지도에서 해안선을 따라가 보세요. 수도 호니아라에서 바다까지 얼마나 가까울까요?",
+        "en": "Trace the coastline of the Solomon Islands, an island nation in Melanesia. How close is its capital, Honiara, to the sea?"
       },
       {
         "ko": "솔로몬 제도는 바다로 둘러싸인 섬나라예요. 지도에서 해안선과 주변 바다를 살펴보세요.",
@@ -7828,8 +7828,8 @@
     ],
     "facts": [
       {
-        "ko": "시에라리온은 아프리카에 있어요. 수도는 프리타운예요.",
-        "en": "Sierra Leone is in Africa. Its capital is Freetown."
+        "ko": "서아프리카 지도에서 시에라리온의 수도 프리타운부터 찾아볼까요? 이웃 나라 기니까지 육지로 이어져요. 두 나라가 만나는 곳을 짚어 보세요.",
+        "en": "Freetown is the capital of Sierra Leone in Western Africa. Can you trace the land border with neighbouring Guinea on the map?"
       },
       {
         "ko": "시에라리온에는 바다와 만나는 해안이 있어요. 육지 이웃에는 기니, 라이베리아 등이 있어요.",
@@ -7878,8 +7878,8 @@
     ],
     "facts": [
       {
-        "ko": "엘살바도르는 아메리카에 있어요. 수도는 산살바도르예요.",
-        "en": "El Salvador is in Americas. Its capital is San Salvador."
+        "ko": "중앙아메리카 지도에서 엘살바도르의 수도 산살바도르부터 찾아볼까요? 이웃 나라 과테말라까지 육지로 이어져요. 두 나라가 만나는 곳을 짚어 보세요.",
+        "en": "San Salvador is the capital of El Salvador in Central America. Can you trace the land border with neighbouring Guatemala on the map?"
       },
       {
         "ko": "엘살바도르에는 바다와 만나는 해안이 있어요. 육지 이웃에는 과테말라, 온두라스 등이 있어요.",
@@ -7928,8 +7928,8 @@
     ],
     "facts": [
       {
-        "ko": "산마리노는 유럽에 있어요. 수도는 산마리노예요.",
-        "en": "San Marino is in Europe. Its capital is City of San Marino."
+        "ko": "산마리노는 남유럽의 내륙 나라로 바다에 닿지 않아요. 지도에서 수도 산마리노부터 이웃 나라 이탈리아까지 손가락으로 길을 그려 보세요.",
+        "en": "City of San Marino is the capital of San Marino in Southern Europe. This country is landlocked. Can you find its neighbour Italy on the map?"
       },
       {
         "ko": "산마리노는 바다와 직접 닿지 않는 내륙 나라예요. 이탈리아 등과 육지로 이어져요.",
@@ -7978,8 +7978,8 @@
     ],
     "facts": [
       {
-        "ko": "소말리아는 아프리카에 있어요. 수도는 모가디슈예요.",
-        "en": "Somalia is in Africa. Its capital is Mogadishu."
+        "ko": "동아프리카에 있는 소말리아의 수도는 모가디슈예요. 이곳에서는 아랍어도 쓰고 소말리어도 써요.",
+        "en": "Mogadishu is the capital of Somalia in Eastern Africa. People here speak both Arabic and Somali."
       },
       {
         "ko": "소말리아에는 바다와 만나는 해안이 있어요. 육지 이웃에는 지부티, 에티오피아, 케냐 등이 있어요.",
@@ -8032,8 +8032,8 @@
     ],
     "facts": [
       {
-        "ko": "세르비아는 유럽에 있어요. 수도는 베오그라드예요.",
-        "en": "Serbia is in Europe. Its capital is Belgrade."
+        "ko": "세르비아는 동남유럽의 내륙 나라로 바다에 닿지 않아요. 지도에서 수도 베오그라드부터 이웃 나라 보스니아 헤르체고비나까지 손가락으로 길을 그려 보세요.",
+        "en": "Belgrade is the capital of Serbia in Southeast Europe. This country is landlocked. Can you find its neighbour Bosnia and Herzegovina on the map?"
       },
       {
         "ko": "세르비아는 바다와 직접 닿지 않는 내륙 나라예요. 보스니아 헤르체고비나, 불가리아, 크로아티아 등과 육지로 이어져요.",
@@ -8082,8 +8082,8 @@
     ],
     "facts": [
       {
-        "ko": "남수단은 아프리카에 있어요. 수도는 주바예요.",
-        "en": "South Sudan is in Africa. Its capital is Juba."
+        "ko": "남수단은 중부 아프리카의 내륙 나라로 바다에 닿지 않아요. 지도에서 수도 주바부터 이웃 나라 중앙아프리카 공화국까지 손가락으로 길을 그려 보세요.",
+        "en": "Juba is the capital of South Sudan in Middle Africa. This country is landlocked. Can you find its neighbour Central African Republic on the map?"
       },
       {
         "ko": "남수단은 바다와 직접 닿지 않는 내륙 나라예요. 중앙아프리카 공화국, 콩고 민주 공화국, 에티오피아 등과 육지로 이어져요.",
@@ -8132,8 +8132,8 @@
     ],
     "facts": [
       {
-        "ko": "상투메 프린시페는 아프리카에 있어요. 수도는 상투메예요.",
-        "en": "São Tomé and Príncipe is in Africa. Its capital is São Tomé."
+        "ko": "중부 아프리카에 있는 섬나라 상투메 프린시페는 바다로 둘러싸여 있어요. 지도에서 해안선을 따라가 보세요. 수도 상투메에서 바다까지 얼마나 가까울까요?",
+        "en": "Trace the coastline of São Tomé and Príncipe, an island nation in Middle Africa. How close is its capital, São Tomé, to the sea?"
       },
       {
         "ko": "상투메 프린시페는 바다로 둘러싸인 섬나라예요. 지도에서 해안선과 주변 바다를 살펴보세요.",
@@ -8181,8 +8181,8 @@
     ],
     "facts": [
       {
-        "ko": "수리남은 아메리카에 있어요. 수도는 파라마리보예요.",
-        "en": "Suriname is in Americas. Its capital is Paramaribo."
+        "ko": "남아메리카 지도에서 수리남의 수도 파라마리보부터 찾아볼까요? 이웃 나라 브라질까지 육지로 이어져요. 두 나라가 만나는 곳을 짚어 보세요.",
+        "en": "Paramaribo is the capital of Suriname in South America. Can you trace the land border with neighbouring Brazil on the map?"
       },
       {
         "ko": "수리남에는 바다와 만나는 해안이 있어요. 육지 이웃에는 브라질, 프랑스령 기아나, 가이아나 등이 있어요.",
@@ -8231,8 +8231,8 @@
     ],
     "facts": [
       {
-        "ko": "슬로바키아는 유럽에 있어요. 수도는 브라티슬라바예요.",
-        "en": "Slovakia is in Europe. Its capital is Bratislava."
+        "ko": "슬로바키아는 중부 유럽의 내륙 나라로 바다에 닿지 않아요. 지도에서 수도 브라티슬라바부터 이웃 나라 오스트리아까지 손가락으로 길을 그려 보세요.",
+        "en": "Bratislava is the capital of Slovakia in Central Europe. This country is landlocked. Can you find its neighbour Austria on the map?"
       },
       {
         "ko": "슬로바키아는 바다와 직접 닿지 않는 내륙 나라예요. 오스트리아, 체코, 헝가리 등과 육지로 이어져요.",
@@ -8281,8 +8281,8 @@
     ],
     "facts": [
       {
-        "ko": "슬로베니아는 유럽에 있어요. 수도는 류블랴나예요.",
-        "en": "Slovenia is in Europe. Its capital is Ljubljana."
+        "ko": "중부 유럽 지도에서 슬로베니아의 수도 류블랴나부터 찾아볼까요? 이웃 나라 오스트리아까지 육지로 이어져요. 두 나라가 만나는 곳을 짚어 보세요.",
+        "en": "Ljubljana is the capital of Slovenia in Central Europe. Can you trace the land border with neighbouring Austria on the map?"
       },
       {
         "ko": "슬로베니아에는 바다와 만나는 해안이 있어요. 육지 이웃에는 오스트리아, 크로아티아, 이탈리아 등이 있어요.",
@@ -8331,8 +8331,8 @@
     ],
     "facts": [
       {
-        "ko": "스웨덴은 유럽에 있어요. 수도는 스톡홀름예요.",
-        "en": "Sweden is in Europe. Its capital is Stockholm."
+        "ko": "북유럽 지도에서 스웨덴의 수도 스톡홀름부터 찾아볼까요? 이웃 나라 핀란드까지 육지로 이어져요. 두 나라가 만나는 곳을 짚어 보세요.",
+        "en": "Stockholm is the capital of Sweden in Northern Europe. Can you trace the land border with neighbouring Finland on the map?"
       },
       {
         "ko": "스웨덴에는 바다와 만나는 해안이 있어요. 육지 이웃에는 핀란드, 노르웨이 등이 있어요.",
@@ -8437,8 +8437,8 @@
     ],
     "facts": [
       {
-        "ko": "세이셸은 아프리카에 있어요. 수도는 빅토리아예요.",
-        "en": "Seychelles is in Africa. Its capital is Victoria."
+        "ko": "동아프리카에 있는 세이셸의 수도는 빅토리아예요. 이곳에서는 세이셸 크레올어도 쓰고 영어도 써요.",
+        "en": "Victoria is the capital of the Seychelles in Eastern Africa. People here speak both Seychellois Creole and English."
       },
       {
         "ko": "세이셸은 바다로 둘러싸인 섬나라예요. 지도에서 해안선과 주변 바다를 살펴보세요.",
@@ -8487,8 +8487,8 @@
     ],
     "facts": [
       {
-        "ko": "시리아는 아시아에 있어요. 수도는 다마스쿠스예요.",
-        "en": "Syria is in Asia. Its capital is Damascus."
+        "ko": "서아시아 지도에서 시리아의 수도 다마스쿠스부터 찾아볼까요? 이웃 나라 이라크까지 육지로 이어져요. 두 나라가 만나는 곳을 짚어 보세요.",
+        "en": "Damascus is the capital of Syria in Western Asia. Can you trace the land border with neighbouring Iraq on the map?"
       },
       {
         "ko": "시리아에는 바다와 만나는 해안이 있어요. 육지 이웃에는 이라크, 이스라엘, 요르단 등이 있어요.",
@@ -8537,8 +8537,8 @@
     ],
     "facts": [
       {
-        "ko": "차드는 아프리카에 있어요. 수도는 은자메나예요.",
-        "en": "Chad is in Africa. Its capital is N'Djamena."
+        "ko": "중부 아프리카에 있는 차드의 수도는 은자메나예요. 이곳에서는 아랍어도 쓰고 프랑스어도 써요.",
+        "en": "N'Djamena is the capital of Chad in Middle Africa. People here speak both Arabic and French."
       },
       {
         "ko": "차드는 바다와 직접 닿지 않는 내륙 나라예요. 카메룬, 중앙아프리카 공화국, 리비아 등과 육지로 이어져요.",
@@ -8587,8 +8587,8 @@
     ],
     "facts": [
       {
-        "ko": "토고는 아프리카에 있어요. 수도는 로메예요.",
-        "en": "Togo is in Africa. Its capital is Lomé."
+        "ko": "서아프리카 지도에서 토고의 수도 로메부터 찾아볼까요? 이웃 나라 베냉까지 육지로 이어져요. 두 나라가 만나는 곳을 짚어 보세요.",
+        "en": "Lomé is the capital of Togo in Western Africa. Can you trace the land border with neighbouring Benin on the map?"
       },
       {
         "ko": "토고에는 바다와 만나는 해안이 있어요. 육지 이웃에는 베냉, 부르키나파소, 가나 등이 있어요.",
@@ -8637,8 +8637,8 @@
     ],
     "facts": [
       {
-        "ko": "태국은 아시아에 있어요. 수도는 방콕예요.",
-        "en": "Thailand is in Asia. Its capital is Bangkok."
+        "ko": "동남아시아 지도에서 태국의 수도 방콕부터 찾아볼까요? 이웃 나라 미얀마까지 육지로 이어져요. 두 나라가 만나는 곳을 짚어 보세요.",
+        "en": "Bangkok is the capital of Thailand in South-Eastern Asia. Can you trace the land border with neighbouring Myanmar on the map?"
       },
       {
         "ko": "태국에는 바다와 만나는 해안이 있어요. 육지 이웃에는 미얀마, 캄보디아, 라오스 등이 있어요.",
@@ -8686,8 +8686,8 @@
     ],
     "facts": [
       {
-        "ko": "타지키스탄은 아시아에 있어요. 수도는 두샨베예요.",
-        "en": "Tajikistan is in Asia. Its capital is Dushanbe."
+        "ko": "중앙아시아에 있는 타지키스탄의 수도는 두샨베예요. 이곳에서는 러시아어도 쓰고 타지크어도 써요.",
+        "en": "Dushanbe is the capital of Tajikistan in Central Asia. People here speak both Russian and Tajik."
       },
       {
         "ko": "타지키스탄은 바다와 직접 닿지 않는 내륙 나라예요. 아프가니스탄, 중국, 키르기스스탄 등과 육지로 이어져요.",
@@ -8736,8 +8736,8 @@
     ],
     "facts": [
       {
-        "ko": "투르크메니스탄은 아시아에 있어요. 수도는 아시가바트예요.",
-        "en": "Turkmenistan is in Asia. Its capital is Ashgabat."
+        "ko": "중앙아시아에 있는 투르크메니스탄의 수도는 아시가바트예요. 이곳에서는 러시아어도 쓰고 투르크멘어도 써요.",
+        "en": "Ashgabat is the capital of Turkmenistan in Central Asia. People here speak both Russian and Turkmen."
       },
       {
         "ko": "투르크메니스탄은 바다와 직접 닿지 않는 내륙 나라예요. 아프가니스탄, 이란, 카자흐스탄 등과 육지로 이어져요.",
@@ -8786,8 +8786,8 @@
     ],
     "facts": [
       {
-        "ko": "동티모르는 아시아에 있어요. 수도는 딜리예요.",
-        "en": "Timor-Leste is in Asia. Its capital is Dili."
+        "ko": "동남아시아에 있는 동티모르의 수도는 딜리예요. 이곳에서는 포르투갈어도 쓰고 테툼어도 써요.",
+        "en": "Dili is the capital of Timor-Leste in South-Eastern Asia. People here speak both Portuguese and Tetum."
       },
       {
         "ko": "동티모르에는 바다와 만나는 해안이 있어요. 육지 이웃에는 인도네시아 등이 있어요.",
@@ -8840,8 +8840,8 @@
     ],
     "facts": [
       {
-        "ko": "통가는 오세아니아에 있어요. 수도는 누쿠알로파예요.",
-        "en": "Tonga is in Oceania. Its capital is Nuku'alofa."
+        "ko": "폴리네시아에 있는 통가의 수도는 누쿠알로파예요. 이곳에서는 영어도 쓰고 통가어도 써요.",
+        "en": "Nuku'alofa is the capital of Tonga in Polynesia. People here speak both English and Tongan."
       },
       {
         "ko": "통가는 바다로 둘러싸인 섬나라예요. 지도에서 해안선과 주변 바다를 살펴보세요.",
@@ -8894,8 +8894,8 @@
     ],
     "facts": [
       {
-        "ko": "트리니다드 토바고는 아메리카에 있어요. 수도는 포트오브스페인예요.",
-        "en": "Trinidad and Tobago is in Americas. Its capital is Port of Spain."
+        "ko": "카리브해 지역에 있는 섬나라 트리니다드 토바고는 바다로 둘러싸여 있어요. 지도에서 해안선을 따라가 보세요. 수도 포트오브스페인에서 바다까지 얼마나 가까울까요?",
+        "en": "Trace the coastline of Trinidad and Tobago, an island nation in the Caribbean. How close is its capital, Port of Spain, to the sea?"
       },
       {
         "ko": "트리니다드 토바고는 바다로 둘러싸인 섬나라예요. 지도에서 해안선과 주변 바다를 살펴보세요.",
@@ -8943,8 +8943,8 @@
     ],
     "facts": [
       {
-        "ko": "튀니지는 아프리카에 있어요. 수도는 튀니스예요.",
-        "en": "Tunisia is in Africa. Its capital is Tunis."
+        "ko": "북아프리카 지도에서 튀니지의 수도 튀니스부터 찾아볼까요? 이웃 나라 알제리까지 육지로 이어져요. 두 나라가 만나는 곳을 짚어 보세요.",
+        "en": "Tunis is the capital of Tunisia in Northern Africa. Can you trace the land border with neighbouring Algeria on the map?"
       },
       {
         "ko": "튀니지에는 바다와 만나는 해안이 있어요. 육지 이웃에는 알제리, 리비아 등이 있어요.",
@@ -8993,8 +8993,8 @@
     ],
     "facts": [
       {
-        "ko": "터키는 아시아에 있어요. 수도는 앙카라예요.",
-        "en": "Türkiye is in Asia. Its capital is Ankara."
+        "ko": "서아시아 지도에서 터키의 수도 앙카라부터 찾아볼까요? 이웃 나라 아르메니아까지 육지로 이어져요. 두 나라가 만나는 곳을 짚어 보세요.",
+        "en": "Ankara is the capital of Türkiye in Western Asia. Can you trace the land border with neighbouring Armenia on the map?"
       },
       {
         "ko": "터키에는 바다와 만나는 해안이 있어요. 육지 이웃에는 아르메니아, 아제르바이잔, 불가리아 등이 있어요.",
@@ -9080,10 +9080,10 @@
       }
     ],
     "sources": [
-      "https://github.com/mledoze/countries",
-      "https://api.worldbank.org/v2/country?format=json&per_page=400",
       "https://finance.gov.tv/contact-us/",
-      "https://finance.gov.tv/wp-content/uploads/2023/11/181024-TvICT-ESMP-Rev-G-2.pdf"
+      "https://finance.gov.tv/wp-content/uploads/2023/11/181024-TvICT-ESMP-Rev-G-2.pdf",
+      "https://github.com/mledoze/countries",
+      "https://api.worldbank.org/v2/country?format=json&per_page=400"
     ],
     "reviewedAt": "2026-10-01"
   },
@@ -9101,8 +9101,8 @@
     ],
     "facts": [
       {
-        "ko": "대만은 아시아에 있어요. 수도는 타이베이예요.",
-        "en": "Taiwan is in Asia. Its capital is Taipei."
+        "ko": "동아시아에 있는 섬나라 대만은 바다로 둘러싸여 있어요. 지도에서 해안선을 따라가 보세요. 수도 타이베이에서 바다까지 얼마나 가까울까요?",
+        "en": "Trace the coastline of Taiwan, an island nation in Eastern Asia. How close is its capital, Taipei, to the sea?"
       },
       {
         "ko": "대만은 바다로 둘러싸인 섬나라예요. 지도에서 해안선과 주변 바다를 살펴보세요.",
@@ -9150,8 +9150,8 @@
     ],
     "facts": [
       {
-        "ko": "탄자니아는 아프리카에 있어요. 수도는 도도마예요.",
-        "en": "Tanzania is in Africa. Its capital is Dodoma."
+        "ko": "동아프리카에 있는 탄자니아의 수도는 도도마예요. 이곳에서는 영어도 쓰고 스와힐리어도 써요.",
+        "en": "Dodoma is the capital of Tanzania in Eastern Africa. People here speak both English and Swahili."
       },
       {
         "ko": "탄자니아에는 바다와 만나는 해안이 있어요. 육지 이웃에는 부룬디, 콩고 민주 공화국, 케냐 등이 있어요.",
@@ -9204,8 +9204,8 @@
     ],
     "facts": [
       {
-        "ko": "우간다는 아프리카에 있어요. 수도는 캄팔라예요.",
-        "en": "Uganda is in Africa. Its capital is Kampala."
+        "ko": "동아프리카에 있는 우간다의 수도는 캄팔라예요. 이곳에서는 영어도 쓰고 스와힐리어도 써요.",
+        "en": "Kampala is the capital of Uganda in Eastern Africa. People here speak both English and Swahili."
       },
       {
         "ko": "우간다는 바다와 직접 닿지 않는 내륙 나라예요. 콩고 민주 공화국, 케냐, 르완다 등과 육지로 이어져요.",
@@ -9254,8 +9254,8 @@
     ],
     "facts": [
       {
-        "ko": "우크라이나는 유럽에 있어요. 수도는 키이우예요.",
-        "en": "Ukraine is in Europe. Its capital is Kyiv."
+        "ko": "동유럽 지도에서 우크라이나의 수도 키이우부터 찾아볼까요? 이웃 나라 벨라루스까지 육지로 이어져요. 두 나라가 만나는 곳을 짚어 보세요.",
+        "en": "Kyiv is the capital of Ukraine in Eastern Europe. Can you trace the land border with neighbouring Belarus on the map?"
       },
       {
         "ko": "우크라이나에는 바다와 만나는 해안이 있어요. 육지 이웃에는 벨라루스, 헝가리, 몰도바 등이 있어요.",
@@ -9304,8 +9304,8 @@
     ],
     "facts": [
       {
-        "ko": "우루과이는 아메리카에 있어요. 수도는 몬테비데오예요.",
-        "en": "Uruguay is in Americas. Its capital is Montevideo."
+        "ko": "남아메리카 지도에서 우루과이의 수도 몬테비데오부터 찾아볼까요? 이웃 나라 아르헨티나까지 육지로 이어져요. 두 나라가 만나는 곳을 짚어 보세요.",
+        "en": "Montevideo is the capital of Uruguay in South America. Can you trace the land border with neighbouring Argentina on the map?"
       },
       {
         "ko": "우루과이에는 바다와 만나는 해안이 있어요. 육지 이웃에는 아르헨티나, 브라질 등이 있어요.",
@@ -9354,8 +9354,8 @@
     ],
     "facts": [
       {
-        "ko": "미국은 아메리카에 있어요. 수도는 워싱턴 D.C.예요.",
-        "en": "United States is in Americas. Its capital is Washington D.C.."
+        "ko": "북아메리카 지도에서 미국의 수도 워싱턴 D.C.부터 찾아볼까요? 이웃 나라 캐나다까지 육지로 이어져요. 두 나라가 만나는 곳을 짚어 보세요.",
+        "en": "Washington D.C. is the capital of the United States in North America. Can you trace the land border with neighbouring Canada on the map?"
       },
       {
         "ko": "미국에는 바다와 만나는 해안이 있어요. 육지 이웃에는 캐나다, 멕시코 등이 있어요.",
@@ -9403,8 +9403,8 @@
     ],
     "facts": [
       {
-        "ko": "우즈베키스탄은 아시아에 있어요. 수도는 타슈켄트예요.",
-        "en": "Uzbekistan is in Asia. Its capital is Tashkent."
+        "ko": "중앙아시아에 있는 우즈베키스탄의 수도는 타슈켄트예요. 이곳에서는 러시아어도 쓰고 우즈베크어도 써요.",
+        "en": "Tashkent is the capital of Uzbekistan in Central Asia. People here speak both Russian and Uzbek."
       },
       {
         "ko": "우즈베키스탄은 바다와 직접 닿지 않는 내륙 나라예요. 아프가니스탄, 카자흐스탄, 키르기스스탄 등과 육지로 이어져요.",
@@ -9453,8 +9453,8 @@
     ],
     "facts": [
       {
-        "ko": "바티칸은 유럽에 있어요. 수도는 바티칸시국예요.",
-        "en": "Vatican City is in Europe. Its capital is Vatican City."
+        "ko": "남유럽에 있는 바티칸의 수도는 바티칸시국이에요. 이곳에서는 이탈리아어도 쓰고 라틴어도 써요.",
+        "en": "Vatican City is the capital of Vatican City in Southern Europe. People here speak both Italian and Latin."
       },
       {
         "ko": "바티칸은 바다와 직접 닿지 않는 내륙 나라예요. 이탈리아 등과 육지로 이어져요.",
@@ -9503,8 +9503,8 @@
     ],
     "facts": [
       {
-        "ko": "세인트빈센트 그레나딘은 아메리카에 있어요. 수도는 킹스타운예요.",
-        "en": "Saint Vincent and the Grenadines is in Americas. Its capital is Kingstown."
+        "ko": "카리브해 지역에 있는 섬나라 세인트빈센트 그레나딘은 바다로 둘러싸여 있어요. 지도에서 해안선을 따라가 보세요. 수도 킹스타운에서 바다까지 얼마나 가까울까요?",
+        "en": "Trace the coastline of Saint Vincent and the Grenadines, an island nation in the Caribbean. How close is its capital, Kingstown, to the sea?"
       },
       {
         "ko": "세인트빈센트 그레나딘은 바다로 둘러싸인 섬나라예요. 지도에서 해안선과 주변 바다를 살펴보세요.",
@@ -9552,8 +9552,8 @@
     ],
     "facts": [
       {
-        "ko": "베네수엘라는 아메리카에 있어요. 수도는 카라카스예요.",
-        "en": "Venezuela is in Americas. Its capital is Caracas."
+        "ko": "남아메리카 지도에서 베네수엘라의 수도 카라카스부터 찾아볼까요? 이웃 나라 브라질까지 육지로 이어져요. 두 나라가 만나는 곳을 짚어 보세요.",
+        "en": "Caracas is the capital of Venezuela in South America. Can you trace the land border with neighbouring Brazil on the map?"
       },
       {
         "ko": "베네수엘라에는 바다와 만나는 해안이 있어요. 육지 이웃에는 브라질, 콜롬비아, 가이아나 등이 있어요.",
@@ -9602,8 +9602,8 @@
     ],
     "facts": [
       {
-        "ko": "베트남은 아시아에 있어요. 수도는 하노이예요.",
-        "en": "Vietnam is in Asia. Its capital is Hanoi."
+        "ko": "동남아시아 지도에서 베트남의 수도 하노이부터 찾아볼까요? 이웃 나라 캄보디아까지 육지로 이어져요. 두 나라가 만나는 곳을 짚어 보세요.",
+        "en": "Hanoi is the capital of Vietnam in South-Eastern Asia. Can you trace the land border with neighbouring Cambodia on the map?"
       },
       {
         "ko": "베트남에는 바다와 만나는 해안이 있어요. 육지 이웃에는 캄보디아, 중국, 라오스 등이 있어요.",
@@ -9651,8 +9651,8 @@
     ],
     "facts": [
       {
-        "ko": "바누아투는 오세아니아에 있어요. 수도는 포트빌라예요.",
-        "en": "Vanuatu is in Oceania. Its capital is Port Vila."
+        "ko": "멜라네시아에 있는 바누아투의 수도는 포트빌라예요. 이곳에서는 비슬라마어도 쓰고 영어도 써요.",
+        "en": "Port Vila is the capital of Vanuatu in Melanesia. People here speak both Bislama and English."
       },
       {
         "ko": "바누아투는 바다로 둘러싸인 섬나라예요. 지도에서 해안선과 주변 바다를 살펴보세요.",
@@ -9701,8 +9701,8 @@
     ],
     "facts": [
       {
-        "ko": "사모아는 오세아니아에 있어요. 수도는 아피아예요.",
-        "en": "Samoa is in Oceania. Its capital is Apia."
+        "ko": "폴리네시아에 있는 사모아의 수도는 아피아예요. 이곳에서는 영어도 쓰고 사모아어도 써요.",
+        "en": "Apia is the capital of Samoa in Polynesia. People here speak both English and Samoan."
       },
       {
         "ko": "사모아는 바다로 둘러싸인 섬나라예요. 지도에서 해안선과 주변 바다를 살펴보세요.",
@@ -9755,8 +9755,8 @@
     ],
     "facts": [
       {
-        "ko": "예멘은 아시아에 있어요. 수도는 사나예요.",
-        "en": "Yemen is in Asia. Its capital is Sana'a."
+        "ko": "서아시아 지도에서 예멘의 수도 사나부터 찾아볼까요? 이웃 나라 오만까지 육지로 이어져요. 두 나라가 만나는 곳을 짚어 보세요.",
+        "en": "Sana'a is the capital of Yemen in Western Asia. Can you trace the land border with neighbouring Oman on the map?"
       },
       {
         "ko": "예멘에는 바다와 만나는 해안이 있어요. 육지 이웃에는 오만, 사우디아라비아 등이 있어요.",
@@ -9862,8 +9862,8 @@
     ],
     "facts": [
       {
-        "ko": "잠비아는 아프리카에 있어요. 수도는 루사카예요.",
-        "en": "Zambia is in Africa. Its capital is Lusaka."
+        "ko": "잠비아는 동아프리카의 내륙 나라로 바다에 닿지 않아요. 지도에서 수도 루사카부터 이웃 나라 앙골라까지 손가락으로 길을 그려 보세요.",
+        "en": "Lusaka is the capital of Zambia in Eastern Africa. This country is landlocked. Can you find its neighbour Angola on the map?"
       },
       {
         "ko": "잠비아는 바다와 직접 닿지 않는 내륙 나라예요. 앙골라, 보츠와나, 콩고 민주 공화국 등과 육지로 이어져요.",
@@ -9912,8 +9912,8 @@
     ],
     "facts": [
       {
-        "ko": "짐바브웨는 아프리카에 있어요. 수도는 하라레예요.",
-        "en": "Zimbabwe is in Africa. Its capital is Harare."
+        "ko": "짐바브웨는 동아프리카의 내륙 나라로 바다에 닿지 않아요. 지도에서 수도 하라레부터 이웃 나라 보츠와나까지 손가락으로 길을 그려 보세요.",
+        "en": "Harare is the capital of Zimbabwe in Eastern Africa. This country is landlocked. Can you find its neighbour Botswana on the map?"
       },
       {
         "ko": "짐바브웨는 바다와 직접 닿지 않는 내륙 나라예요. 보츠와나, 모잠비크, 남아프리카 등과 육지로 이어져요.",

@@ -74,7 +74,7 @@ export function ActivityNav({ language, mode, choose, onMore }) {
           data-activity={id}
           aria-current={mode === id ? "page" : undefined}
           onClick={() => {
-            if (mode !== id) choose(id);
+            if (mode !== id || id === "quiz") choose(id);
           }}
         >
           <img src={assetUrl("assets/welcome/" + id + ".webp")} alt="" draggable="false" />

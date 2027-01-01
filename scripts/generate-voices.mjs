@@ -3,7 +3,8 @@ import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { explorationRoster } from "../src/data.js";
 import { createQuizQuestion, quizQuestionText } from "../src/quiz-data.js";
 import { antarcticQuestions } from "../src/polar-data.js";
-import { voicePath } from "../src/narration.js";
+import { storyQuestions } from "../src/story-questions.js";
+import { voicePath, spokenPrompt } from "../src/narration.js";
 
 const recordings = new Map();
 function add(text) {
@@ -18,6 +19,15 @@ for (const country of explorationRoster) {
   for (const question of questions) add(quizQuestionText(question, country, "ko"));
 }
 
+const extraQuestions = [
+  ...Object.values(storyQuestions).flat(),
+  createQuizQuestion("KR","postcard"),
+  ...explorationRoster.map(({code})=>createQuizQuestion(code,"continent"))
+];
+const extraClips = extraQuestions.map(({prompt}) => {
+  add(prompt.ko);
+  return voicePath("quiz", prompt.ko);
+});
 const work = recordings.entries();
 async function generate(port) {
   if (!/^\d+$/.test(port)) throw Error("Use a numeric TTS port");
@@ -30,7 +40,7 @@ async function generate(port) {
     const response = await fetch("http://127.0.0.1:" + port + "/api/tts", {
       method: "POST",
       headers: {"Content-Type": "application/json"},
-      body: JSON.stringify({text, voice: "mongsil", speed: 0.97})
+      body: JSON.stringify({text: spokenPrompt(text,"ko"), voice: "mongsil", speed: 0.97})
     });
     if (!response.ok || !response.headers.get("content-type")?.startsWith("audio/mpeg"))
       throw Error(path + " " + response.status + " " + await response.text());
@@ -43,3 +53,4 @@ async function generate(port) {
 }
 console.log(recordings.size, "unique lines");
 await Promise.all((process.env.TTS_PORT || "8787").split(",").map(generate));
+await writeFile(new URL("../src/extra-quiz-voices.json", import.meta.url), JSON.stringify(extraClips, null, 2) + "\n");

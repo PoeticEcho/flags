@@ -1,0 +1,94 @@
+{
+  "countries": {
+    "name": "World Countries 5.1.0 · ISO2 country record",
+    "url": "https://www.npmjs.com/package/world-countries/v/5.1.0"
+  },
+  "geonames": {
+    "name": "GeoNames Gazetteer · cities.json 1.1.68 · CC BY 4.0",
+    "url": "https://www.npmjs.com/package/cities.json/v/1.1.68"
+  },
+  "factbook": {
+    "name": "CIA World Factbook · factbook.json archive",
+    "url": "https://github.com/factbook/factbook.json/blob/144d6977b2b01ac1cbd220de754c0a005616760b/{file}"
+  },
+  "iso": {
+    "name": "UNSD M49 · country-codes",
+    "url": "https://github.com/datasets/country-codes/blob/bd4cd96cf4401ac5e3afe64f0b16d6b9e4c15b96/data/country-codes.csv"
+  },
+  "wild": {
+    "name": "GBIF occurrence summary · species and country",
+    "url": "https://github.com/confuseddude/wildlife-observatory/blob/3e94c7c28fa33d2ebd6491d34556d66034272a20/site/data/species.json"
+  },
+  "mdd": {
+    "name": "American Society of Mammalogists · Mammal Diversity Database",
+    "url": "https://github.com/mammaldiversity/mammaldiversity.github.io/blob/749c2de16a949099cfc13ccbd2b86d427641e844/assets/data/mdd.csv"
+  },
+  "voyage": {
+    "name": "Wikivoyage contributors · 2014-12-26 English XML dump · CC BY-SA",
+    "url": "https://github.com/openthings-cc/gen-wikivoyage-data/blob/909a90a56f048de774ca53e9c42a375fa61081b5/enwikivoyage-20141226-pages-articles.xml.bz2"
+  },
+  "rag": {
+    "name": "Wikivoyage contributors · Western Europe text extract · CC BY-SA",
+    "url": "https://github.com/dmelonakos/wikivoyage-rag/blob/55b1a33359a0c94e6155273127feeb769543ba81/deploy_data/chunks_deploy.jsonl.gz"
+  },
+  "rivers": {
+    "name": "Natural Earth · Rivers and Lake Centerlines 1:10m",
+    "url": "https://github.com/nvkelso/natural-earth-vector/blob/ca96624a56bd078437bca8184e78163e5039ad19/geojson/ne_10m_rivers_lake_centerlines.geojson"
+  },
+  "unitools": {
+    "name": "UniTools World Recipes 2.0.0 · theunitools.com · CC BY-SA 4.0",
+    "url": "https://github.com/farcrak/unitools-recipes/blob/2f554073f7e730b18d707fe1164d18308f6ec16c/unitools-recipes-v1.json"
+  },
+  "civil": {
+    "name": "Medeniyet Atlası · food column · community compilation",
+    "url": "https://github.com/bahattinyunus/civilization-atlas/blob/4ca0b37ac711d57999a9013b7aa670eb21f06e2b/README.md"
+  },
+  "cook": {
+    "name": "Wikibooks contributors · Cookbook recipe extract · CC BY-SA",
+    "url": "https://github.com/emkay-voice/ovos-skill-recipe-helper/blob/b03c706af459e96391f6c66172b4efac499266ef/data/recipes_en-us.json"
+  },
+  "ich": {
+    "name": "UNESCO intangible heritage descriptions · archived collation",
+    "url": "https://github.com/sophiatrif/UNESCO-LIAVH-collation/blob/f0484abe24760be652b92095c78d1095b10799d8/final-UNESCOintangible.csv"
+  },
+  "localKR": {
+    "name": "SoeonPark/Its26Seollal_XD · community example",
+    "url": "https://github.com/SoeonPark/Its26Seollal_XD/blob/974dd873e584e570e38dc1aabab7b687035bf70b/README.md"
+  },
+  "localDJ": {
+    "name": "Abdirachid4/Wakihi · community example",
+    "url": "https://github.com/Abdirachid4/Wakihi/blob/d3316f606d555d7671ae2dbed65ca3ca930af841/README.md"
+  },
+  "localCG": {
+    "name": "eliza48zhit/Cultura-Gastronomica-CongoBrazzaville-Base · community example",
+    "url": "https://github.com/eliza48zhit/Cultura-Gastronomica-CongoBrazzaville-Base/blob/0e85d1abe3fce4a0a78272a85a07dedc35eb149a/README.md"
+  },
+  "localNA": {
+    "name": "morandeirachema/namibia · community example",
+    "url": "https://github.com/morandeirachema/namibia/blob/556b73484b79c1b9445b50a502b1fd1c51222a1f/README.md"
+  },
+  "localSA": {
+    "name": "mohad1984/matbakhak · community example",
+    "url": "https://github.com/mohad1984/matbakhak/blob/5a6c7d446e35c52827a12366b8fd245e9dcab8cc/README.md"
+  },
+  "localSL": {
+    "name": "Sheku001/Group5-Local-Food-Delivery-Management-System · community example",
+    "url": "https://github.com/Sheku001/Group5-Local-Food-Delivery-Management-System/blob/aaef294fff5fc50e3629d9833b22a25088b2caf9/README.md"
+  },
+  "plants": {
+    "name": "Plants For A Future · plants table · edible_uses, family and summary",
+    "url": "https://github.com/saulshanabrook/pfaf-data/blob/72a1c519aa9c2e4c57ea0647054f27f5fdba3d5d/data.sqlite"
+  },
+  "localAO": {
+    "name": "AustinEdmar/KambaRESApi · community example",
+    "url": "https://github.com/AustinEdmar/KambaRESApi/blob/069b9a2de3a2423de1a0c843746e812b804a2c2a/README.md"
+  },
+  "localBJ": {
+    "name": "Prosper-D195/odin-recipes · community example",
+    "url": "https://github.com/Prosper-D195/odin-recipes/blob/f9f9befc840cdfb80a6236f66d072370475222c3/recipes/akassa.html"
+  },
+  "recipeSA": {
+    "name": "mohad1984/matbakhak · community example",
+    "url": "https://github.com/mohad1984/matbakhak/blob/5a6c7d446e35c52827a12366b8fd245e9dcab8cc/data/recipes/en/recipes.json"
+  }
+}

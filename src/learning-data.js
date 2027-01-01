@@ -351,7 +351,7 @@ export const fourthBatch = {
   FI: {
     population2025: 5_600_000,
     facts: [
-      { ko: "핀란드의 수도 헬싱키에는 하얀 돔의 헬싱키 대성당이 있어요.", en: "Finland’s capital, Helsinki, is home to the white-domed Helsinki Cathedral." },
+      { ko: "핀란드의 수도 헬싱키에는 둥근 돔이 있는 헬싱키 대성당이 있어요.", en: "Finland’s capital, Helsinki, is home to Helsinki Cathedral with its rounded domes." },
       { ko: "핀란드에는 숲과 호수가 많아 사람들이 자연에서 시간을 보내곤 해요.", en: "Finland has many forests and lakes where people spend time outdoors." },
       { ko: "핀란드어와 스웨덴어는 핀란드의 공용어예요.", en: "Finnish and Swedish are the official languages of Finland." },
     ],

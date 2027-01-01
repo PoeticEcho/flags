@@ -28,10 +28,10 @@ test('199 selectable destinations preserve the exact original 197-country educat
  for(const p of oldPack.countries){assert.deepEqual(learningData[p.code].facts,p.facts,p.code);assert.deepEqual(learningData[p.code].keywords,p.keywords,p.code);}
  const places=[...finalPack.countries,...finalPack.additionalDestinations];
  assert.equal(places.reduce((n,p)=>n+p.facts.length,0),995);
- assert.equal(places.reduce((n,p)=>n+p.keywords.length,0),1990);
+ assert.equal(places.reduce((n,p)=>n+p.keywords.length,0),2985);
  for(const code of ['GL','AQ'])for(const lang of ['ko','en']){
-  const learning=learningData[code];assert.equal(learning.facts.length,5);assert.equal(learning.keywords.length,10);
-  assert.ok(learning.facts.every(f=>f[lang].length>15));assert.equal(new Set(learning.keywords.map(w=>w[lang])).size,10);
+  const learning=learningData[code];assert.equal(learning.facts.length,5);assert.equal(learning.keywords.length,15);
+  assert.ok(learning.facts.every(f=>f[lang].length>15));assert.equal(new Set(learning.keywords.map(w=>w[lang])).size,15);
  }
 });
 test('both polar areas are searchable and the preserved study sets can expand to 199',()=>{

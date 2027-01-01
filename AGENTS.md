@@ -295,3 +295,12 @@ Build app UI in `src/`. Keep `.openai/hosting.json`, `worker/index.js`, `scripts
 
 ## Korean narration
 - Use the typhoon-lab TTS engine for Korean sentence narration. Keep quiz speech aligned with the visible question on phones and larger screens. Never announce the answer to a mystery flag question.
+
+## Quiz menu
+- Start each quiz menu visit with a random mix. Keep the existing native question-type selector available on phones and larger screens so a learner can focus on a single type, including postcards and continents, or review mistakes.
+- Default to the priority 48. Never remove previously solved countries from a new round. Use each target once per round, including reviews, and keep other mistakes for later passes.
+- Start a fresh round on a type or study size change, restart, reload, or return from another page. Preserve stamps and pending review questions.
+- Keep all 199 destinations searchable by 15 bilingual keyword pairs each. Preserve the original ten on each card and maintain the additional five in `src/extra-keywords.js`.
+- On mobile the home screen should not scroll into empty space. Keep real overflow and installation instructions reachable on short screens.
+- Cross-check added explorer terms and quiz clues against sources. Keep both languages and the source locations in `sources/explorer-review.tsv` current.
+- Use the existing typhoon-lab MongSil voice (F1, speed 0.97) for new Korean quiz questions. Update the MP3 files and manifest together and read blanks without revealing their answers.

@@ -4,7 +4,7 @@ export function createQuizAdvance({onAdvance,delay=900,schedule=setTimeout,unsch
  return {
   cancel,
   queue({mode,status,question,blocked=false}){
-   cancel();if(mode!=='quiz'||status!=='correct'||!question||blocked)return false;
+   cancel();if(mode!=='quiz'||status!=='correct'||!question||question.explanation||blocked)return false;
    const current=revision;
    timer=schedule(()=>{if(current!==revision)return;timer=null;revision++;onAdvance(question);},delay);
    return true;

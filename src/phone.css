@@ -402,3 +402,25 @@
  @keyframes phone-open {from{transform:translateY(16px);opacity:.5}}
 }
 }
+@media (max-width: 680px) {
+  .adventure-layout[data-quiz=story] .quiz-card {justify-content:safe center}
+  .story-explanation {font-size:14px;padding:9px 12px;margin:0}
+}
+@media (max-width:600px) and (orientation:portrait) {
+  .adventure-layout .quiz-card {justify-content:safe center}
+  .quiz-card .quiz-postcard {background:none;padding:0;overflow:visible;flex:none}
+  .quiz-card .postcard-picture img {border-width:4px;max-height:clamp(108px,26dvh,245px)}
+  .quiz-card .postcard-picture span {right:8px;bottom:8px;width:30px;height:30px}
+  .quiz-card .postcard-picture svg {width:16px}
+  .learning-controls .review-count {font-size:12px;padding:5px 1px}
+  .review-note {font-size:13px;padding:2px}
+  .adventure-layout[data-quiz=postcard] .quiz-card {gap:6px}
+  [data-quiz=postcard] .quiz-card .capital-option {min-height:44px;padding-block:3px}
+  [data-quiz=postcard] .quiz-card .quiz-question-wrap h2 {font-size:18px}
+}
+@media (max-width:600px) and (orientation:portrait) {
+  .adventure-layout[data-quiz]:not([data-quiz=map]) .quiz-card {justify-content:safe center}
+  .adventure-layout:is([data-quiz=postcard],[data-quiz=continent]) .quiz-result-correct .capital-option-wrap:not(:has(.correct)) {display:none}
+  [data-quiz=postcard] .quiz-result-correct .postcard-picture img {max-height:clamp(92px,21dvh,200px)}
+  .learning-controls:has(.review-count) select {font-size:12px}
+}

@@ -12,13 +12,13 @@ test('all 197 countries can be found by Korean and English country names and cap
  }
 });
 
-test('every one of the 1,990 bilingual keywords finds its associated destination without a search prefix',()=>{
+test('every one of the 2,985 bilingual keywords finds its associated destination without a search prefix',()=>{
  let count=0;
  for(const country of explorationRoster)for(const keyword of learningData[country.code].keywords){
   count++;
   for(const language of ['ko','en'])assert.ok(searchCountries(explorationRoster,keyword[language],{language}).some(result=>result.code===country.code),`${country.code} ${keyword[language]}`);
  }
- assert.equal(count,1990);
+ assert.equal(count,2985);
  for(const query of ['석회암','limestone','LIME-STONE']){
   const match=searchCountryMatches(explorationRoster,query).find(m=>m.country.code==='CU');
   assert.equal(match.kind,'tag');assert.equal(match.keyword.ko,'석회암');assert.equal(match.keyword.en,'limestone');
@@ -40,7 +40,8 @@ test('partial country and capital names still precede exact tags, with one resul
  assert.equal(searchCountryMatches(explorationRoster,'Havana')[0].kind,'country');
 });
 test('broad tag results remain complete and collection subsets stay scoped',()=>{
- assert.equal(searchCountryMatches(explorationRoster,'사막').length,9);
+ const desertCountries = ['AE','BO','CL','CN','DZ','EG','IL','IN','MA','ML','MN','NA','NE','QA','SA','TM'];
+ assert.deepEqual(searchCountries(explorationRoster,'사막').map(c=>c.code).sort(),desertCountries);
  assert.deepEqual(new Set(searchCountries(explorationRoster,'빙산').map(c=>c.code)),new Set(['GL','AQ']));
  assert.deepEqual(searchCountries([countryByCode.get('FR')],'석회암'),[]);
  assert.deepEqual(searchCountries([countryByCode.get('CU')],'석회암').map(c=>c.code),['CU']);
@@ -59,4 +60,17 @@ test('exact country matches precede exact capitals, and empty/no-match queries b
  assert.equal(searchCountries(roster,'',{includeAll:true}).length,197);
  assert.equal(searchCountries(roster,'',{includeAll:true,limit:7}).length,7);
  assert.deepEqual(searchCountries(roster,'',{includeAll:true,language:'en'}).map(v=>v.name),roster.map(v=>v.name).sort((a,b)=>a.localeCompare(b,'en')));
+});
+
+test('each card preserves ten words and adds five distinct searchable pairs',()=>{
+ for(const {code} of explorationRoster){
+  const {keywords}=learningData[code];
+  assert.equal(keywords.length,15,code);
+  for(const lang of ['ko','en']){
+   const normalized=keywords.map(w=>normalizeCountryQuery(w[lang]));
+   assert.ok(normalized.every(Boolean),code);
+   assert.equal(new Set(normalized).size,15,code);
+  }
+  assert.ok(new Set(keywords.map(w=>w.type)).size>=6,code);
+ }
 });

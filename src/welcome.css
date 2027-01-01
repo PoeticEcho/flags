@@ -403,3 +403,26 @@
     transform: none;
   }
 }
+
+/* Keep the home screen inside the visible viewport as browser bars change.
+   Very short screens may scroll only the content that actually overflows. */
+@media (max-width: 900px), (pointer: coarse) {
+  html:has(.welcome), body:has(.welcome), #root:has(> .welcome) {
+    min-width: 0;
+    min-height: 0;
+    height: 100dvh;
+    overflow: hidden;
+    overscroll-behavior: none;
+  }
+  .welcome {
+    box-sizing: border-box;
+    height: 100dvh;
+    min-height: 0;
+    overflow: hidden auto;
+    overscroll-behavior: contain;
+    justify-content: safe center;
+    padding-bottom: max(12px, 3dvh, env(safe-area-inset-bottom));
+  }
+  .welcome > * { flex-shrink: 0; }
+  .install-dialog { max-height: 90dvh; overflow-y: auto; }
+}

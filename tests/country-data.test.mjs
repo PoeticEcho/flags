@@ -43,8 +43,8 @@ test('the reference 48-country set has complete learning cards and remains the q
  for(const code of priorityCountryCodes){
   const c=countryByCode.get(code), learning=learningData[code];
   assert.ok(c && capitalPoints[code] && generatedLocationOptions[code],code);
-  assert.equal(learning.keywords.length,10,code);
-  assert.equal(new Set(learning.keywords.map(k=>k.en)).size,10,code);
+  assert.equal(learning.keywords.length,15,code);
+  assert.equal(new Set(learning.keywords.map(k=>k.en)).size,15,code);
   assert.ok(learning.keywords.every(k=>k.ko && k.en && k.type),code);
   assert.equal(learning.facts.length,5,code);
   assert.ok(learning.facts.some(f=>f.ko.includes(c.capitalKo)),code);

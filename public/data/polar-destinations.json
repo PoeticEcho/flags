@@ -1,6 +1,6 @@
 {
   "checkedDate": "2026-10-02",
-  "scope": "Two additional learning destinations; original 197-country text and image bytes preserved.",
+  "scope": "Two additional learning destinations. The current cards include five extra keyword pairs per place.",
   "destinations": [
     {
       "code": "GL",
@@ -130,6 +130,31 @@
           "en": "northern lights",
           "type": "science",
           "artwork": false
+        },
+        {
+          "ko": "시시미우트",
+          "en": "Sisimiut",
+          "type": "city"
+        },
+        {
+          "ko": "수아사트",
+          "en": "Suaasat",
+          "type": "food"
+        },
+        {
+          "ko": "사향소",
+          "en": "Musk ox",
+          "type": "animal"
+        },
+        {
+          "ko": "북아메리카",
+          "en": "North America",
+          "type": "geography"
+        },
+        {
+          "ko": "그린란드어",
+          "en": "Greenlandic",
+          "type": "language"
         }
       ],
       "sources": [
@@ -299,6 +324,31 @@
           "en": "scientific cooperation",
           "type": "science",
           "artwork": false
+        },
+        {
+          "ko": "남극점",
+          "en": "South Pole",
+          "type": "geography"
+        },
+        {
+          "ko": "크릴",
+          "en": "Krill",
+          "type": "animal"
+        },
+        {
+          "ko": "빙붕",
+          "en": "Ice shelf",
+          "type": "nature"
+        },
+        {
+          "ko": "황제펭귄",
+          "en": "Emperor penguin",
+          "type": "animal"
+        },
+        {
+          "ko": "극야",
+          "en": "Polar night",
+          "type": "science"
         }
       ],
       "sources": [

@@ -1,5 +1,6 @@
 import {readFileSync, writeFileSync} from 'node:fs';
 import assert from 'node:assert/strict';
+import {extraKeywords} from '../src/extra-keywords.js';
 import {roster, capitalPoints} from '../src/data.js';
 import {firstBatch, secondBatch, thirdBatch, fourthBatch} from '../src/learning-data.js';
 import {priorityLearningData} from '../src/priority-learning-data.js';
@@ -102,12 +103,19 @@ for (const country of roster) {
     : sceneWords[code] ? {kind:'retained-scene-stories-expanded-words', storyReviewDate:previous.reviewedAt, keywordDate:provenance.checkedDate}
     : {kind:'retained-detailed-stories'};
   const storySources = provenance.countries[code]?.sources || provenance.corrections[code]?.sources || previous.sources || [];
-  assert.deepEqual(facts, threeStoryEdition[code].facts, `${code}: preserve the three-story edition`);
+  // Keep the archived edition intact. Only generic openings and the Helsinki
+  // cathedral description have an approved replacement in the live cards.
+  const original = threeStoryEdition[code].facts;
+  const revised = code === 'FI' || original[0].ko.includes('에 있어요. 수도는 ');
+  const intro = code === 'FI' ? detailed.FI.facts[0] : baseline[code].facts[0];
+  assert.deepEqual(facts, revised ? [intro, ...original.slice(1)] : original, code);
   assert.deepEqual(keywords, threeStoryEdition[code].keywords, `${code}: preserve all keyword pairs`);
+  keywords = [...keywords, ...extraKeywords(code)];
   facts = [...facts, ...extraStories.get(code)];
   const review = {
     kind:'five-story-expansion',
-    preservedStoryNumbers:[1,2,3],
+    preservedStoryNumbers:revised ? [2,3] : [1,2,3],
+    ...(revised && {revisedStoryNumbers:[1]}),
     addedStoryNumbers:[4,5],
     checkedDate:expansion.checkedDate,
     priorReview
@@ -115,21 +123,24 @@ for (const country of roster) {
   const sources = [...new Set([...(baseline[code].sources || []), ...(previous.sources || []), ...storySources, ...expansion.countries[code].sources])];
   assert.equal(facts.length, 5, `${code}: story count`);
   for (const lang of ['ko','en']) assert.equal(new Set(facts.map(f=>normalize(f[lang]))).size, 5, `${code}/${lang}: repeated story`);
-  assert.equal(keywords.length, 10, `${code}: keyword count`);
-  assert.equal(uniqueWords(keywords).length, 10, `${code}: duplicate keyword translation`);
+  assert.equal(keywords.length, 15, `${code}: keyword count`);
+  assert.equal(uniqueWords(keywords).length, 15, `${code}: duplicate keyword translation`);
   assert.ok(facts.every(f=>f.ko?.length>15 && f.en?.length>15), `${code}: incomplete story`);
   assert.ok(facts.some(f=>f.ko.includes(country.capitalKo)), `${code}: missing capital explanation`);
   assert.ok(sources.length>0 && sources.every(url=>url.startsWith('https://')), `${code}: sources`);
   enriched[code] = {facts, keywords, sources, contentReview:review};
 }
 
+const revisions = Object.values(enriched).filter(entry=>entry.contentReview.revisedStoryNumbers).length;
+assert.equal(revisions,132);
 const output = {
-  edition:expansion.edition,
+  edition:expansion.edition+'-15-keywords',
   storyCountPerCountry:5,
   storyCount:985,
   additionalStoryCount:394,
-  preservedStoryCount:591,
-  bilingualKeywordCount:1970,
+  preservedStoryCount:591-revisions,
+  revisedStoryCount:revisions,
+  bilingualKeywordCount:roster.length*15,
   newCountryStoryCount:274,
   newDetailedCountryCount:137,
   populationSource,
@@ -155,4 +166,4 @@ for (const [path, value] of targets) {
   if (process.argv.includes('--check')) assert.equal(read(path), json, `${path}: regenerate learning data`);
   else writeFileSync(new URL(path, import.meta.url), json);
 }
-console.log('197 countries: 985 bilingual stories (591 preserved + 394 added), 1,970 unchanged bilingual keyword pairs.');
+console.log('197 countries: 985 bilingual stories (459 preserved + 132 revised + 394 added), 2,955 bilingual keyword pairs.');

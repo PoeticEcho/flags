@@ -31,9 +31,10 @@ export default function NarrationButton({ text, language, label, question, answe
       return;
     }
     setStatus("playing");
+    const path = ko && question ? voicePath("quiz", text) : null;
     cancel.current = playNarration({
       text, language,
-      src: ko && question ? assetUrl(voicePath("quiz", text)) : null,
+      src: path ? assetUrl(path) : null,
       onFinish: failed => setStatus(failed ? "error" : "idle")
     });
   }

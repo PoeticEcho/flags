@@ -3,9 +3,20 @@ Little World Explorers — 197-country five-story education edition, 2026-10-02
 The bilingual educational paragraphs are original child-oriented summaries of
 facts, not copies of complete third-party articles. Country-specific primary
 references and the expansion review scope are in learning-story-expansion-sources.json.
-This edition preserves all 591 bilingual stories and 1,970 keyword pairs from
-the three-story edition, then adds two bilingual passages per country: 394
-additional pairs, 985 total, five per country. New passages include original
+The current revision retains 459 of the first 591 stories, revises 132
+introductions and keeps all 1,970 original keyword pairs. The 15-keyword
+edition adds five bilingual terms per country (2,955 pairs) and five per
+polar destination (2,985 pairs in all). These editorial additions in
+src/extra-keywords.js include places, foods, nature and cultural terms.
+Language and geography tags are search aids, not exclusive classifications.
+See explorer-review.tsv and explorer-references.json in the sources directory
+or education archive for all 199 cards. Slots 11-15 are the added keywords.
+단서 marks a quiz clue. 대조 records a match for the main fact or association.
+보조 자료 marks reliance on supplementary sources such as community recipes.
+These checks do not establish a unique origin or authoritative translation.
+With 394 additional story pairs,
+the 197 countries have 985 stories, five per country. Archived ZIPs keep
+their original wording. New passages include original
 explanations and guided comparisons, observations and diagram activities.
 Primary references support factual anchors; authored teaching activities are
 not quoted source statements. Country/capital comparisons reuse the app's

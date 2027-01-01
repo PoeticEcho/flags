@@ -1,3 +1,4 @@
+import {extraKeywords} from './extra-keywords.js';
 // Additional destinations are not additions to the original 197-country set.
 // Place pins below distinguish a real capital from an Antarctic research site.
 const greenlandSources = [
@@ -50,7 +51,7 @@ export const polarLearningData = {
       {ko:'그린란드는 북아메리카에 속한 큰 섬이고, 북극 지역에 있어요. 남극 대륙과는 지구의 반대쪽 극지방이에요. 지구본에서 북극과 남극을 짚어 보고, 그린란드가 어느 쪽에 가까운지 이야기해 보세요.',en:'Greenland is a large island in North America’s Arctic region. Antarctica lies near the opposite pole. Point to the Arctic and Antarctic on a globe, then explain which one is closer to Greenland.'},
       {ko:'그린란드의 북부에서는 여름에 밤에도 해가 지지 않는 백야를 만날 수 있어요. 누크에서는 어두운 밤에 오로라가 보이기도 해요. 백야의 밝은 하늘과 오로라가 보이는 밤하늘은 서로 다른 장면이라는 점을 기억해요.',en:'In northern Greenland, the midnight sun can stay above the horizon through summer nights. In Nuuk, northern lights may appear on dark nights. Remember that a bright midnight-sun sky and an aurora in a dark sky are different scenes.'},
     ],
-    keywords:words([['누크','Nuuk','city'],['일룰리사트 아이스피오르','Ilulissat Icefjord','landmark',true],['빙산','icebergs','nature',true],['빙하','glacier','nature',true],['피오르','fjord','geography',true],['북극 지역','Arctic region','geography'],['자치 정부','self-government','history'],['그린란드 국기','Erfalasorput','art'],['백야','midnight sun','science'],['오로라','northern lights','science']]),
+    keywords:[...words([['누크','Nuuk','city'],['일룰리사트 아이스피오르','Ilulissat Icefjord','landmark',true],['빙산','icebergs','nature',true],['빙하','glacier','nature',true],['피오르','fjord','geography',true],['북극 지역','Arctic region','geography'],['자치 정부','self-government','history'],['그린란드 국기','Erfalasorput','art'],['백야','midnight sun','science'],['오로라','northern lights','science']]), ...extraKeywords('GL')],
     sources:greenlandSources,
     contentReview:{kind:'new-territory-learning',checkedDate:'2026-10-02',storyCount:5,scope:'Primary-source factual anchors and original observation activities; stylized postcard, not a surveyed view.'},
   },
@@ -62,7 +63,7 @@ export const polarLearningData = {
       {ko:'연구진은 남극 얼음을 길쭉한 기둥 모양으로 꺼내어 조사해요. 이런 얼음 코어에 갇힌 옛 공기는 과거의 대기를 알아보는 단서예요. 종이에 얼음 층을 그려 보고, 아래쪽의 오래된 층과 위쪽의 새로운 층을 구분해 보세요.',en:'Scientists drill long cylinders of Antarctic ice called ice cores. Ancient air trapped inside helps them learn about the atmosphere in the past. Draw layers of ice and distinguish older layers below from newer ones above.'},
       {ko:'남극조약은 남극을 평화적인 목적에 이용하고 과학 연구에 협력하도록 해요. 대한민국의 세종과학기지는 킹조지섬에 있어요. 지도 핀은 이 연구기지를 가리키며, 남극의 수도를 뜻하지 않아요.',en:'The Antarctic Treaty supports peaceful use of Antarctica and cooperation in scientific research. Korea’s King Sejong Station is on King George Island. The map pin marks this research station; it does not represent an Antarctic capital.'},
     ],
-    keywords:words([['남극 대륙','Antarctic continent','geography'],['남극반도','Antarctic Peninsula','place',true],['젠투펭귄','gentoo penguin','animal',true],['빙산','icebergs','nature',true],['바위 해안','rocky coast','nature',true],['남극조약','Antarctic Treaty','history'],['세종과학기지','King Sejong Station','place'],['킹조지섬','King George Island','place'],['얼음 코어','ice cores','science'],['과학 협력','scientific cooperation','science']]),
+    keywords:[...words([['남극 대륙','Antarctic continent','geography'],['남극반도','Antarctic Peninsula','place',true],['젠투펭귄','gentoo penguin','animal',true],['빙산','icebergs','nature',true],['바위 해안','rocky coast','nature',true],['남극조약','Antarctic Treaty','history'],['세종과학기지','King Sejong Station','place'],['킹조지섬','King George Island','place'],['얼음 코어','ice cores','science'],['과학 협력','scientific cooperation','science']]), ...extraKeywords('AQ')],
     sources:antarcticSources,
     contentReview:{kind:'new-continent-learning',checkedDate:'2026-10-02',storyCount:5,scope:'No invented capital or permanent population; research-site coordinates from KOPRI, symbol classifications from ATS and supplied designs.'},
   },
