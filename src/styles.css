@@ -1011,3 +1011,73 @@ button,select,summary{touch-action:manipulation}
   .postcard-picture img {max-height:230px}
 }
 .story-round select {margin-bottom:6px;border:1px solid #b5dcd4;border-radius:10px;color:inherit;background:#ecfaf6;padding:6px;max-width:100%;font:inherit;min-height:40px}
+
+/* Keep the story and the choices together while retrying a question. */
+.quiz-story-hint {
+  background:#fff7de;
+  border:1px solid #efd79b;
+  border-radius:16px;
+  padding:8px 12px 12px;
+  margin-bottom:9px;
+  color:#614313;
+  container-type:inline-size;
+}
+.hint-toolbar,.hint-toolbar strong,.hint-toolbar button {
+  display:flex;
+  align-items:center;
+  gap:6px;
+}
+.hint-toolbar strong {margin-right:auto;font-size:17px;white-space:nowrap}
+.hint-toolbar strong svg {color:#ad6912}
+.hint-toolbar small {
+  border-radius:12px;
+  background:#ffe29a;
+  padding:3px 7px;
+  font-size:13px;
+}
+.hint-toolbar button {
+  min-height:44px;
+  min-width:44px;
+  justify-content:center;
+  gap:3px;
+  background:#fffefa;
+  border:1px solid #ebcf8d;
+  border-radius:13px;
+  padding:0 10px;
+  font-size:14px;
+  font-weight:800;
+  color:#674613;
+  box-shadow:0 2px #efd69e;
+}
+.hint-toolbar button:active {box-shadow:none;transform:translateY(1px)}
+[data-quiz=story] .quiz-card > .quiz-story-hint {
+  display:flex;
+  flex-direction:column;
+  flex-shrink:1;
+  min-height:124px;
+}
+.hint-passage {
+  display:grid;
+  grid-template-rows:minmax(0,1fr);
+  margin-top:9px;
+  font-size:16px;
+  line-height:1.55;
+  min-height:2lh;
+  max-height:26dvh;
+}
+.hint-passage p[aria-hidden=true] {visibility:hidden}
+.hint-passage p {
+  color:#42371f;
+  grid-area:1 / 1;
+  margin:0;
+  align-self:center;
+  max-height:100%;
+  overflow-wrap:anywhere;
+  word-break:keep-all;
+  overflow-y:auto;
+}
+@container (max-width: 305px) {
+  .hint-toolbar strong {font-size:15px;gap:4px}
+  .hint-toolbar button {padding:0 6px}
+  .hint-toolbar strong svg {display:none}
+}

@@ -398,3 +398,7 @@ for(const [code,population] of Object.entries(populationData))learningData[code]
 Object.assign(learningData,polarLearningData);
 
 export {populationSource} from './population.js';
+
+export function adjacentStoryIndex(facts, index, step) {
+  return (index + step + facts.length) % facts.length;
+}

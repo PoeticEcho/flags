@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {learningData} from '../src/learning-data.js';
+import {adjacentStoryIndex, learningData} from '../src/learning-data.js';
 import {priorityCountryCodes} from '../src/priority-countries.js';
 import {storyQuestions} from '../src/story-questions.js';
 import {createQuizQuestion,quizQuestionText,wrongCapitalHint} from '../src/quiz-data.js';
@@ -34,7 +34,9 @@ test('198 sets, five bilingual quizzes per place, three distinct choices, same k
         assert.equal(key[field],row.answers[0][lang]);
         assert.equal(new Set(q.options.map(o=>o[field].trim().toLowerCase())).size,3);
         assert.ok(q.options.every(o=>o[field].trim()));
-        assert.ok(wrongCapitalHint(q.options.find(o=>!o.correct),lang));
+        const hint = wrongCapitalHint(q.options.find(o=>!o.correct),lang);
+        assert.ok(hint);
+        if (q.storyNumber) assert.equal(hint, learningData[code].facts[q.storyNumber-1][lang]);
         assert.match(quizQuestionText(q,countryByCode.get(code),lang),/[^?]+\?$/);
         assert.ok(q.explanation[lang].length>15);
         if (!q.storyNumber) {
@@ -68,6 +70,19 @@ test('all 995 Korean stories avoid 예요 after a final consonant',()=>{
       for(const [,last] of ko.matchAll(/([가-힣])예요/g)){
         assert.equal((last.charCodeAt(0)-0xac00)%28,0,code+' '+ko);
       }
+    }
+  }
+});
+
+test('the Serengeti hint opens story 3 and cycles through all Tanzania stories in either direction', () => {
+  const question = createQuizQuestion('TZ', 'story', () => 0, 2);
+  const {facts} = learningData.TZ;
+  assert.equal(question.storyNumber, 3);
+  for (const [step, expected] of [[1, [4,5,1,2,3]], [-1, [2,1,5,4,3]]]) {
+    let index = question.storyNumber - 1;
+    for (const number of expected) {
+      index = adjacentStoryIndex(facts, index, step);
+      assert.equal(index + 1, number);
     }
   }
 });

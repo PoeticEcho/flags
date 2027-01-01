@@ -50,7 +50,7 @@ import CountryAnthemBar from "./CountryAnthemBar.jsx";
 import CapitalQuizAnswers from "./CapitalQuizAnswers.jsx";
 import FlagGridQuizAnswers from "./FlagGridQuizAnswers.jsx";
 import { readProgress, addProgress, quizPool, progressKey } from "./progress.js";
-import { learningData } from "./learning-data.js";
+import { adjacentStoryIndex, learningData } from "./learning-data.js";
 import {populationSourceUrl} from './population.js';
 import {parseAppRoute,routePathFor,languageRoutePath,routeSeoMeta} from './app-routes.js';
 import {generatedLocationOptions, capitalName, capitalRole, quizQuestionText, quizMapFrame, wrongCapitalHint} from "./quiz-data.js";
@@ -899,12 +899,12 @@ function App() {
                   <span>{selectedTerritory ? countryName(country, language) : `${capitalRole(country,language)} · ${capitalName(country,language)}`}</span></div>
                 </div>
                 {learning && !selectedTerritory && <div className="phone-story">
-                  <button aria-label={ko?'이전 이야기':'Previous story'} onClick={()=>setStoryIndex(i=>(i+learning.facts.length-1)%learning.facts.length)}><CaretLeft size={20}/></button>
+                  <button aria-label={ko?'이전 이야기':'Previous story'} onClick={()=>setStoryIndex(i=>adjacentStoryIndex(learning.facts, i, -1))}><CaretLeft size={20}/></button>
                   <button aria-haspopup="dialog" onClick={()=>setDetailsOpen(true)}>
                     <small>{ko?'이야기':'Story'} {storyIndex+1}/{learning.facts.length}</small>
                     <span aria-live="polite">{learning.facts[storyIndex]?.[language]}</span>
                   </button>
-                  <button aria-label={ko?'다음 이야기':'Next story'} onClick={()=>setStoryIndex(i=>(i+1)%learning.facts.length)}><ArrowRight size={20}/></button>
+                  <button aria-label={ko?'다음 이야기':'Next story'} onClick={()=>setStoryIndex(i=>adjacentStoryIndex(learning.facts, i, 1))}><ArrowRight size={20}/></button>
                 </div>}
                 <div className="phone-actions">
                   <button aria-haspopup="dialog" onClick={()=>setDetailsOpen(true)}><Compass size={18} weight="duotone"/>{ko?'나라 더보기':'Explore more'}</button>
@@ -941,7 +941,7 @@ function App() {
                 <button className="primary-action" onClick={()=>startSession('random',selectedCode) }><span className="action-star"><Sparkle size={17} weight="fill" /></span><span>{t.start}</span><ArrowRight size={20} weight="bold" /></button>
                 </div>
                 {learning && <section className="story-reader" aria-label={t.moreFacts}>
-                  <div className="story-nav"><button type="button" aria-label={language==='ko'?'이전 이야기':'Previous story'} title={language==='ko'?'이전 이야기':'Previous story'} onClick={()=>setStoryIndex(i=>(i+learning.facts.length-1)%learning.facts.length)}><CaretLeft size={18}/></button><span aria-label={language==='ko'?`이야기 ${storyIndex+1} / ${learning.facts.length}`:`Story ${storyIndex+1} of ${learning.facts.length}`}>{storyIndex+1}/{learning.facts.length}</span><button type="button" aria-label={language==='ko'?'다음 이야기':'Next story'} title={language==='ko'?'다음 이야기':'Next story'} onClick={()=>setStoryIndex(i=>(i+1)%learning.facts.length)}><ArrowRight size={18}/></button></div>
+                  <div className="story-nav"><button type="button" aria-label={language==='ko'?'이전 이야기':'Previous story'} title={language==='ko'?'이전 이야기':'Previous story'} onClick={()=>setStoryIndex(i=>adjacentStoryIndex(learning.facts, i, -1))}><CaretLeft size={18}/></button><span aria-label={language==='ko'?`이야기 ${storyIndex+1} / ${learning.facts.length}`:`Story ${storyIndex+1} of ${learning.facts.length}`}>{storyIndex+1}/{learning.facts.length}</span><button type="button" aria-label={language==='ko'?'다음 이야기':'Next story'} title={language==='ko'?'다음 이야기':'Next story'} onClick={()=>setStoryIndex(i=>adjacentStoryIndex(learning.facts, i, 1))}><ArrowRight size={18}/></button></div>
                   <p aria-live="polite">{learning.facts[storyIndex]?.[language]}</p>
                   <details className="story-keywords"><summary>{language==='ko'?'탐험 키워드':'Explorer words'} · {learning.keywords.length}</summary><div className="keyword-cloud">{learning.keywords.map(word=><button type="button" key={word.en} data-kind={word.type} data-artwork={Boolean(word.artwork)} aria-label={`${word[language]} ${language==='ko'?'태그로 탐험지 찾기':'tag · Find places'}`} onClick={()=>{setDetailsOpen(false);setSearch(word[language]);setSearchRequest(value=>value+1);openSearch(true);}}>{word.artwork?'✦ ':''}{word[language]}</button>)}</div>{selectedCode==='AQ'&&<div className="polar-symbols">{antarcticSymbols.map(symbol=><figure key={symbol.image}><img src={assetUrl(symbol.image)} alt={symbol.label[language]} loading="lazy" decoding="async" draggable={false}/><figcaption>{symbol.label[language]}</figcaption></figure>)}</div>}</details>
                 </section>}
@@ -973,7 +973,10 @@ function App() {
                     wrongText={language==='ko'?'아쉬워요! 다시 자세히 보고 올바른 국기를 골라보세요.':'Close! Look carefully and try another flag.'}
                   />
                 ) : (
-                  <CapitalQuizAnswers options={quizChoices?.options} status={quizStatus} selectedId={textChoice} language={language} onAnswer={answerQuiz} correctText={quizRewardText({count:sessionCorrect,retried:retriedQuestion,newStamp:newQuizStamp,language})} wrongText={language==='ko'?'괜찮아요! 다른 보기를 골라보세요.':'Keep exploring! Try another answer.'}/>
+                  <CapitalQuizAnswers
+                    storyNumber={quizChoices?.storyNumber}
+                    facts={learning?.facts}
+                    options={quizChoices?.options} status={quizStatus} selectedId={textChoice} language={language} onAnswer={answerQuiz} correctText={quizRewardText({count:sessionCorrect,retried:retriedQuestion,newStamp:newQuizStamp,language})} wrongText={language==='ko'?'괜찮아요! 다른 보기를 골라보세요.':'Keep exploring! Try another answer.'}/>
                 )}
                 {finished && !reviewDone && <div role="status" className="review-note">
                   {ko?`이번 판 완료! ${order.length}곳을 모두 탐험했어요.`:`Round complete! You explored all ${order.length} places.`}

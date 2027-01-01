@@ -424,3 +424,8 @@
   [data-quiz=postcard] .quiz-result-correct .postcard-picture img {max-height:clamp(92px,21dvh,200px)}
   .learning-controls:has(.review-count) select {font-size:12px}
 }
+@media (max-width:600px) and (orientation:portrait) {
+  .quiz-story-hint {margin:0;padding:7px 10px 10px}
+  .hint-passage {font-size:15px;margin-top:7px}
+  .quiz-card.quiz-result-wrong:has(.quiz-story-hint) {gap:7px}
+}

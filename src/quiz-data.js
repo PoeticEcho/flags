@@ -111,7 +111,7 @@ function storyQuiz(code,index,random) {
  const {facts,sources} = learningData[code];
  const id = `${code}-story-${index+1}`;
  const hint = storyNumber
-   ? {ko:`이야기 ${storyNumber}편을 떠올려 보세요!`,en:`Think back to story ${storyNumber}!`}
+   ? facts[storyNumber-1]
    : {ko:'탐험 카드의 키워드를 떠올려 보세요!',en:'Think of the explorer words on the card!'};
  const options = answers.map(({ko,en},i)=>({
   id:`${id}-${i}`, nameKo:ko, name:en, correct:i===0, hint
