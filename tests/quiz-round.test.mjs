@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {explorationPoints, explorationRoster} from '../src/data.js';
-import {quizContinent, quizQuestionText} from '../src/quiz-data.js';
+import {quizContinent, quizQuestionText, showCountryFlag} from '../src/quiz-data.js';
 import {priorityCountryCodes} from '../src/priority-countries.js';
 import {quizPool} from '../src/progress.js';
 import {quizSizes,readExplorerSettings} from '../src/explorer-settings.js';
@@ -130,4 +130,18 @@ test('another mistake from the same country is saved for the next review session
   const remaining=updateReview(updateReview(queue,first,{review:true,correct:true}),last,{review:true,correct:true});
   assert.deepEqual(sessionOrder(remaining,'review'),['KR']);
   assert.deepEqual(replayRound(remaining[0]),second);
+});
+
+test('the quiz flag follows the actual question and never gives away a hidden answer', () => {
+  for (const status of ['idle', 'wrong', 'correct']) {
+    for (const type of ['story', 'word', 'map', 'continent']) {
+      assert.ok(showCountryFlag(type, 'TZ', status));
+      assert.equal(showCountryFlag(type, 'AQ', status), false);
+    }
+    for (const type of ['true-flag', 'flag']) {
+      assert.equal(showCountryFlag(type, 'TZ', status), status === 'correct');
+    }
+    assert.equal(showCountryFlag('postcard', 'TZ', status), false);
+    assert.equal(showCountryFlag('knowledge', 'AQ', status), false);
+  }
 });

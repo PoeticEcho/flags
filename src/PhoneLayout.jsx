@@ -15,6 +15,7 @@ function layoutQuery(query) {
 }
 
 export const usePhoneLayout = layoutQuery("(max-width: 600px) and (orientation: portrait)");
+export const useShortQuizLayout = layoutQuery("(max-height: 700px), (min-width: 601px) and (max-height: 800px)");
 export const useTabletToolbar = layoutQuery("(min-width: 601px) and (max-width: 1366px)");
 
 // The same content stays inline on a tablet. Only secondary content opens over

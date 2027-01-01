@@ -305,3 +305,4 @@ Build app UI in `src/`. Keep `.openai/hosting.json`, `worker/index.js`, `scripts
 - Cross-check added explorer terms and quiz clues against sources. Keep both languages and the source locations in `sources/explorer-review.tsv` current.
 - Use the existing typhoon-lab MongSil voice (F1, speed 0.97) for new Korean quiz questions. Update the MP3 files and manifest together and read blanks without revealing their answers.
 - On a wrong story-linked quiz answer, show the matching country passage in the quiz HUD. Keep all five stories browsable in both directions with wraparound, preserving the question, choices and score.
+- Show the country's flag in spare quiz space when the prompt names the country, including in the right panel on iPad. Prioritize the question, story hint and choices on compact screens. Avoid flag clues that reveal answers.

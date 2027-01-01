@@ -427,5 +427,13 @@
 @media (max-width:600px) and (orientation:portrait) {
   .quiz-story-hint {margin:0;padding:7px 10px 10px}
   .hint-passage {font-size:15px;margin-top:7px}
+  .adventure-layout[data-quiz=story] {grid-template-rows:minmax(0,1fr)}
+  .adventure-layout[data-quiz=story] .quiz-card {min-height:0;overflow-y:auto}
   .quiz-card.quiz-result-wrong:has(.quiz-story-hint) {gap:7px}
+}
+
+@media (max-width:600px) and (orientation:portrait) and (max-height:630px) {
+  [data-quiz=story] .quiz-card.quiz-result-wrong:has(.quiz-story-hint) {gap:4px}
+  [data-quiz=story] .quiz-result-wrong .quiz-question-wrap h2 {font-size:16px;line-height:1.16}
+  [data-quiz=story] .quiz-result-wrong .primary-action {display:none}
 }

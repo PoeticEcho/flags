@@ -5,6 +5,12 @@ import {antarcticQuestions} from './polar-data.js';
 import {TRICK_VARIANT_HINTS} from './flag-trick-variants.js';
 export const capitalName=(country,language)=>country?.quizKind==='knowledge'?(language==='ko'?'없음':'None'):country?(language==='ko'?country.capitalKo:country.capital):'';
 export const capitalRole=(country,language)=>country?.capitalRole?.[language]||(language==='ko'?'수도':'Capital');
+// Only show a named flag when the question already identifies the place.
+export function showCountryFlag(type, code, status) {
+ return code !== 'AQ' && (['story', 'word', 'map', 'continent'].includes(type)
+   || (status === 'correct' && ['true-flag', 'flag'].includes(type)));
+}
+
 export function capitalQuestion(country, language, onMap = false) {
  if(country.quizKind==='knowledge')return language==='ko'?'남극을 알아볼까요?':'Shall we explore Antarctica?';
  const name=language==='ko'?country.nameKo:country.name,role=capitalRole(country,language);
